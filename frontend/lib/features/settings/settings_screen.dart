@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/api_client.dart';
 import '../../core/locale/locale_controller.dart';
 import '../../core/session/session_controller.dart';
@@ -10,8 +11,27 @@ import '../../core/widgets/max_width_box.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../users/user_repository.dart';
 
+// Placeholder support inbox until a dedicated niikat.app address exists -
+// swap this one constant when that's ready, nothing else needs to change.
+const supportEmail = 'deployratech@gmail.com';
+
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
+
+  Future<void> _contactSupport(BuildContext context) async {
+    final uri = Uri(
+      scheme: 'mailto',
+      path: supportEmail,
+      query: 'subject=${Uri.encodeComponent('NIKAT Support Request')}',
+    );
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri);
+    } else if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Email us at $supportEmail')),
+      );
+    }
+  }
 
   Future<void> _toggleActivityNotifications(
     BuildContext context,
@@ -153,6 +173,12 @@ class SettingsScreen extends ConsumerWidget {
               title: const Text('Send feedback'),
               subtitle: const Text('Report a bug, suggest a feature, or leave a review'),
               onTap: () => context.push('/home/feedback'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.email_outlined),
+              title: const Text('Contact support'),
+              subtitle: const Text(supportEmail),
+              onTap: () => _contactSupport(context),
             ),
             const Divider(height: 1),
             const _SectionHeader('About'),
