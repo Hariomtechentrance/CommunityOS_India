@@ -1,7 +1,12 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { JobApplicationStatus, JobStatus, JobType } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateJobDto } from './dto/create-job.dto';
+import { CONTACT_USER_SELECT, PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class JobsService {
@@ -16,7 +21,10 @@ export class JobsService {
   listForArea(area: string, jobType?: JobType) {
     return this.prisma.jobPosting.findMany({
       where: { area, status: JobStatus.OPEN, ...(jobType ? { jobType } : {}) },
-      include: { poster: true, _count: { select: { applications: true } } },
+      include: {
+        poster: { select: PUBLIC_USER_SELECT },
+        _count: { select: { applications: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -32,7 +40,10 @@ export class JobsService {
   async findOne(id: string) {
     const job = await this.prisma.jobPosting.findUnique({
       where: { id },
-      include: { poster: true, _count: { select: { applications: true } } },
+      include: {
+        poster: { select: PUBLIC_USER_SELECT },
+        _count: { select: { applications: true } },
+      },
     });
     if (!job) throw new NotFoundException('Job not found');
     return job;
@@ -41,23 +52,31 @@ export class JobsService {
   async setStatus(id: string, posterId: string, status: JobStatus) {
     const job = await this.prisma.jobPosting.findUnique({ where: { id } });
     if (!job) throw new NotFoundException('Job not found');
-    if (job.posterId !== posterId) throw new ForbiddenException('Only the poster can update this job');
+    if (job.posterId !== posterId)
+      throw new ForbiddenException('Only the poster can update this job');
     return this.prisma.jobPosting.update({ where: { id }, data: { status } });
   }
 
   async remove(id: string, posterId: string) {
     const job = await this.prisma.jobPosting.findUnique({ where: { id } });
     if (!job) throw new NotFoundException('Job not found');
-    if (job.posterId !== posterId) throw new ForbiddenException('Only the poster can delete this job');
+    if (job.posterId !== posterId)
+      throw new ForbiddenException('Only the poster can delete this job');
     await this.prisma.jobPosting.delete({ where: { id } });
     return { deleted: true };
   }
 
   async apply(jobId: string, applicantId: string, message?: string) {
-    const job = await this.prisma.jobPosting.findUnique({ where: { id: jobId } });
+    const job = await this.prisma.jobPosting.findUnique({
+      where: { id: jobId },
+    });
     if (!job) throw new NotFoundException('Job not found');
-    if (job.posterId === applicantId) throw new ForbiddenException("You can't apply to your own job posting");
-    if (job.status !== JobStatus.OPEN) throw new ForbiddenException('This job is no longer accepting applications');
+    if (job.posterId === applicantId)
+      throw new ForbiddenException("You can't apply to your own job posting");
+    if (job.status !== JobStatus.OPEN)
+      throw new ForbiddenException(
+        'This job is no longer accepting applications',
+      );
 
     return this.prisma.jobApplication.upsert({
       where: { jobId_applicantId: { jobId, applicantId } },
@@ -67,12 +86,15 @@ export class JobsService {
   }
 
   async listApplications(jobId: string, callerId: string) {
-    const job = await this.prisma.jobPosting.findUnique({ where: { id: jobId } });
+    const job = await this.prisma.jobPosting.findUnique({
+      where: { id: jobId },
+    });
     if (!job) throw new NotFoundException('Job not found');
-    if (job.posterId !== callerId) throw new ForbiddenException('Only the poster can view applicants');
+    if (job.posterId !== callerId)
+      throw new ForbiddenException('Only the poster can view applicants');
     return this.prisma.jobApplication.findMany({
       where: { jobId },
-      include: { applicant: true },
+      include: { applicant: { select: CONTACT_USER_SELECT } },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -83,14 +105,23 @@ export class JobsService {
     callerId: string,
     status: JobApplicationStatus,
   ) {
-    const job = await this.prisma.jobPosting.findUnique({ where: { id: jobId } });
+    const job = await this.prisma.jobPosting.findUnique({
+      where: { id: jobId },
+    });
     if (!job) throw new NotFoundException('Job not found');
-    if (job.posterId !== callerId) throw new ForbiddenException('Only the poster can update applicants');
+    if (job.posterId !== callerId)
+      throw new ForbiddenException('Only the poster can update applicants');
 
-    const application = await this.prisma.jobApplication.findUnique({ where: { id: applicationId } });
-    if (!application || application.jobId !== jobId) throw new NotFoundException('Application not found');
+    const application = await this.prisma.jobApplication.findUnique({
+      where: { id: applicationId },
+    });
+    if (!application || application.jobId !== jobId)
+      throw new NotFoundException('Application not found');
 
-    return this.prisma.jobApplication.update({ where: { id: applicationId }, data: { status } });
+    return this.prisma.jobApplication.update({
+      where: { id: applicationId },
+      data: { status },
+    });
   }
 
   listMyApplications(applicantId: string) {

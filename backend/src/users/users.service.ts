@@ -9,6 +9,7 @@ import { GeocodingService } from '../geocoding/geocoding.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { sanitizeUser } from './sanitize-user';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 /** How far (km) from the saved location the phone must be, on top of being
  * in a different pincode, before the profile location auto-moves. */
@@ -110,7 +111,9 @@ export class UsersService {
     for (let attempt = 0; attempt < 10; attempt++) {
       const suffix = Math.floor(1000 + Math.random() * 9000);
       const candidate = `${base}${suffix}`;
-      const existing = await this.prisma.user.findUnique({ where: { username: candidate } });
+      const existing = await this.prisma.user.findUnique({
+        where: { username: candidate },
+      });
       if (!existing) return candidate;
     }
     // Astronomically unlikely to ever reach this, but stay correct rather
@@ -133,7 +136,9 @@ export class UsersService {
   async findOrCreateByFirebaseIdentity(identity: FirebaseIdentity) {
     const { uid, phone, email, name, picture } = identity;
 
-    let user = await this.prisma.user.findUnique({ where: { firebaseUid: uid } });
+    let user = await this.prisma.user.findUnique({
+      where: { firebaseUid: uid },
+    });
     if (!user && phone) user = await this.findByPhone(phone);
 
     if (!user) {
@@ -150,8 +155,13 @@ export class UsersService {
         });
       } catch (err) {
         // Double-tapped sign-in: the other request created it first.
-        if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
-          const existing = await this.prisma.user.findUnique({ where: { firebaseUid: uid } });
+        if (
+          err instanceof Prisma.PrismaClientKnownRequestError &&
+          err.code === 'P2002'
+        ) {
+          const existing = await this.prisma.user.findUnique({
+            where: { firebaseUid: uid },
+          });
           if (existing) return existing;
         }
         throw err;
@@ -160,8 +170,10 @@ export class UsersService {
 
     const backfill: Prisma.UserUpdateInput = {};
     if (!user.firebaseUid) backfill.firebaseUid = uid;
-    if (!user.phone && phone && (await this.isPhoneFree(phone))) backfill.phone = phone;
-    if (!user.email && email && (await this.isEmailFree(email))) backfill.email = email;
+    if (!user.phone && phone && (await this.isPhoneFree(phone)))
+      backfill.phone = phone;
+    if (!user.email && email && (await this.isEmailFree(email)))
+      backfill.email = email;
     if (!user.name && name) backfill.name = name;
     if (!user.avatarUrl && picture) backfill.avatarUrl = picture;
     if (Object.keys(backfill).length === 0) return user;
@@ -169,15 +181,24 @@ export class UsersService {
   }
 
   private async isPhoneFree(phone: string) {
-    return !(await this.prisma.user.findUnique({ where: { phone }, select: { id: true } }));
+    return !(await this.prisma.user.findUnique({
+      where: { phone },
+      select: { id: true },
+    }));
   }
 
   private async isEmailFree(email: string) {
-    return !(await this.prisma.user.findUnique({ where: { email }, select: { id: true } }));
+    return !(await this.prisma.user.findUnique({
+      where: { email },
+      select: { id: true },
+    }));
   }
 
   markLoggedIn(userId: string) {
-    return this.prisma.user.update({ where: { id: userId }, data: { lastLoginAt: new Date() } });
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { lastLoginAt: new Date() },
+    });
   }
 
   async updateLocation(userId: string, dto: UpdateLocationDto) {
@@ -205,7 +226,9 @@ export class UsersService {
       where: { id: userId },
       data: {
         ...(dto.name !== undefined ? { name: dto.name } : {}),
-        ...(dto.addressLine !== undefined ? { addressLine: dto.addressLine } : {}),
+        ...(dto.addressLine !== undefined
+          ? { addressLine: dto.addressLine }
+          : {}),
         ...(dto.city !== undefined ? { city: dto.city } : {}),
         ...(dto.state !== undefined ? { state: dto.state } : {}),
         ...(dto.pincode !== undefined ? { pincode: dto.pincode } : {}),
@@ -237,12 +260,22 @@ export class UsersService {
     userId: string,
     lat: number,
     lng: number,
-    { pincode, area, city }: { pincode: string | null; area: string | null; city: string | null },
+    {
+      pincode,
+      area,
+      city,
+    }: { pincode: string | null; area: string | null; city: string | null },
   ) {
     if (!pincode) return null;
     return this.prisma.locationVisit.upsert({
       where: { userId_pincode: { userId, pincode } },
-      update: { lastSeenAt: new Date(), area, city, latitude: lat, longitude: lng },
+      update: {
+        lastSeenAt: new Date(),
+        area,
+        city,
+        latitude: lat,
+        longitude: lng,
+      },
       create: { userId, pincode, area, city, latitude: lat, longitude: lng },
     });
   }
@@ -268,7 +301,8 @@ export class UsersService {
     ]);
     await this.upsertVisit(userId, lat, lng, place);
 
-    if (!user?.area || !place.pincode || !place.area) return { moved: false, user: null };
+    if (!user?.area || !place.pincode || !place.area)
+      return { moved: false, user: null };
 
     const samePincode = user.pincode === place.pincode;
     const nearSavedPoint =
@@ -292,13 +326,17 @@ export class UsersService {
   }
 
   async listNeighbours(area: string, excludeUserId?: string) {
-    const blockedIds = excludeUserId ? await this.blocks.blockedUserIds(excludeUserId) : [];
+    const blockedIds = excludeUserId
+      ? await this.blocks.blockedUserIds(excludeUserId)
+      : [];
     return this.prisma.user.findMany({
       where: {
         area: { equals: area, mode: 'insensitive' },
-        ...(excludeUserId ? { id: { notIn: [excludeUserId, ...blockedIds] } } : {}),
+        ...(excludeUserId
+          ? { id: { notIn: [excludeUserId, ...blockedIds] } }
+          : {}),
       },
-      select: { id: true, name: true, phone: true, area: true, avatarUrl: true, createdAt: true },
+      select: { ...PUBLIC_USER_SELECT, createdAt: true },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -322,11 +360,17 @@ export class UsersService {
   }
 
   updateFcmToken(userId: string, token: string) {
-    return this.prisma.user.update({ where: { id: userId }, data: { fcmToken: token } });
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { fcmToken: token },
+    });
   }
 
   updateAvatar(userId: string, avatarUrl: string) {
-    return this.prisma.user.update({ where: { id: userId }, data: { avatarUrl } });
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { avatarUrl },
+    });
   }
 
   /** Self-service account deletion - required by Play Store policy for any
@@ -344,10 +388,16 @@ export class UsersService {
       try {
         const firebaseUid =
           user.firebaseUid ??
-          (user.phone ? (await getAuth(this.firebaseApp).getUserByPhoneNumber(user.phone)).uid : null);
-        if (firebaseUid) await getAuth(this.firebaseApp).deleteUser(firebaseUid);
+          (user.phone
+            ? (await getAuth(this.firebaseApp).getUserByPhoneNumber(user.phone))
+                .uid
+            : null);
+        if (firebaseUid)
+          await getAuth(this.firebaseApp).deleteUser(firebaseUid);
       } catch (err) {
-        this.logger.warn(`Firebase account cleanup failed for user ${userId}: ${err}`);
+        this.logger.warn(
+          `Firebase account cleanup failed for user ${userId}: ${err}`,
+        );
       }
     }
 

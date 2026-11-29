@@ -103,6 +103,7 @@
   "budget2": "{value} · ₹{value2} ಬಜೆಟ್",
   "completePayment": "ಪಾವತಿಯನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
   "sponsored": "ಪ್ರಾಯೋಜಿತ",
+  "learnMore": "ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ",
   "askTheCommunity": "ಸಮುದಾಯವನ್ನು ಕೇಳಿ",
   "askAnythingAboutThisCommunityS": "ಈ ಸಮುದಾಯದ ಇತ್ತೀಚಿನ ಸೂಚನೆಗಳು, ಈವೆಂಟ್‌ಗಳು ಮತ್ತು ಪೋಸ್ಟ್‌ಗಳ ಬಗ್ಗೆ ಯಾವುದೇ ಪ್ರಶ್ನೆಗಳನ್ನು ಕೇಳಿ - ಉದಾ. \"ಈ ವಾರ ಯಾವುದೇ ಮೀಟ್‌ಅಪ್‌ಗಳಿವೆಯೇ?\"",
   "askAQuestion": "ಒಂದು ಪ್ರಶ್ನೆ ಕೇಳಿ...",
@@ -302,6 +303,7 @@
   "dismiss": "ವಿಸರ್ಜಿಸಿ",
   "weNeedAnAreaLocalityTo": "ಸುತ್ತಲಿನ ಜನರನ್ನು ಎಚ್ಚರಿಸಲು ನಮಗೆ ಒಂದು ಪ್ರದೇಶದ ಅಗತ್ಯವಿದೆ.",
   "whatKindOfEmergency": "ಯಾವ ರೀತಿಯ ತುರ್ತು ಪರಿಸ್ಥಿತಿ?",
+  "detailsOptional": "ವಿವರಗಳು (ಐಚ್ಛಿಕ)",
   "whereExactlyWhatHappenedWhatHelp": "ಖಚಿತವಾಗಿ ಎಲ್ಲಿ, ಏನು ಸಂಭವಿಸಿದೆ, ಯಾವ ಸಹಾಯ ಬೇಕು",
   "noAreaSet": "ಯಾವುದೇ ಪ್ರದೇಶವನ್ನು ಹೊಂದಿಸಲಾಗಿಲ್ಲ",
   "useCurrentLocation": "ಪ್ರಸ್ತುತ ಸ್ಥಳವನ್ನು ಬಳಸಿ",
@@ -695,5 +697,10 @@
   "submitRequest": "ಮನವಿಯನ್ನು ಸಲ್ಲಿಸಿ",
   "payoutHistory": "ಪೇಔಟ್ ಇತಿಹಾಸ",
   "noPayoutRequestsYet": "ಇನ್ನೂ ಯಾವುದೇ ಪೇಔಟ್ ವಿನಂತಿಗಳಿಲ್ಲ.",
-  "coinPackLabel": "₹{rupees} · {coins} ಕಾಯಿನ್‌ಗಳು"
+  "coinPackLabel": "₹{rupees} · {coins} ಕಾಯಿನ್‌ಗಳು",
+  "logOutOfAllDevices": "ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಿ",
+  "useThisIfYouLostYour": "ನಿಮ್ಮ ಫೋನ್ ಕಳೆದುಹೋಗಿದ್ದರೆ ಅಥವಾ ಬೇರೆ ಯಾರಾದರೂ ಸೈನ್ ಇನ್ ಮಾಡಿದ್ದಾರೆ ಎಂದು ನೀವು ಭಾವಿಸಿದರೆ ಇದನ್ನು ಬಳಸಿ",
+  "logOutOfAllDevices2": "ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಬೇಕೆ?",
+  "youWillBeSignedOutEverywhere": "ಈ ಫೋನ್ ಸೇರಿದಂತೆ ಎಲ್ಲೆಡೆಯಿಂದ ನಿಮ್ಮನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗುತ್ತದೆ. Google ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
+  "logOutEverywhere": "ಎಲ್ಲೆಡೆಯಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಿ"
 }

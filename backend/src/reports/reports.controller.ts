@@ -4,6 +4,7 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreateReportDto } from './dto/create-report.dto';
 import { ReportsService } from './reports.service';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('reports')
 @ApiBearerAuth()
@@ -12,8 +13,12 @@ import { ReportsService } from './reports.service';
 export class ReportsController {
   constructor(private readonly reports: ReportsService) {}
 
+  @CreateThrottle()
   @Post()
-  create(@CurrentUser() currentUser: { userId: string }, @Body() dto: CreateReportDto) {
+  create(
+    @CurrentUser() currentUser: { userId: string },
+    @Body() dto: CreateReportDto,
+  ) {
     return this.reports.create(currentUser.userId, dto);
   }
 }

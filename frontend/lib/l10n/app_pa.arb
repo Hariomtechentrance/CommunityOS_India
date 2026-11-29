@@ -104,6 +104,7 @@
   "sponsored": "ਪ੍ਰਯੋਜਿਤ",
   "learnMore": "ਹੋਰ ਜਾਣੋ",
   "askTheCommunity": "ਕਮਿਊਨਿਟੀ ਨੂੰ ਪੁੱਛੋ",
+  "askAnythingAboutThisCommunityS": "ਇਸ ਕਮਿਊਨਿਟੀ ਦੇ ਹਾਲੀਆ ਨੋਟਿਸਾਂ, ਇਵੈਂਟਾਂ ਅਤੇ ਪੋਸਟਾਂ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ - ਜਿਵੇਂ \"ਇਸ ਹਫ਼ਤੇ ਕੋਈ ਮੀਟਅੱਪ ਹੈ?\"",
   "askAQuestion": "ਇੱਕ ਸਵਾਲ ਪੁੱਛੋ...",
   "translateTo": "ਵਿੱਚ ਅਨੁਵਾਦ ਕਰੋ",
   "close": "ਬੰਦ ਕਰੋ",
@@ -301,11 +302,13 @@
   "dismiss": "ਖਾਰਜ ਕਰੋ",
   "weNeedAnAreaLocalityTo": "ਨੇੜਲੇ ਲੋਕਾਂ ਨੂੰ ਚੇਤਾਵਨੀ ਦੇਣ ਲਈ ਸਾਨੂੰ ਇੱਕ ਖੇਤਰ/ਇਲਾਕੇ ਦੀ ਲੋੜ ਹੈ।",
   "whatKindOfEmergency": "ਕਿਸ ਤਰ੍ਹਾਂ ਦੀ ਐਮਰਜੈਂਸੀ ਹੈ?",
+  "detailsOptional": "ਵੇਰਵੇ (ਵਿਕਲਪਿਕ)",
   "whereExactlyWhatHappenedWhatHelp": "ਸਹੀ ਕਿੱਥੇ, ਕੀ ਹੋਇਆ, ਕਿਹੜੀ ਮਦਦ ਚਾਹੀਦੀ ਹੈ",
   "noAreaSet": "ਕੋਈ ਖੇਤਰ ਸੈੱਟ ਨਹੀਂ ਹੈ",
   "useCurrentLocation": "ਮੌਜੂਦਾ ਸਥਾਨ ਵਰਤੋਂ",
   "sendEmergencyAlert": "ਐਮਰਜੈਂਸੀ ਅਲਰਟ ਭੇਜੋ",
   "eventsAroundYou": "ਤੁਹਾਡੇ ਆਲੇ-ਦੁਆਲੇ ਦੇ ਇਵੈਂਟ",
+  "weDonTHaveExactCoordinates": "ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਖੇਤਰ ਲਈ ਅਜੇ ਸਹੀ ਕੋਆਰਡੀਨੇਟਸ ਨਹੀਂ ਹਨ। ਆਪਣੇ ਪ੍ਰੋਫਾਈਲ ਸੈੱਟਅੱਪ ਤੋਂ \"Use my current location\" ਵਰਤੋ।",
   "noEventsNearbyRightNow": "ਇਸ ਸਮੇਂ ਆਸ-ਪਾਸ ਕੋਈ ਈਵੈਂਟ ਨਹੀਂ ਹੈ।",
   "nearbyBusinessesOnMap": "ਨਕਸ਼ੇ 'ਤੇ ਨੇੜਲੇ ਕਾਰੋਬਾਰ",
   "viewDetails": "ਵੇਰਵੇ ਦੇਖੋ",
@@ -693,5 +696,8 @@
   "submitRequest": "ਬੇਨਤੀ ਜਮ੍ਹਾਂ ਕਰੋ",
   "payoutHistory": "ਪੇਆਉਟ ਇਤਿਹਾਸ",
   "noPayoutRequestsYet": "ਅਜੇ ਕੋਈ ਪੇਆਉਟ ਬੇਨਤੀ ਨਹੀਂ ਹੈ।",
-  "coinPackLabel": "₹{rupees} · {coins} ਕੋਇਨ"
+  "coinPackLabel": "₹{rupees} · {coins} ਕੋਇਨ",
+  "logOutOfAllDevices": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ",
+  "logOutOfAllDevices2": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰਨਾ ਹੈ?",
+  "logOutEverywhere": "ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ"
 }

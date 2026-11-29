@@ -1,5 +1,14 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { AreaPostKind, AreaPostVisibility, MembershipStatus } from '@prisma/client';
+import {
+  HttpException,
+  HttpStatus,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
+import {
+  AreaPostKind,
+  AreaPostVisibility,
+  MembershipStatus,
+} from '@prisma/client';
 import { AiService } from '../ai/ai.service';
 import { BlocksService } from '../blocks/blocks.service';
 import { FollowsService } from '../follows/follows.service';
@@ -9,6 +18,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { AlertsGateway } from './alerts.gateway';
 import { CreateAreaPostDto } from './dto/create-area-post.dto';
 import { EmergencyAlertService } from './emergency-alert.service';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 const EARTH_RADIUS_KM = 6371;
 /** How close (in km) counts as "nearby" for cross-pincode emergency reach. */
@@ -31,7 +41,12 @@ interface ViewerLocation {
   points: { latitude: number; longitude: number }[];
 }
 
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+function haversineKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
@@ -40,6 +55,10 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
   return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
+
+/** At most this many SOS alerts per account per window. */
+const SOS_MAX_PER_WINDOW = 2;
+const SOS_WINDOW_MS = 30 * 60 * 1000;
 
 /** Logged-out visitors: how far around the device's location to look. */
 const GUEST_RADIUS_KM = 25;
@@ -70,14 +89,17 @@ export class AreaService {
   ) {}
 
   async createAreaPost(userId: string, dto: CreateAreaPostDto) {
+    if (dto.kind === AreaPostKind.EMERGENCY_SOS)
+      await this.assertSosAllowed(userId);
     const author = await this.prisma.user.findUnique({ where: { id: userId } });
     let post = await this.prisma.areaPost.create({
       data: {
         userId,
         area: dto.area,
         pincode: author?.pincode,
-        kind: dto.kind as AreaPostKind,
-        visibility: (dto.visibility as AreaPostVisibility) ?? AreaPostVisibility.NEARBY,
+        kind: dto.kind,
+        visibility:
+          (dto.visibility as AreaPostVisibility) ?? AreaPostVisibility.NEARBY,
         title: dto.title,
         description: dto.description,
         imageUrls: dto.imageUrls ?? [],
@@ -117,7 +139,10 @@ export class AreaService {
     // missing Gemini key) just to publish a post. Silently does nothing if
     // AI isn't configured - aiGenerated stays null, which the frontend
     // already treats as "no signal" rather than "confirmed not AI".
-    this.detectAndTagAiGenerated(post.id, `${post.title}\n\n${post.description}`).catch(() => {});
+    this.detectAndTagAiGenerated(
+      post.id,
+      `${post.title}\n\n${post.description}`,
+    ).catch(() => {});
 
     return post;
   }
@@ -128,7 +153,10 @@ export class AreaService {
     if (!result) return;
     await this.prisma.areaPost.update({
       where: { id: postId },
-      data: { aiGenerated: result.likely, aiGeneratedConfidence: result.confidence },
+      data: {
+        aiGenerated: result.likely,
+        aiGeneratedConfidence: result.confidence,
+      },
     });
   }
 
@@ -157,7 +185,15 @@ export class AreaService {
       post.radiusKm != null &&
       post.latitude != null &&
       post.longitude != null &&
-      viewer.points.some((p) => haversineKm(post.latitude!, post.longitude!, p.latitude, p.longitude) <= post.radiusKm!)
+      viewer.points.some(
+        (p) =>
+          haversineKm(
+            post.latitude!,
+            post.longitude!,
+            p.latitude,
+            p.longitude,
+          ) <= post.radiusKm!,
+      )
     ) {
       return true;
     }
@@ -172,26 +208,51 @@ export class AreaService {
    * (see LOCATION_VISIT_WINDOW_DAYS), so a travelling user's feed blends
    * home and current-city posts without ever touching their home profile. */
   private async viewerLocationOf(userId?: string): Promise<ViewerLocation> {
-    if (!userId) return { pincode: undefined, latitude: undefined, longitude: undefined, pincodes: [], points: [] };
+    if (!userId)
+      return {
+        pincode: undefined,
+        latitude: undefined,
+        longitude: undefined,
+        pincodes: [],
+        points: [],
+      };
     const [user, visits] = await Promise.all([
       this.prisma.user.findUnique({ where: { id: userId } }),
       this.prisma.locationVisit.findMany({
         where: {
           userId,
-          lastSeenAt: { gte: new Date(Date.now() - LOCATION_VISIT_WINDOW_DAYS * 24 * 60 * 60 * 1000) },
+          lastSeenAt: {
+            gte: new Date(
+              Date.now() - LOCATION_VISIT_WINDOW_DAYS * 24 * 60 * 60 * 1000,
+            ),
+          },
         },
       }),
     ]);
 
-    const pincodes = [...new Set([user?.pincode, ...visits.map((v) => v.pincode)].filter((p): p is string => !!p))];
+    const pincodes = [
+      ...new Set(
+        [user?.pincode, ...visits.map((v) => v.pincode)].filter(
+          (p): p is string => !!p,
+        ),
+      ),
+    ];
     const points = [
-      ...(user?.latitude != null && user?.longitude != null ? [{ latitude: user.latitude, longitude: user.longitude }] : []),
+      ...(user?.latitude != null && user?.longitude != null
+        ? [{ latitude: user.latitude, longitude: user.longitude }]
+        : []),
       ...visits
         .filter((v) => v.latitude != null && v.longitude != null)
         .map((v) => ({ latitude: v.latitude!, longitude: v.longitude! })),
     ];
 
-    return { pincode: user?.pincode, latitude: user?.latitude, longitude: user?.longitude, pincodes, points };
+    return {
+      pincode: user?.pincode,
+      latitude: user?.latitude,
+      longitude: user?.longitude,
+      pincodes,
+      points,
+    };
   }
 
   /** Batched (not N+1) - one query for every post this viewer has saved. */
@@ -235,7 +296,9 @@ export class AreaService {
   ): T & { user: (T['user'] & { verified: boolean }) | null } {
     return {
       ...post,
-      user: post.user ? { ...post.user, verified: verifiedIds.has(post.user.id) } : null,
+      user: post.user
+        ? { ...post.user, verified: verifiedIds.has(post.user.id) }
+        : null,
     };
   }
 
@@ -269,19 +332,35 @@ export class AreaService {
     // wherever they are now just as much as around home.
     for (const point of viewer.points) {
       const emergLatDelta = EMERGENCY_NEARBY_KM / 111;
-      const emergLngDelta = EMERGENCY_NEARBY_KM / (111 * Math.cos((point.latitude * Math.PI) / 180) || 1);
+      const emergLngDelta =
+        EMERGENCY_NEARBY_KM /
+        (111 * Math.cos((point.latitude * Math.PI) / 180) || 1);
       clauses.push({
         kind: AreaPostKind.EMERGENCY_SOS,
-        latitude: { gte: point.latitude - emergLatDelta, lte: point.latitude + emergLatDelta },
-        longitude: { gte: point.longitude - emergLngDelta, lte: point.longitude + emergLngDelta },
+        latitude: {
+          gte: point.latitude - emergLatDelta,
+          lte: point.latitude + emergLatDelta,
+        },
+        longitude: {
+          gte: point.longitude - emergLngDelta,
+          lte: point.longitude + emergLngDelta,
+        },
       });
 
       const maxLatDelta = MAX_NEARBY_RADIUS_KM / 111;
-      const maxLngDelta = MAX_NEARBY_RADIUS_KM / (111 * Math.cos((point.latitude * Math.PI) / 180) || 1);
+      const maxLngDelta =
+        MAX_NEARBY_RADIUS_KM /
+        (111 * Math.cos((point.latitude * Math.PI) / 180) || 1);
       clauses.push({
         radiusKm: { not: null },
-        latitude: { gte: point.latitude - maxLatDelta, lte: point.latitude + maxLatDelta },
-        longitude: { gte: point.longitude - maxLngDelta, lte: point.longitude + maxLngDelta },
+        latitude: {
+          gte: point.latitude - maxLatDelta,
+          lte: point.latitude + maxLatDelta,
+        },
+        longitude: {
+          gte: point.longitude - maxLngDelta,
+          lte: point.longitude + maxLngDelta,
+        },
       });
     }
     return clauses;
@@ -305,23 +384,38 @@ export class AreaService {
         ...(kind ? { kind } : {}),
         ...(onlyMine && viewerUserId ? { userId: viewerUserId } : {}),
       },
-      include: { user: true, _count: { select: { interests: true, reactions: true } } },
+      include: {
+        user: { select: PUBLIC_USER_SELECT },
+        _count: { select: { interests: true, reactions: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
 
-    const [savedIds, myReactions, verifiedIds, blockedIds, mutedIds] = await Promise.all([
-      this.savedIdsOf(viewerUserId),
-      this.myReactionsOf(viewerUserId),
-      this.verifiedUserIds(posts.map((p) => p.userId)),
-      viewerUserId ? this.blocks.blockedUserIds(viewerUserId) : Promise.resolve([]),
-      viewerUserId ? this.mutes.mutedUserIds(viewerUserId) : Promise.resolve([]),
-    ]);
+    const [savedIds, myReactions, verifiedIds, blockedIds, mutedIds] =
+      await Promise.all([
+        this.savedIdsOf(viewerUserId),
+        this.myReactionsOf(viewerUserId),
+        this.verifiedUserIds(posts.map((p) => p.userId)),
+        viewerUserId
+          ? this.blocks.blockedUserIds(viewerUserId)
+          : Promise.resolve([]),
+        viewerUserId
+          ? this.mutes.mutedUserIds(viewerUserId)
+          : Promise.resolve([]),
+      ]);
     return posts
-      .filter((post) => !blockedIds.includes(post.userId) && !mutedIds.includes(post.userId))
+      .filter(
+        (post) =>
+          !blockedIds.includes(post.userId) && !mutedIds.includes(post.userId),
+      )
       .filter((post) => this.isVisibleTo(post, viewerUserId, viewer))
       .map((post) =>
         this.withVerifiedAuthor(
-          { ...post, mySaved: savedIds.has(post.id), myReaction: myReactions.get(post.id) ?? null },
+          {
+            ...post,
+            mySaved: savedIds.has(post.id),
+            myReaction: myReactions.get(post.id) ?? null,
+          },
           verifiedIds,
         ),
       );
@@ -341,7 +435,10 @@ export class AreaService {
   async listForYou(area: string, viewerUserId: string) {
     const [posts, viewerUser] = await Promise.all([
       this.listForArea(area, undefined, viewerUserId, false),
-      this.prisma.user.findUnique({ where: { id: viewerUserId }, select: { interests: true } }),
+      this.prisma.user.findUnique({
+        where: { id: viewerUserId },
+        select: { interests: true },
+      }),
     ]);
 
     const interests = (viewerUser?.interests ?? []).map((i) => i.toLowerCase());
@@ -350,7 +447,9 @@ export class AreaService {
     return posts
       .map((post) => {
         const haystack = `${post.title} ${post.description}`.toLowerCase();
-        const interestMatches = interests.filter((i) => haystack.includes(i)).length;
+        const interestMatches = interests.filter((i) =>
+          haystack.includes(i),
+        ).length;
         const engagement = post._count.interests + post._count.reactions;
         const ageHours = (now - post.createdAt.getTime()) / (1000 * 60 * 60);
         // Interest overlap dominates the score; engagement is a smaller
@@ -383,21 +482,32 @@ export class AreaService {
           longitude: { gte: lng - lngDelta, lte: lng + lngDelta },
           ...(kind ? { kind } : {}),
         },
-        include: { user: true, _count: { select: { interests: true, reactions: true } } },
+        include: {
+          user: { select: PUBLIC_USER_SELECT },
+          _count: { select: { interests: true, reactions: true } },
+        },
       }),
       this.viewerLocationOf(viewerUserId),
     ]);
 
-    const [savedIds, myReactions, verifiedIds, blockedIds, mutedIds] = await Promise.all([
-      this.savedIdsOf(viewerUserId),
-      this.myReactionsOf(viewerUserId),
-      this.verifiedUserIds(candidates.map((p) => p.userId)),
-      viewerUserId ? this.blocks.blockedUserIds(viewerUserId) : Promise.resolve([]),
-      viewerUserId ? this.mutes.mutedUserIds(viewerUserId) : Promise.resolve([]),
-    ]);
+    const [savedIds, myReactions, verifiedIds, blockedIds, mutedIds] =
+      await Promise.all([
+        this.savedIdsOf(viewerUserId),
+        this.myReactionsOf(viewerUserId),
+        this.verifiedUserIds(candidates.map((p) => p.userId)),
+        viewerUserId
+          ? this.blocks.blockedUserIds(viewerUserId)
+          : Promise.resolve([]),
+        viewerUserId
+          ? this.mutes.mutedUserIds(viewerUserId)
+          : Promise.resolve([]),
+      ]);
 
     return candidates
-      .filter((post) => !blockedIds.includes(post.userId) && !mutedIds.includes(post.userId))
+      .filter(
+        (post) =>
+          !blockedIds.includes(post.userId) && !mutedIds.includes(post.userId),
+      )
       .filter((post) => this.isVisibleTo(post, viewerUserId, viewer))
       .map((post) =>
         this.withVerifiedAuthor(
@@ -412,6 +522,28 @@ export class AreaService {
       )
       .filter((post) => post.distanceKm <= radiusKm)
       .sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  /**
+   * An SOS pushes an alert to everyone nearby, so one account (or a stolen
+   * phone) must not be able to fire them off repeatedly - per account, on
+   * top of the per-IP route limit. A genuine emergency needs one alert; a
+   * second is allowed in case the first had a mistake.
+   */
+  private async assertSosAllowed(userId: string) {
+    const recent = await this.prisma.areaPost.count({
+      where: {
+        userId,
+        kind: AreaPostKind.EMERGENCY_SOS,
+        createdAt: { gte: new Date(Date.now() - SOS_WINDOW_MS) },
+      },
+    });
+    if (recent >= SOS_MAX_PER_WINDOW) {
+      throw new HttpException(
+        'You have already sent an emergency alert. If you are in danger, call 112.',
+        HttpStatus.TOO_MANY_REQUESTS,
+      );
+    }
   }
 
   /**
@@ -435,7 +567,8 @@ export class AreaService {
 
     if (lat !== undefined && lng !== undefined) {
       const latDelta = GUEST_RADIUS_KM / 111;
-      const lngDelta = GUEST_RADIUS_KM / (111 * Math.cos((lat * Math.PI) / 180) || 1);
+      const lngDelta =
+        GUEST_RADIUS_KM / (111 * Math.cos((lat * Math.PI) / 180) || 1);
       const viewer: ViewerLocation = {
         pincode: undefined,
         latitude: lat,
@@ -455,10 +588,17 @@ export class AreaService {
       });
       const nearby = candidates
         .filter((post) => this.isVisibleTo(post, undefined, viewer))
-        .filter((post) => haversineKm(lat, lng, post.latitude!, post.longitude!) <= GUEST_RADIUS_KM)
+        .filter(
+          (post) =>
+            haversineKm(lat, lng, post.latitude!, post.longitude!) <=
+            GUEST_RADIUS_KM,
+        )
         .slice(0, GUEST_FEED_LIMIT);
       if (nearby.length > 0) {
-        return { scope: 'nearby' as const, items: await this.toPublicPosts(nearby) };
+        return {
+          scope: 'nearby' as const,
+          items: await this.toPublicPosts(nearby),
+        };
       }
     }
 
@@ -472,7 +612,12 @@ export class AreaService {
   }
 
   private async toPublicPosts<
-    T extends { userId: string; latitude: number | null; longitude: number | null; user: { id: string } },
+    T extends {
+      userId: string;
+      latitude: number | null;
+      longitude: number | null;
+      user: { id: string };
+    },
   >(posts: T[]) {
     const verifiedIds = await this.verifiedUserIds(posts.map((p) => p.userId));
     return posts.map((post) => ({
@@ -496,23 +641,36 @@ export class AreaService {
    * project notes.
    */
   async nearbyActiveCounts(viewerUserId: string) {
-    const viewer = await this.prisma.user.findUnique({ where: { id: viewerUserId } });
+    const viewer = await this.prisma.user.findUnique({
+      where: { id: viewerUserId },
+    });
     if (viewer?.latitude == null || viewer?.longitude == null) {
       return { within1Km: 0, within5Km: 0 };
     }
 
-    const connectedIds = this.alerts.getConnectedUserIds().filter((id) => id !== viewerUserId);
+    const connectedIds = this.alerts
+      .getConnectedUserIds()
+      .filter((id) => id !== viewerUserId);
     if (connectedIds.length === 0) return { within1Km: 0, within5Km: 0 };
 
     const active = await this.prisma.user.findMany({
-      where: { id: { in: connectedIds }, latitude: { not: null }, longitude: { not: null } },
+      where: {
+        id: { in: connectedIds },
+        latitude: { not: null },
+        longitude: { not: null },
+      },
       select: { latitude: true, longitude: true },
     });
 
     let within1Km = 0;
     let within5Km = 0;
     for (const u of active) {
-      const distance = haversineKm(viewer.latitude, viewer.longitude, u.latitude!, u.longitude!);
+      const distance = haversineKm(
+        viewer.latitude,
+        viewer.longitude,
+        u.latitude!,
+        u.longitude!,
+      );
       if (distance <= 5) within5Km++;
       if (distance <= 1) within1Km++;
     }
@@ -523,7 +681,10 @@ export class AreaService {
     const [post, viewer] = await Promise.all([
       this.prisma.areaPost.findUnique({
         where: { id },
-        include: { user: true, _count: { select: { interests: true, reactions: true } } },
+        include: {
+          user: { select: PUBLIC_USER_SELECT },
+          _count: { select: { interests: true, reactions: true } },
+        },
       }),
       this.viewerLocationOf(viewerUserId),
     ]);
@@ -534,15 +695,21 @@ export class AreaService {
 
     let myInterest = false;
     let mySaved = false;
-    let interestedUsers: { id: string; name: string | null; avatarUrl: string | null }[] | undefined;
+    let interestedUsers:
+      | { id: string; name: string | null; avatarUrl: string | null }[]
+      | undefined;
 
     if (viewerUserId) {
       const [existingInterest, existingSave] = await Promise.all([
         this.prisma.areaPostInterest.findUnique({
-          where: { areaPostId_userId: { areaPostId: id, userId: viewerUserId } },
+          where: {
+            areaPostId_userId: { areaPostId: id, userId: viewerUserId },
+          },
         }),
         this.prisma.areaPostSave.findUnique({
-          where: { areaPostId_userId: { areaPostId: id, userId: viewerUserId } },
+          where: {
+            areaPostId_userId: { areaPostId: id, userId: viewerUserId },
+          },
         }),
       ]);
       myInterest = !!existingInterest;
@@ -551,7 +718,9 @@ export class AreaService {
       if (post.userId === viewerUserId) {
         const interests = await this.prisma.areaPostInterest.findMany({
           where: { areaPostId: id },
-          include: { user: { select: { id: true, name: true, avatarUrl: true } } },
+          include: {
+            user: { select: { id: true, name: true, avatarUrl: true } },
+          },
           orderBy: { createdAt: 'desc' },
         });
         interestedUsers = interests.map((i) => i.user);
@@ -605,7 +774,9 @@ export class AreaService {
   }
 
   async removeReaction(areaPostId: string, userId: string) {
-    await this.prisma.areaPostReaction.deleteMany({ where: { areaPostId, userId } });
+    await this.prisma.areaPostReaction.deleteMany({
+      where: { areaPostId, userId },
+    });
     return this.reactionSummary(areaPostId, userId);
   }
 
@@ -646,8 +817,14 @@ export class AreaService {
 
   private async notifyFollowersOfInterest(areaPostId: string, userId: string) {
     const [user, post] = await Promise.all([
-      this.prisma.user.findUnique({ where: { id: userId }, select: { name: true } }),
-      this.prisma.areaPost.findUnique({ where: { id: areaPostId }, select: { title: true } }),
+      this.prisma.user.findUnique({
+        where: { id: userId },
+        select: { name: true },
+      }),
+      this.prisma.areaPost.findUnique({
+        where: { id: areaPostId },
+        select: { title: true },
+      }),
     ]);
     if (!user || !post) return;
 
@@ -673,7 +850,10 @@ export class AreaService {
   async listSaved(userId: string) {
     const posts = await this.prisma.areaPost.findMany({
       where: { saves: { some: { userId } } },
-      include: { user: true, _count: { select: { interests: true, reactions: true } } },
+      include: {
+        user: { select: PUBLIC_USER_SELECT },
+        _count: { select: { interests: true, reactions: true } },
+      },
       orderBy: { createdAt: 'desc' },
     });
     const [myReactions, verifiedIds] = await Promise.all([
@@ -682,7 +862,11 @@ export class AreaService {
     ]);
     return posts.map((post) =>
       this.withVerifiedAuthor(
-        { ...post, mySaved: true, myReaction: myReactions.get(post.id) ?? null },
+        {
+          ...post,
+          mySaved: true,
+          myReaction: myReactions.get(post.id) ?? null,
+        },
         verifiedIds,
       ),
     );

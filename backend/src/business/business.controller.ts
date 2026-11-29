@@ -1,4 +1,13 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -7,6 +16,7 @@ import { BusinessService } from './business.service';
 import { SendBroadcastDto } from './dto/send-broadcast.dto';
 import { UpsertBusinessProfileDto } from './dto/upsert-business-profile.dto';
 import { UpsertCatalogItemDto } from './dto/upsert-catalog-item.dto';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('business')
 @ApiBearerAuth()
@@ -15,8 +25,12 @@ import { UpsertCatalogItemDto } from './dto/upsert-catalog-item.dto';
 export class BusinessController {
   constructor(private readonly business: BusinessService) {}
 
+  @CreateThrottle()
   @Post('profile')
-  upsertProfile(@CurrentUser() user: { userId: string }, @Body() dto: UpsertBusinessProfileDto) {
+  upsertProfile(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: UpsertBusinessProfileDto,
+  ) {
     return this.business.upsertProfile(user.userId, dto);
   }
 
@@ -26,7 +40,10 @@ export class BusinessController {
   }
 
   @Get('profile/:userId')
-  getPublicProfile(@Param('userId') userId: string, @CurrentUser() user: { userId: string }) {
+  getPublicProfile(
+    @Param('userId') userId: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.business.getPublicProfile(userId, user.userId);
   }
 
@@ -40,8 +57,12 @@ export class BusinessController {
     return this.business.getCatalogItem(itemId);
   }
 
+  @CreateThrottle()
   @Post('catalog')
-  addCatalogItem(@CurrentUser() user: { userId: string }, @Body() dto: UpsertCatalogItemDto) {
+  addCatalogItem(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: UpsertCatalogItemDto,
+  ) {
     return this.business.addCatalogItem(user.userId, dto);
   }
 
@@ -55,13 +76,19 @@ export class BusinessController {
   }
 
   @Delete('catalog/:itemId')
-  deleteCatalogItem(@Param('itemId') itemId: string, @CurrentUser() user: { userId: string }) {
+  deleteCatalogItem(
+    @Param('itemId') itemId: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.business.deleteCatalogItem(user.userId, itemId);
   }
 
   @Throttle({ default: { limit: 3, ttl: 60_000 } })
   @Post('broadcast')
-  sendBroadcast(@CurrentUser() user: { userId: string }, @Body() dto: SendBroadcastDto) {
+  sendBroadcast(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: SendBroadcastDto,
+  ) {
     return this.business.sendBroadcast(user.userId, dto);
   }
 

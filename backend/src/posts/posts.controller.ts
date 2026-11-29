@@ -1,4 +1,12 @@
-import { Body, Controller, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { PostType } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -7,6 +15,7 @@ import { SocietyRolesGuard } from '../memberships/guards/society-roles.guard';
 import { CreateCommentDto } from './dto/create-comment.dto';
 import { CreatePostDto } from './dto/create-post.dto';
 import { PostsService } from './posts.service';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 
 @ApiTags('posts')
 @ApiBearerAuth()
@@ -15,6 +24,7 @@ import { PostsService } from './posts.service';
 export class PostsController {
   constructor(private readonly posts: PostsService) {}
 
+  @CreateThrottle()
   @Post()
   create(
     @Param('societyId') societyId: string,
@@ -30,10 +40,14 @@ export class PostsController {
   }
 
   @Get(':postId')
-  findOne(@Param('societyId') societyId: string, @Param('postId') postId: string) {
+  findOne(
+    @Param('societyId') societyId: string,
+    @Param('postId') postId: string,
+  ) {
     return this.posts.findOne(societyId, postId);
   }
 
+  @CommentThrottle()
   @Post(':postId/comments')
   addComment(
     @Param('societyId') societyId: string,

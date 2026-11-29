@@ -1,4 +1,14 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { JobStatus, JobType } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -7,6 +17,7 @@ import { ApplyJobDto } from './dto/apply-job.dto';
 import { CreateJobDto } from './dto/create-job.dto';
 import { UpdateApplicationStatusDto } from './dto/update-application-status.dto';
 import { JobsService } from './jobs.service';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 
 @ApiTags('jobs')
 @ApiBearerAuth()
@@ -15,6 +26,7 @@ import { JobsService } from './jobs.service';
 export class JobsController {
   constructor(private readonly jobs: JobsService) {}
 
+  @CreateThrottle()
   @Post()
   create(@CurrentUser() user: { userId: string }, @Body() dto: CreateJobDto) {
     return this.jobs.create(user.userId, dto);
@@ -55,6 +67,7 @@ export class JobsController {
     return this.jobs.remove(id, user.userId);
   }
 
+  @CommentThrottle()
   @Post(':id/apply')
   apply(
     @Param('id') id: string,
@@ -65,7 +78,10 @@ export class JobsController {
   }
 
   @Get(':id/applications')
-  listApplications(@Param('id') id: string, @CurrentUser() user: { userId: string }) {
+  listApplications(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.jobs.listApplications(id, user.userId);
   }
 
@@ -76,6 +92,11 @@ export class JobsController {
     @CurrentUser() user: { userId: string },
     @Body() dto: UpdateApplicationStatusDto,
   ) {
-    return this.jobs.updateApplicationStatus(id, applicationId, user.userId, dto.status);
+    return this.jobs.updateApplicationStatus(
+      id,
+      applicationId,
+      user.userId,
+      dto.status,
+    );
   }
 }

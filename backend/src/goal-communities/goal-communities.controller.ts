@@ -1,10 +1,20 @@
-import { Body, Controller, Delete, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CheckInDto } from './dto/check-in.dto';
 import { CreateGoalCommunityDto } from './dto/create-goal-community.dto';
 import { GoalCommunitiesService } from './goal-communities.service';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 
 @ApiTags('goal-communities')
 @ApiBearerAuth()
@@ -13,13 +23,20 @@ import { GoalCommunitiesService } from './goal-communities.service';
 export class GoalCommunitiesController {
   constructor(private readonly goalCommunities: GoalCommunitiesService) {}
 
+  @CreateThrottle()
   @Post()
-  create(@CurrentUser() user: { userId: string }, @Body() dto: CreateGoalCommunityDto) {
+  create(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: CreateGoalCommunityDto,
+  ) {
     return this.goalCommunities.create(user.userId, dto);
   }
 
   @Get()
-  list(@CurrentUser() user: { userId: string }, @Query('category') category?: string) {
+  list(
+    @CurrentUser() user: { userId: string },
+    @Query('category') category?: string,
+  ) {
     return this.goalCommunities.list(user.userId, category);
   }
 
@@ -38,6 +55,7 @@ export class GoalCommunitiesController {
     return this.goalCommunities.leave(id, user.userId);
   }
 
+  @CommentThrottle()
   @Post(':id/check-in')
   checkIn(
     @Param('id') id: string,

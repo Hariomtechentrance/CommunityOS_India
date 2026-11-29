@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 import {
   ArrayMaxSize,
   IsArray,
@@ -6,7 +7,6 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-  IsUrl,
   MinLength,
 } from 'class-validator';
 
@@ -32,7 +32,10 @@ export class CreateListingDto {
   @IsString()
   description: string;
 
-  @ApiPropertyOptional({ example: 1500, description: 'Omit for free/donate listings' })
+  @ApiPropertyOptional({
+    example: 1500,
+    description: 'Omit for free/donate listings',
+  })
   @IsOptional()
   @IsNumber()
   price?: number;
@@ -41,6 +44,6 @@ export class CreateListingDto {
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(5)
-  @IsUrl({}, { each: true })
+  @IsMediaUrl({ each: true })
   imageUrls?: string[];
 }

@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { RsvpStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateEventDto } from './dto/create-event.dto';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class EventsService {
@@ -23,7 +24,7 @@ export class EventsService {
   listForSociety(societyId: string) {
     return this.prisma.event.findMany({
       where: { societyId },
-      include: { author: true, rsvps: true },
+      include: { author: { select: PUBLIC_USER_SELECT }, rsvps: true },
       orderBy: { startAt: 'asc' },
     });
   }
@@ -31,7 +32,10 @@ export class EventsService {
   async findOne(societyId: string, eventId: string) {
     const event = await this.prisma.event.findUnique({
       where: { id: eventId },
-      include: { author: true, rsvps: { include: { user: true } } },
+      include: {
+        author: { select: PUBLIC_USER_SELECT },
+        rsvps: { include: { user: { select: PUBLIC_USER_SELECT } } },
+      },
     });
     if (!event || event.societyId !== societyId) {
       throw new NotFoundException('Event not found');
@@ -39,8 +43,15 @@ export class EventsService {
     return event;
   }
 
-  async rsvp(societyId: string, eventId: string, userId: string, status: RsvpStatus) {
-    const event = await this.prisma.event.findUnique({ where: { id: eventId } });
+  async rsvp(
+    societyId: string,
+    eventId: string,
+    userId: string,
+    status: RsvpStatus,
+  ) {
+    const event = await this.prisma.event.findUnique({
+      where: { id: eventId },
+    });
     if (!event || event.societyId !== societyId) {
       throw new NotFoundException('Event not found');
     }

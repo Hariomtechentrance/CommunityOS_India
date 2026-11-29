@@ -696,5 +696,10 @@
   "submitRequest": "ଅନୁରୋଧ ଦାଖଲ କରନ୍ତୁ",
   "payoutHistory": "ପେଆଉଟ୍ ଇତିହାସ",
   "noPayoutRequestsYet": "ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ପେଆଉଟ୍ ଅନୁରୋଧ ନାହିଁ।",
-  "coinPackLabel": "₹{rupees} · {coins} କଏନ୍"
+  "coinPackLabel": "₹{rupees} · {coins} କଏନ୍",
+  "logOutOfAllDevices": "ସମସ୍ତ ଡିଭାଇସ୍‌ରୁ ଲଗ୍ ଆଉଟ୍ କରନ୍ତୁ",
+  "useThisIfYouLostYour": "ଯଦି ଆପଣଙ୍କର ଫୋନ୍ ହଜିଯାଇଛି କିମ୍ବା ଆପଣ ଭାବୁଛନ୍ତି ଯେ ଅନ୍ୟ କେହି ସାଇନ୍ ଇନ୍ କରିଛନ୍ତି, ତେବେ ଏହାକୁ ବ୍ୟବହାର କରନ୍ତୁ",
+  "logOutOfAllDevices2": "ସମସ୍ତ ଡିଭାଇସ୍‌ରୁ ଲଗ୍ ଆଉଟ୍ କରିବେ?",
+  "youWillBeSignedOutEverywhere": "ଏହି ଫୋନ୍ ସମେତ ସମସ୍ତ ସ୍ଥାନରୁ ଆପଣଙ୍କୁ ସାଇନ୍ ଆଉଟ୍ କରାଯିବ। Google କିମ୍ବା ଆପଣଙ୍କର ଫୋନ୍ ନମ୍ବର ସହିତ ପୁନର୍ବାର ସାଇନ୍ ଇନ୍ କରନ୍ତୁ।",
+  "logOutEverywhere": "ସମସ୍ତ ସ୍ଥାନରୁ ଲଗ୍ ଆଉଟ୍ କରନ୍ତୁ"
 }

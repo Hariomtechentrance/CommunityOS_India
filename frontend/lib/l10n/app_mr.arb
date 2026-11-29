@@ -312,6 +312,7 @@
   "useCurrentLocation": "सध्याचे स्थान वापरा",
   "sendEmergencyAlert": "आपत्कालीन अलर्ट पाठवा",
   "eventsAroundYou": "तुमच्या आसपासचे इव्हेंट्स",
+  "weDonTHaveExactCoordinates": "आमच्याकडे तुमच्या क्षेत्राचे अचूक निर्देशक नाहीत. तुमच्या प्रोफाइल सेटअपमधून \"Use my current location\" वापर रा.",
   "noEventsNearbyRightNow": "सध्या जवळ कोणतेही इव्हेंट नाहीत.",
   "nearbyBusinessesOnMap": "नकाशावर जवळील व्यवसाय",
   "viewDetails": "तपशील पहा",
@@ -699,5 +700,10 @@
   "submitRequest": "विनंती सबमिट करा",
   "payoutHistory": "पेआउट इतिहास",
   "noPayoutRequestsYet": "अद्याप कोणतीही पेआउट विनंती नाही.",
-  "coinPackLabel": "₹{rupees} · {coins} कॉइन्स"
+  "coinPackLabel": "₹{rupees} · {coins} कॉइन्स",
+  "logOutOfAllDevices": "सर्व डिव्हाइसमधून लॉग आउट करा",
+  "useThisIfYouLostYour": "जर तुमचा फोन हरवला असेल किंवा इतर कोणी साइन इन केले आहे असे वाटत असेल तर हे वापर रा",
+  "logOutOfAllDevices2": "सर्व डिव्हाइसमधून लॉग आउट करायचे?",
+  "youWillBeSignedOutEverywhere": "या फोनसह सर्वच ठिकाणाहून तुम्हाला साइन आउट केले जाईल. Google किंवा तुमच्या फोन नंबरसह पुन्हा साइन इन करा.",
+  "logOutEverywhere": "सर्व ठिकाणाहून लॉग आउट करा"
 }

@@ -1,4 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 import {
   ArrayMaxSize,
   IsArray,
@@ -7,7 +8,6 @@ import {
   IsNumber,
   IsOptional,
   IsString,
-  IsUrl,
   Min,
   MinLength,
 } from 'class-validator';
@@ -48,7 +48,9 @@ export class CreateAreaPostDto {
   @MinLength(2)
   title: string;
 
-  @ApiProperty({ example: 'Road closed for repairs near the water tank, expect delays.' })
+  @ApiProperty({
+    example: 'Road closed for repairs near the water tank, expect delays.',
+  })
   @IsString()
   description: string;
 
@@ -56,7 +58,7 @@ export class CreateAreaPostDto {
   @IsOptional()
   @IsArray()
   @ArrayMaxSize(5)
-  @IsUrl({}, { each: true })
+  @IsMediaUrl({ each: true })
   imageUrls?: string[];
 
   @ApiPropertyOptional({ example: 'Near Satpur MIDC water tank' })
@@ -100,9 +102,11 @@ export class CreateAreaPostDto {
   @IsString()
   offerText?: string;
 
-  @ApiPropertyOptional({ example: 'https://media.example.com/videos/u1/clip.mp4' })
+  @ApiPropertyOptional({
+    example: 'https://media.example.com/videos/u1/clip.mp4',
+  })
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   videoUrl?: string;
 
   @ApiPropertyOptional({ example: 2.5, description: 'Trim start, in seconds' })
@@ -115,9 +119,11 @@ export class CreateAreaPostDto {
   @IsNumber()
   videoTrimEnd?: number;
 
-  @ApiPropertyOptional({ example: 'https://media.example.com/audio/u1/note.m4a' })
+  @ApiPropertyOptional({
+    example: 'https://media.example.com/audio/u1/note.m4a',
+  })
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   audioUrl?: string;
 
   @ApiPropertyOptional({ enum: EMERGENCY_CATEGORIES })

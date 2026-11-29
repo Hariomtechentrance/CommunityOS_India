@@ -1,5 +1,14 @@
 import { ApiPropertyOptional, ApiProperty } from '@nestjs/swagger';
-import { IsArray, IsBoolean, IsNumber, IsOptional, IsString, Min, MinLength } from 'class-validator';
+import {
+  IsArray,
+  IsBoolean,
+  IsNumber,
+  IsOptional,
+  IsString,
+  Min,
+  MinLength,
+} from 'class-validator';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 
 export class UpsertCatalogItemDto {
   @ApiProperty({ example: 'Alphonso Mango (1kg)' })
@@ -21,7 +30,7 @@ export class UpsertCatalogItemDto {
   @ApiPropertyOptional({ type: [String] })
   @IsOptional()
   @IsArray()
-  @IsString({ each: true })
+  @IsMediaUrl({ each: true })
   imageUrls?: string[];
 
   @ApiPropertyOptional({ default: true })

@@ -695,5 +695,10 @@
   "submitRequest": "थिसननाय थिसन",
   "payoutHistory": "पेआउट बाथ्राफारि",
   "noPayoutRequestsYet": "जेबो पेआउट खावलायनाय गैया।",
-  "coinPackLabel": "₹{rupees} · {coins} कन"
+  "coinPackLabel": "₹{rupees} · {coins} कन",
+  "logOutOfAllDevices": "फुंमब्लुम डिभाइसफोरनिफ्राय ल'ग आउट खालाम",
+  "useThisIfYouLostYour": "जुदि नोंनि फ'न खोमानांदों मालाबा बोरैबा गुबुन सिङाव थिनांदोंब्ला बेखौ बाहाय",
+  "logOutOfAllDevices2": "गासै दिभाइसफोरनिफ्राय ल'ग आउत खालामनांगोन नामा?",
+  "youWillBeSignedOutEverywhere": "बे फनखौ लानानै गासै जायगाफ्रायनो नोंखौ ल'ग आउत खालामगोन। Google एबा नोंनि फन नम्बरजों फिन साइन इन खालाम।",
+  "logOutEverywhere": "गासै जायगायाव ल'ग आउत खालाम"
 }

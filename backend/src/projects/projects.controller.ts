@@ -1,10 +1,19 @@
-import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreateProjectUpdateDto } from './dto/create-project-update.dto';
 import { CreateProjectDto } from './dto/create-project.dto';
 import { ProjectsService } from './projects.service';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 
 @ApiTags('projects')
 @ApiBearerAuth()
@@ -13,8 +22,12 @@ import { ProjectsService } from './projects.service';
 export class ProjectsController {
   constructor(private readonly projects: ProjectsService) {}
 
+  @CreateThrottle()
   @Post('projects')
-  create(@CurrentUser() user: { userId: string }, @Body() dto: CreateProjectDto) {
+  create(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: CreateProjectDto,
+  ) {
     return this.projects.create(user.userId, dto);
   }
 
@@ -28,6 +41,7 @@ export class ProjectsController {
     return this.projects.findOne(id);
   }
 
+  @CommentThrottle()
   @Post('projects/:id/updates')
   addUpdate(
     @Param('id') id: string,

@@ -82,6 +82,7 @@
   "pillarJobsFeature2": "स्थानीय भर्ती",
   "pillarJobsFeature3": "त्वरित जवाब",
   "somethingWentWrong": "कुझ गलत होइ गेआ",
+  "ourAiDetectorThinksThisText": "साडा AI डिटैक्टर ए सोचदा ऐ कि एह टॅक्स्ट AI द्वारा बनाया गेआ हो सकदा ऐ। एह इक ऑटोमैटिक अंदाजा ऐ, कोई तस्दीकशुदा तथ्य नेईं।",
   "possiblyAiWritten2": "संभवतः AI-लिखत",
   "speakToType": "बोलियै टाइप करो",
   "speechRecognitionUnavailable": "स्पीच रिकग्निशन उपलब्ध नेईं ऐ",
@@ -104,6 +105,7 @@
   "sponsored": "प्रायोजित",
   "learnMore": "होर जाणो",
   "askTheCommunity": "समुदाय कोले पुच्छो",
+  "askAnythingAboutThisCommunityS": "इस कम्युनिटी दे हाल दे नोटीसां, इवेंटां ते पोस्टां बारे कुच्छ बी पुच्छो - मिसाल तौर पर \"क्या इस हफ्ते कोई मीटअप ऐ?\"",
   "askAQuestion": "इक सवाल पुच्छो...",
   "translateTo": "अनुवाद करो",
   "close": "बंद करो",
@@ -530,6 +532,7 @@
   "createASociety": "एक सोसायटी बनाओ",
   "youWillBecomeThisSocietyS": "तुस अपने आप इस सोसायटी दे कमिटी एडमिन बणी जावोगे.",
   "collegeEmailDomainOptional": "कॉलेज ईमेल डोमेन (वैकल्पिक)",
+  "shownToJoinersAsWhatTheir": "जुड़न आलेखें गी दस्सा जांदा ऐ जे उनुंदी कॉलेज ईमेल किथें खत्म होनी चाहिदी ऐ। इह अलग कन्नै वेरीफाई नी होंदा - तुस हर इक रिक्वेस्ट दी मंजूरी देंदे ओ।",
   "createSociety": "सोसायटी बनाओ",
   "findYourSociety": "अपनी सोसायटी लब्भो",
   "collegeName": "कॉलेज दा नां",
@@ -694,5 +697,10 @@
   "submitRequest": "बेनती सबमिट करो",
   "payoutHistory": "पेआउट इतिहास",
   "noPayoutRequestsYet": "अभी तकर कोई पेआउट अनुरोध नेईं ऐ।",
-  "coinPackLabel": "₹{rupees} · {coins} सिक्के"
+  "coinPackLabel": "₹{rupees} · {coins} सिक्के",
+  "logOutOfAllDevices": "सभें डियाइसें थमां लॉग आऊट करो",
+  "useThisIfYouLostYour": "जेकर तुंदा फोन खोई गेरै हा ओ तां तुसेंदे सोचना जे कियोई होर साइन इन होई गेरै दा त तां इसदा इस्तेमाल करो",
+  "logOutOfAllDevices2": "सभें डियाइसें थमां लॉग आऊट करो?",
+  "youWillBeSignedOutEverywhere": "तुसेंदी इस फोन समेत हर थाह्मां साइन आऊट होई जोगी। Google जां अपने फोन नंबरा कन्नै दोबारा साइन इन करो।",
+  "logOutEverywhere": "हर थांई थमां लॉग आऊट करो"
 }

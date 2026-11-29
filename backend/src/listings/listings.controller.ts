@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { ListingCategory, ListingStatus } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -7,6 +16,7 @@ import { SocietyRolesGuard } from '../memberships/guards/society-roles.guard';
 import { CreateListingDto } from './dto/create-listing.dto';
 import { UpdateListingStatusDto } from './dto/update-listing-status.dto';
 import { ListingsService } from './listings.service';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('listings')
 @ApiBearerAuth()
@@ -15,6 +25,7 @@ import { ListingsService } from './listings.service';
 export class ListingsController {
   constructor(private readonly listings: ListingsService) {}
 
+  @CreateThrottle()
   @Post()
   create(
     @Param('societyId') societyId: string,
@@ -34,7 +45,10 @@ export class ListingsController {
   }
 
   @Get(':listingId')
-  findOne(@Param('societyId') societyId: string, @Param('listingId') listingId: string) {
+  findOne(
+    @Param('societyId') societyId: string,
+    @Param('listingId') listingId: string,
+  ) {
     return this.listings.findOne(societyId, listingId);
   }
 
@@ -45,6 +59,11 @@ export class ListingsController {
     @CurrentUser() user: { userId: string },
     @Body() dto: UpdateListingStatusDto,
   ) {
-    return this.listings.updateStatus(societyId, listingId, user.userId, dto.status as ListingStatus);
+    return this.listings.updateStatus(
+      societyId,
+      listingId,
+      user.userId,
+      dto.status,
+    );
   }
 }

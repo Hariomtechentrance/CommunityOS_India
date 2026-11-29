@@ -8,6 +8,7 @@ import '../../core/session/session_controller.dart';
 import '../../core/settings/data_saver_controller.dart';
 import '../../core/settings/text_scale_controller.dart';
 import '../../core/widgets/max_width_box.dart';
+import '../auth/auth_repository.dart';
 import '../users/user_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
@@ -205,6 +206,12 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => ref.read(sessionControllerProvider.notifier).logout(),
             ),
             ListTile(
+              leading: const Icon(Icons.devices_other, color: Colors.red),
+              title: Text(context.l10n.logOutOfAllDevices, style: TextStyle(color: Colors.red)),
+              subtitle: Text(context.l10n.useThisIfYouLostYour),
+              onTap: () => _confirmLogoutEverywhere(context, ref),
+            ),
+            ListTile(
               leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
               title: Text(context.l10n.deleteAccount, style: TextStyle(color: Colors.red)),
               subtitle: Text(context.l10n.permanentlyRemovesYourProfilePostsAnd),
@@ -214,6 +221,38 @@ class SettingsScreen extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// Ends every session of this account - all phones and browsers, this one
+  /// included - e.g. after a lost or stolen phone.
+  Future<void> _confirmLogoutEverywhere(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(context.l10n.logOutOfAllDevices2),
+        content: Text(context.l10n.youWillBeSignedOutEverywhere),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(context.l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(context.l10n.logOutEverywhere),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await ref.read(authRepositoryProvider).logoutEverywhere();
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
+      }
+      return;
+    }
+    await ref.read(sessionControllerProvider.notifier).logout();
   }
 
   Future<void> _confirmDeleteAccount(BuildContext context, WidgetRef ref) async {

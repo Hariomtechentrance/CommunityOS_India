@@ -103,6 +103,7 @@
   "budget2": "{value} · ₹{value2} బడ్జెట్",
   "completePayment": "చెల్లింపు పూర్తి చేయండి",
   "sponsored": "ప్రాయోజితం",
+  "learnMore": "ఇంకా తెలుసుకోండి",
   "askTheCommunity": "కమ్యూనిటీని అడగండి",
   "askAnythingAboutThisCommunityS": "ఈ కమ్యూనిటీకి సంబంధించిన తాజా నోటీసులు, ఈవెంట్‌లు మరియు పోస్ట్‌ల గురించి ఏదైనా అడగండి - ఉదా. \"ఈ వారం ఏమైనా మీటప్‌లు ఉన్నాయా?\"",
   "askAQuestion": "ఒక ప్రశ్న అడగండి...",
@@ -696,5 +697,10 @@
   "submitRequest": "అభ్యర్థనను సమర్పించండి",
   "payoutHistory": "పేఅవుట్ చరిత్ర",
   "noPayoutRequestsYet": "ఇంకా పేఅవుట్ అభ్యర్థనలు లేవు.",
-  "coinPackLabel": "₹{rupees} · {coins} కాయిన్స్"
+  "coinPackLabel": "₹{rupees} · {coins} కాయిన్స్",
+  "logOutOfAllDevices": "అన్ని పరికరాల నుండి లాగ్ అవుట్ చేయండి",
+  "useThisIfYouLostYour": "మీ ఫోన్ పోయినా లేదా వేరే ఎవరైనా సైన్ ఇన్ చేశారని భావిస్తే దీన్ని ఉపయోగించండి",
+  "logOutOfAllDevices2": "అన్ని పరికరాల నుండి లాగ్ అవుట్ చేయాలా?",
+  "youWillBeSignedOutEverywhere": "ఈ ఫోన్‌తో సహా ప్రతిచోటా మీరు సైన్ అవుట్ చేయబడతారు. Google లేదా మీ ఫోన్ నంబర్‌తో మళ్లీ సైన్ ఇన్ చేయండి.",
+  "logOutEverywhere": "ప్రతిచోటా లాగ్ అవుట్ చేయండి"
 }

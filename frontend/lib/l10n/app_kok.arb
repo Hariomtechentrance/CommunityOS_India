@@ -697,5 +697,10 @@
   "submitRequest": "विनंती सादर करा",
   "payoutHistory": "पेआउट इतिहास",
   "noPayoutRequestsYet": "सद्या कोणतीही पेआउट विनंती ना.",
-  "coinPackLabel": "₹{rupees} · {coins} कोइन्स"
+  "coinPackLabel": "₹{rupees} · {coins} कोइन्स",
+  "logOutOfAllDevices": "सगळ्या डिव्हाइसांवरून लॉग आउट करा",
+  "useThisIfYouLostYour": "तुमचो फोन हरवलो जाल्यार वा कोणतरी हेर कुणगाणें साइन इन केला अशें दिसल्यार हाचो वापर करा",
+  "logOutOfAllDevices2": "सगळ्या डिव्हाइसांवरून लॉग आउट करप?",
+  "youWillBeSignedOutEverywhere": "ह्या फोनसह सगलेकडे तुमका साइन आउट करतले. Google वा तुमच्या फोन नंबरान परतून साइन इन करा.",
+  "logOutEverywhere": "सगलेकडे लॉग आउट करा"
 }

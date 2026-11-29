@@ -2354,4 +2354,21 @@ class AppLocalizationsOr extends AppLocalizations {
   String coinPackLabel(Object rupees, Object coins) {
     return '₹$rupees · $coins କଏନ୍';
   }
+
+  @override
+  String get logOutOfAllDevices => 'Log out of all devices';
+
+  @override
+  String get useThisIfYouLostYour =>
+      'Use this if you lost your phone or think someone else is signed in';
+
+  @override
+  String get logOutOfAllDevices2 => 'Log out of all devices?';
+
+  @override
+  String get youWillBeSignedOutEverywhere =>
+      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+
+  @override
+  String get logOutEverywhere => 'Log out everywhere';
 }

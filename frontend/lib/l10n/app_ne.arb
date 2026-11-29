@@ -526,6 +526,7 @@
   "deleteAccount": "खाता मेटाउनुहोस्",
   "permanentlyRemovesYourProfilePostsAnd": "तपाईंको प्रोफाइल, पोस्ट र डाटा स्थायी रूपमा हटाउँछ",
   "deleteYourAccount": "तपाईंको खाता मेटाउने?",
+  "thisPermanentlyDeletesYourProfilePosts": "यसले तपाइँको प्रोफाइल, पोस्टहरू, सन्देशहरू, वालेट र तपाइँको खातासँग जोडिएको अरू सबै कुरा स्थायी रूपमा मेट्छ। यो पूर्ववत गर्न सकिँदैन।",
   "typeDeleteToConfirm": "पुष्टि गर्न DELETE टाइप गर्नुहोस्",
   "deleteForever": "सधैंको लागि मेटाउनुहोस्",
   "createASociety": "एक समाज सिर्जना गर्नुहोस्",
@@ -696,5 +697,10 @@
   "submitRequest": "अनुरोध पेश गर्नुहोस्",
   "payoutHistory": "पेआउट इतिहास",
   "noPayoutRequestsYet": "अहिले सम्म कुनै पेआउट अनुरोध छैन।",
-  "coinPackLabel": "₹{rupees} · {coins} कोइनहरू"
+  "coinPackLabel": "₹{rupees} · {coins} कोइनहरू",
+  "logOutOfAllDevices": "सबै यन्त्रहरूबाट लग आउट गर्नुहोस्",
+  "useThisIfYouLostYour": "यदि तपाईंको फोन हराएको छ वा कसैले साइन इन गरेको जस्तो लाग्छ भने यो प्रयोग गर्नुहोस्",
+  "logOutOfAllDevices2": "सबै यन्त्रहरूबाट लग आउट गर्ने?",
+  "youWillBeSignedOutEverywhere": "यो फोनलगायत सबै ठाउँबाट तपाईंलाई साइन आउट गरिनेछ। Google वा आफ्नो फोन नम्बरमार्फत फेरि साइन इन गर्नुहोस्।",
+  "logOutEverywhere": "सबै ठाउँबाट लग आउट गर्नुहोस्"
 }

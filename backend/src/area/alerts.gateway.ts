@@ -6,7 +6,9 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+import { authenticateSocket } from '../common/socket-auth';
 import { corsOptions } from '../common/socket-cors';
+import { PrismaService } from '../prisma/prisma.service';
 
 /**
  * Real-time delivery for emergency SOS alerts, keyed by the authenticated
@@ -25,21 +27,19 @@ export class AlertsGateway implements OnGatewayConnection, OnGatewayDisconnect {
   private readonly userToSocket = new Map<string, string>();
   private readonly socketToUser = new Map<string, string>();
 
-  constructor(private readonly jwt: JwtService) {}
+  constructor(
+    private readonly jwt: JwtService,
+    private readonly prisma: PrismaService,
+  ) {}
 
-  handleConnection(client: Socket) {
-    const token = client.handshake.auth?.token as string | undefined;
-    if (!token) {
+  async handleConnection(client: Socket) {
+    const userId = await authenticateSocket(client, this.jwt, this.prisma);
+    if (!userId) {
       client.disconnect(true);
       return;
     }
-    try {
-      const payload = this.jwt.verify<{ sub: string }>(token);
-      this.userToSocket.set(payload.sub, client.id);
-      this.socketToUser.set(client.id, payload.sub);
-    } catch {
-      client.disconnect(true);
-    }
+    this.userToSocket.set(userId, client.id);
+    this.socketToUser.set(client.id, userId);
   }
 
   handleDisconnect(client: Socket) {

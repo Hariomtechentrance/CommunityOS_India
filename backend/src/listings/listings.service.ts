@@ -1,7 +1,12 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { ListingCategory, ListingStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateListingDto } from './dto/create-listing.dto';
+import { CONTACT_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class ListingsService {
@@ -12,7 +17,7 @@ export class ListingsService {
       data: {
         societyId,
         sellerId,
-        category: dto.category as ListingCategory,
+        category: dto.category,
         title: dto.title,
         description: dto.description,
         price: dto.price,
@@ -21,14 +26,18 @@ export class ListingsService {
     });
   }
 
-  listForSociety(societyId: string, category?: ListingCategory, status?: ListingStatus) {
+  listForSociety(
+    societyId: string,
+    category?: ListingCategory,
+    status?: ListingStatus,
+  ) {
     return this.prisma.listing.findMany({
       where: {
         societyId,
         status: status ?? ListingStatus.ACTIVE,
         ...(category ? { category } : {}),
       },
-      include: { seller: true },
+      include: { seller: { select: CONTACT_USER_SELECT } },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -36,7 +45,7 @@ export class ListingsService {
   async findOne(societyId: string, listingId: string) {
     const listing = await this.prisma.listing.findUnique({
       where: { id: listingId },
-      include: { seller: true },
+      include: { seller: { select: CONTACT_USER_SELECT } },
     });
     if (!listing || listing.societyId !== societyId) {
       throw new NotFoundException('Listing not found');
@@ -50,13 +59,18 @@ export class ListingsService {
     callerUserId: string,
     status: ListingStatus,
   ) {
-    const listing = await this.prisma.listing.findUnique({ where: { id: listingId } });
+    const listing = await this.prisma.listing.findUnique({
+      where: { id: listingId },
+    });
     if (!listing || listing.societyId !== societyId) {
       throw new NotFoundException('Listing not found');
     }
     if (listing.sellerId !== callerUserId) {
       throw new ForbiddenException('Only the seller can update this listing');
     }
-    return this.prisma.listing.update({ where: { id: listingId }, data: { status } });
+    return this.prisma.listing.update({
+      where: { id: listingId },
+      data: { status },
+    });
   }
 }

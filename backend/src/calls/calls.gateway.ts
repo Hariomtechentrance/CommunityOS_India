@@ -14,6 +14,8 @@ import type { App } from 'firebase-admin/app';
 import { getMessaging } from 'firebase-admin/messaging';
 import { Server, Socket } from 'socket.io';
 import { FIREBASE_ADMIN } from '../auth/firebase-admin.provider';
+import { BlocksService } from '../blocks/blocks.service';
+import { authenticateSocket } from '../common/socket-auth';
 import { PrismaService } from '../prisma/prisma.service';
 import { corsOptions } from '../common/socket-cors';
 
@@ -57,22 +59,18 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
   constructor(
     private readonly prisma: PrismaService,
     private readonly jwt: JwtService,
+    private readonly blocks: BlocksService,
     @Inject(FIREBASE_ADMIN) private readonly firebaseApp: App | null,
   ) {}
 
-  handleConnection(client: Socket) {
-    const token = client.handshake.auth?.token as string | undefined;
-    if (!token) {
+  async handleConnection(client: Socket) {
+    const userId = await authenticateSocket(client, this.jwt, this.prisma);
+    if (!userId) {
       client.disconnect(true);
       return;
     }
-    try {
-      const payload = this.jwt.verify<{ sub: string }>(token);
-      this.profileToSocket.set(payload.sub, client.id);
-      this.socketToProfile.set(client.id, payload.sub);
-    } catch {
-      client.disconnect(true);
-    }
+    this.profileToSocket.set(userId, client.id);
+    this.socketToProfile.set(client.id, userId);
   }
 
   handleDisconnect(client: Socket) {
@@ -84,31 +82,75 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('call:invite')
-  handleInvite(@MessageBody() data: { toProfileId: string; fromName: string }, @ConnectedSocket() client: Socket) {
+  async handleInvite(
+    @MessageBody() data: { toProfileId?: unknown },
+    @ConnectedSocket() client: Socket,
+  ) {
     const fromProfileId = this.socketToProfile.get(client.id);
-    if (!fromProfileId) return;
-    const targetSocketId = this.profileToSocket.get(data.toProfileId);
+    const toProfileId =
+      typeof data?.toProfileId === 'string' ? data.toProfileId : null;
+    if (!fromProfileId || !toProfileId || toProfileId === fromProfileId) return;
+
+    // Looks like an ordinary "declined" to the caller - never reveals that
+    // they're blocked, rate limited, or that the account doesn't exist.
+    const decline = () =>
+      client.emit('call:rejected', { fromProfileId: toProfileId });
+    if (!this.withinInviteLimit(fromProfileId)) return decline();
+    const [caller, callee, blocked] = await Promise.all([
+      this.prisma.user.findUnique({
+        where: { id: fromProfileId },
+        select: { name: true, username: true },
+      }),
+      this.prisma.user.findUnique({
+        where: { id: toProfileId },
+        select: { isSuspended: true },
+      }),
+      this.blocks.isBlockedEitherWay(fromProfileId, toProfileId),
+    ]);
+    if (!callee || callee.isSuspended || blocked) return decline();
+
+    // The name shown on the callee's ringing screen and notification comes
+    // from the caller's account - never from the client, or anyone could
+    // ring people as "Bank Support" or "Police".
+    const fromName =
+      caller?.name?.trim() ||
+      (caller?.username ? `@${caller.username}` : 'NIKAT user');
+    this.allowSignaling(fromProfileId, toProfileId);
+
+    const targetSocketId = this.profileToSocket.get(toProfileId);
     if (targetSocketId) {
-      this.server.to(targetSocketId).emit('call:incoming', {
-        fromProfileId,
-        fromName: data.fromName,
-      });
+      this.server
+        .to(targetSocketId)
+        .emit('call:incoming', { fromProfileId, fromName });
       return;
     }
 
     // Not connected right now - hold the invite open and try to wake their
     // device with a high-priority push instead of failing instantly.
-    this.clearPendingInvite(data.toProfileId);
+    this.clearPendingInvite(toProfileId);
     const callId = randomUUID();
     const timer = setTimeout(() => {
-      this.pendingInvites.delete(data.toProfileId);
-      client.emit('call:no-answer', { toProfileId: data.toProfileId });
-      this.notifyMissedCall(data.toProfileId, fromProfileId, data.fromName).catch(() => {});
+      this.pendingInvites.delete(toProfileId);
+      this.endSignaling(fromProfileId, toProfileId);
+      client.emit('call:no-answer', { toProfileId });
+      this.notifyMissedCall(toProfileId, fromProfileId, fromName).catch(
+        () => {},
+      );
     }, CallsGateway.RING_TIMEOUT_MS);
-    this.pendingInvites.set(data.toProfileId, { fromProfileId, fromName: data.fromName, callId, timer });
+    this.pendingInvites.set(toProfileId, {
+      fromProfileId,
+      fromName,
+      callId,
+      timer,
+    });
 
-    client.emit('call:ringing', { toProfileId: data.toProfileId });
-    this.notifyIncomingCallPush(data.toProfileId, fromProfileId, data.fromName, callId).catch(() => {});
+    client.emit('call:ringing', { toProfileId });
+    this.notifyIncomingCallPush(
+      toProfileId,
+      fromProfileId,
+      fromName,
+      callId,
+    ).catch(() => {});
   }
 
   /**
@@ -124,21 +166,21 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
    */
   @SubscribeMessage('call:accept')
   handleAccept(
-    @MessageBody() data: { toProfileId?: string; callId?: string },
+    @MessageBody() data: { toProfileId?: unknown; callId?: unknown },
     @ConnectedSocket() client: Socket,
   ) {
-    let targetProfileId = data.toProfileId;
     const myProfileId = this.socketToProfile.get(client.id);
-    if (myProfileId) {
-      const pending = this.pendingInvites.get(myProfileId);
-      if (pending && (!data.callId || pending.callId === data.callId)) {
-        targetProfileId = pending.fromProfileId;
-        this.clearPendingInvite(myProfileId);
-        client.emit('call:invite-info', {
-          fromProfileId: pending.fromProfileId,
-          fromName: pending.fromName,
-        });
-      }
+    if (!myProfileId) return;
+    let targetProfileId =
+      typeof data?.toProfileId === 'string' ? data.toProfileId : undefined;
+    const pending = this.pendingInvites.get(myProfileId);
+    if (pending && (!data?.callId || pending.callId === data.callId)) {
+      targetProfileId = pending.fromProfileId;
+      this.clearPendingInvite(myProfileId);
+      client.emit('call:invite-info', {
+        fromProfileId: pending.fromProfileId,
+        fromName: pending.fromName,
+      });
     }
     if (!targetProfileId) return;
     this.relay('call:accepted', targetProfileId, client);
@@ -146,20 +188,21 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   @SubscribeMessage('call:reject')
   handleReject(
-    @MessageBody() data: { toProfileId?: string; callId?: string },
+    @MessageBody() data: { toProfileId?: unknown; callId?: unknown },
     @ConnectedSocket() client: Socket,
   ) {
-    let targetProfileId = data.toProfileId;
     const myProfileId = this.socketToProfile.get(client.id);
-    if (myProfileId) {
-      const pending = this.pendingInvites.get(myProfileId);
-      if (pending && (!data.callId || pending.callId === data.callId)) {
-        targetProfileId = pending.fromProfileId;
-        this.clearPendingInvite(myProfileId);
-      }
+    if (!myProfileId) return;
+    let targetProfileId =
+      typeof data?.toProfileId === 'string' ? data.toProfileId : undefined;
+    const pending = this.pendingInvites.get(myProfileId);
+    if (pending && (!data?.callId || pending.callId === data.callId)) {
+      targetProfileId = pending.fromProfileId;
+      this.clearPendingInvite(myProfileId);
     }
     if (!targetProfileId) return;
     this.relay('call:rejected', targetProfileId, client);
+    this.endSignaling(myProfileId, targetProfileId);
   }
 
   private clearPendingInvite(toProfileId: string) {
@@ -171,54 +214,122 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   @SubscribeMessage('call:offer')
   handleOffer(
-    @MessageBody() data: { toProfileId: string; offer: unknown },
+    @MessageBody() data: { toProfileId?: unknown; offer: unknown },
     @ConnectedSocket() client: Socket,
   ) {
-    this.relay('call:offer', data.toProfileId, client, { offer: data.offer });
+    this.relay('call:offer', data?.toProfileId, client, { offer: data?.offer });
   }
 
   @SubscribeMessage('call:answer')
   handleAnswer(
-    @MessageBody() data: { toProfileId: string; answer: unknown },
+    @MessageBody() data: { toProfileId?: unknown; answer: unknown },
     @ConnectedSocket() client: Socket,
   ) {
-    this.relay('call:answer', data.toProfileId, client, { answer: data.answer });
+    this.relay('call:answer', data?.toProfileId, client, {
+      answer: data?.answer,
+    });
   }
 
   @SubscribeMessage('call:ice-candidate')
   handleIceCandidate(
-    @MessageBody() data: { toProfileId: string; candidate: unknown },
+    @MessageBody() data: { toProfileId?: unknown; candidate: unknown },
     @ConnectedSocket() client: Socket,
   ) {
-    this.relay('call:ice-candidate', data.toProfileId, client, { candidate: data.candidate });
+    this.relay('call:ice-candidate', data?.toProfileId, client, {
+      candidate: data?.candidate,
+    });
   }
 
   @SubscribeMessage('call:hangup')
-  handleHangup(@MessageBody() data: { toProfileId: string }, @ConnectedSocket() client: Socket) {
-    // Caller gave up before the callee's device answered - if a wake-up
-    // push already got their phone ringing (native ConnectionService), it
-    // needs to be told to stop, or it'd ring until the 45s timeout regardless.
-    const pending = this.pendingInvites.get(data.toProfileId);
-    if (pending) {
-      this.clearPendingInvite(data.toProfileId);
-      this.notifyCallCancelled(data.toProfileId, pending.callId).catch(() => {});
+  handleHangup(
+    @MessageBody() data: { toProfileId?: unknown },
+    @ConnectedSocket() client: Socket,
+  ) {
+    const myProfileId = this.socketToProfile.get(client.id);
+    const toProfileId =
+      typeof data?.toProfileId === 'string' ? data.toProfileId : null;
+    if (!myProfileId || !toProfileId) return;
+    // Only the caller can cancel their own ringing invite - not anyone who
+    // names the callee.
+    const pending = this.pendingInvites.get(toProfileId);
+    if (pending && pending.fromProfileId === myProfileId) {
+      this.clearPendingInvite(toProfileId);
+      this.notifyCallCancelled(toProfileId, pending.callId).catch(() => {});
     }
-    this.relay('call:hangup', data.toProfileId, client);
+    this.relay('call:hangup', toProfileId, client);
+    this.endSignaling(myProfileId, toProfileId);
   }
 
+  /** Forwards a signaling message - but only between two people who are
+   * actually in (or setting up) a call with each other. Without this check
+   * any user could inject offers into, or hang up, anybody's call. */
   private relay(
     event: string,
-    toProfileId: string,
+    toProfileId: unknown,
     client: Socket,
     extra: Record<string, unknown> = {},
   ) {
+    const fromProfileId = this.socketToProfile.get(client.id);
+    if (!fromProfileId || typeof toProfileId !== 'string') return;
+    if (!this.canSignal(fromProfileId, toProfileId)) return;
     const targetSocketId = this.profileToSocket.get(toProfileId);
     if (!targetSocketId) return;
-    const fromProfileId = this.socketToProfile.get(client.id);
     this.server.to(targetSocketId).emit(event, { fromProfileId, ...extra });
   }
 
-  private async notifyMissedCall(toProfileId: string, fromProfileId: string, fromName: string) {
+  // --- which pairs may exchange signaling -------------------------------
+
+  /** "a:b" (sorted) -> when the call between them started. */
+  private readonly callPairs = new Map<string, number>();
+  private static readonly MAX_CALL_MS = 6 * 60 * 60 * 1000;
+  private static readonly INVITES_PER_MINUTE = 10;
+  private readonly recentInvites = new Map<string, number[]>();
+
+  private pairKey(a: string, b: string) {
+    return a < b ? `${a}:${b}` : `${b}:${a}`;
+  }
+
+  private allowSignaling(a: string, b: string) {
+    const now = Date.now();
+    for (const [key, startedAt] of this.callPairs) {
+      if (now - startedAt > CallsGateway.MAX_CALL_MS)
+        this.callPairs.delete(key);
+    }
+    this.callPairs.set(this.pairKey(a, b), now);
+  }
+
+  private canSignal(a: string, b: string) {
+    const startedAt = this.callPairs.get(this.pairKey(a, b));
+    return (
+      startedAt !== undefined &&
+      Date.now() - startedAt <= CallsGateway.MAX_CALL_MS
+    );
+  }
+
+  private endSignaling(a: string, b: string) {
+    this.callPairs.delete(this.pairKey(a, b));
+  }
+
+  /** Stops one account from ring-bombing people (or burning push quota). */
+  private withinInviteLimit(profileId: string) {
+    const now = Date.now();
+    const recent = (this.recentInvites.get(profileId) ?? []).filter(
+      (t) => now - t < 60_000,
+    );
+    if (recent.length >= CallsGateway.INVITES_PER_MINUTE) {
+      this.recentInvites.set(profileId, recent);
+      return false;
+    }
+    recent.push(now);
+    this.recentInvites.set(profileId, recent);
+    return true;
+  }
+
+  private async notifyMissedCall(
+    toProfileId: string,
+    fromProfileId: string,
+    fromName: string,
+  ) {
     const token = await this.getFcmToken(toProfileId);
     if (!token || !this.firebaseApp) return;
 
@@ -232,7 +343,9 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
         data: { type: 'missed_call', fromProfileId, fromName },
       });
     } catch (error) {
-      this.logger.warn(`Missed-call push to ${toProfileId} failed (stale token?): ${error}`);
+      this.logger.warn(
+        `Missed-call push to ${toProfileId} failed (stale token?): ${error}`,
+      );
     }
   }
 
@@ -256,7 +369,9 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
         data: { type: 'incoming_call', callId, fromProfileId, fromName },
       });
     } catch (error) {
-      this.logger.warn(`Incoming-call push to ${toProfileId} failed (stale token?): ${error}`);
+      this.logger.warn(
+        `Incoming-call push to ${toProfileId} failed (stale token?): ${error}`,
+      );
     }
   }
 
@@ -273,12 +388,17 @@ export class CallsGateway implements OnGatewayConnection, OnGatewayDisconnect {
         data: { type: 'call_cancelled', callId },
       });
     } catch (error) {
-      this.logger.warn(`Call-cancelled push to ${toProfileId} failed (stale token?): ${error}`);
+      this.logger.warn(
+        `Call-cancelled push to ${toProfileId} failed (stale token?): ${error}`,
+      );
     }
   }
 
   private async getFcmToken(userId: string): Promise<string | null> {
-    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { fcmToken: true } });
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { fcmToken: true },
+    });
     return user?.fcmToken ?? null;
   }
 }

@@ -347,6 +347,7 @@
   "checkedInToday": "اڄ چيڪ ان ڪيو ويو",
   "checkInToday": "اڄ چيڪ ان ڪريو",
   "leaderboard": "ليڊر بورڊ",
+  "noCheckInsYet": "هتي اڃا ڪوبه چيڪ-ان ناهي.",
   "signInToSharePostsAnd": "پنهنجي آس پاس جي ماڻهن سان پوسٽون ۽ ريلز شيئر ڪرڻ لاءِ سائن ان ڪريو.",
   "signInToChatWithNeighbours": "پاڙيسرين، دڪانن ۽ دوستن سان چيٽ ڪرڻ لاءِ سائن ان ڪريو.",
   "signInToSetUpYour": "پنهنجو پروفائيل سيٽ اپ ڪرڻ لاءِ سائن ان ڪريو.",
@@ -476,6 +477,7 @@
   "project": "پرپوزل / پروجيڪٽ",
   "addUpdate": "اپڊيٽ شامل ڪريو",
   "timeline": "ٽائم لائين",
+  "noUpdatesYet": "اڃا ڪا به اپڊيٽ ناهي.",
   "youDonTHaveAnyShop": "لنڪ ڪرڻ لاءِ توهان وٽ ڪا به شاپ پوسٽ ناهي.",
   "reelsAreLimitedToSecondsPick": "ريلز {inSeconds} سيڪنڊ تائين محدود آهن. ننڍي ڪلپ چونڊيو.",
   "pickAVideoFirst": "پهرين هڪ وڊيو چونڊيو.",
@@ -694,5 +696,10 @@
   "submitRequest": "درخواست جمع ڪرايو",
   "payoutHistory": "پي آئوٽ هسٽري",
   "noPayoutRequestsYet": "اڃا تائين ڪا به پي آئوٽ درخواست ناهي.",
-  "coinPackLabel": "₹{rupees} · {coins} ڪوئنس"
+  "coinPackLabel": "₹{rupees} · {coins} ڪوئنس",
+  "logOutOfAllDevices": "سڀني ڊوائيسز مان لاگ آئوٽ ڪريو",
+  "useThisIfYouLostYour": "جيڪڏهن توهان جو فون گم ٿي ويو آهي يا توهان سوچيو ٿا ته ڪنهن ٻئي سائن ان ڪيو آهي ته اهو استعمال ڪريو",
+  "logOutOfAllDevices2": "سڀني ڊوائيسز مان لاگ آئوٽ ڪريو؟",
+  "youWillBeSignedOutEverywhere": "ھن فون سميت توھان کي ھر جاءِ تان سائن آئوٽ ڪيو ويندو. Google يا پنھنجي فون نمبر سان ٻہ ڀيرا سائن ان ڪريو.",
+  "logOutEverywhere": "ھر جاءِ تان لاگ آئوٽ ڪريو"
 }

@@ -6,6 +6,7 @@ import { SocietyRolesGuard } from '../memberships/guards/society-roles.guard';
 import { CreateEventDto } from './dto/create-event.dto';
 import { RsvpEventDto } from './dto/rsvp-event.dto';
 import { EventsService } from './events.service';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('events')
 @ApiBearerAuth()
@@ -14,6 +15,7 @@ import { EventsService } from './events.service';
 export class EventsController {
   constructor(private readonly events: EventsService) {}
 
+  @CreateThrottle()
   @Post()
   create(
     @Param('societyId') societyId: string,
@@ -29,7 +31,10 @@ export class EventsController {
   }
 
   @Get(':eventId')
-  findOne(@Param('societyId') societyId: string, @Param('eventId') eventId: string) {
+  findOne(
+    @Param('societyId') societyId: string,
+    @Param('eventId') eventId: string,
+  ) {
     return this.events.findOne(societyId, eventId);
   }
 

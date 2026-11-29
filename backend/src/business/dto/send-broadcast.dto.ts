@@ -1,5 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsOptional, IsString, IsUrl, MinLength } from 'class-validator';
+import { IsOptional, IsString, MinLength } from 'class-validator';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 
 export class SendBroadcastDto {
   @ApiProperty({ example: 'Weekend offer' })
@@ -14,6 +15,6 @@ export class SendBroadcastDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   imageUrl?: string;
 }

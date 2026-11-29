@@ -1,7 +1,12 @@
-import { ConflictException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { RequestMembershipDto } from './dto/request-membership.dto';
 import { MembershipRole, MembershipStatus } from './common/roles.enum';
+import { CONTACT_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class MembershipsService {
@@ -19,23 +24,37 @@ export class MembershipsService {
     });
   }
 
-  async requestToJoin(userId: string, societyId: string, dto: RequestMembershipDto) {
-    const society = await this.prisma.society.findUnique({ where: { id: societyId } });
+  async requestToJoin(
+    userId: string,
+    societyId: string,
+    dto: RequestMembershipDto,
+  ) {
+    const society = await this.prisma.society.findUnique({
+      where: { id: societyId },
+    });
     if (!society) throw new NotFoundException('Society not found');
 
     const existing = await this.prisma.membership.findUnique({
       where: { userId_societyId: { userId, societyId } },
     });
     if (existing) {
-      throw new ConflictException('Membership request already exists for this society');
+      throw new ConflictException(
+        'Membership request already exists for this society',
+      );
     }
 
     let unitId: string | undefined;
     if (dto.unitNumber) {
       const unit = await this.prisma.unit.upsert({
-        where: { societyId_unitNumber: { societyId, unitNumber: dto.unitNumber } },
+        where: {
+          societyId_unitNumber: { societyId, unitNumber: dto.unitNumber },
+        },
         update: {},
-        create: { societyId, unitNumber: dto.unitNumber, blockName: dto.blockName },
+        create: {
+          societyId,
+          unitNumber: dto.unitNumber,
+          blockName: dto.blockName,
+        },
       });
       unitId = unit.id;
     }
@@ -62,13 +81,19 @@ export class MembershipsService {
   listForSociety(societyId: string, status?: MembershipStatus) {
     return this.prisma.membership.findMany({
       where: { societyId, ...(status ? { status } : {}) },
-      include: { user: true, unit: true },
+      include: { user: { select: CONTACT_USER_SELECT }, unit: true },
       orderBy: { createdAt: 'desc' },
     });
   }
 
-  async updateStatus(societyId: string, membershipId: string, status: 'APPROVED' | 'REJECTED') {
-    const membership = await this.prisma.membership.findUnique({ where: { id: membershipId } });
+  async updateStatus(
+    societyId: string,
+    membershipId: string,
+    status: 'APPROVED' | 'REJECTED',
+  ) {
+    const membership = await this.prisma.membership.findUnique({
+      where: { id: membershipId },
+    });
     if (!membership || membership.societyId !== societyId) {
       throw new NotFoundException('Membership not found');
     }

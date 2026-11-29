@@ -696,5 +696,10 @@
   "submitRequest": "অনুরোধ জমা দিন",
   "payoutHistory": "পেআউট ইতিহাস",
   "noPayoutRequestsYet": "এখনও কোনো পেআউট অনুরোধ নেই।",
-  "coinPackLabel": "₹{rupees} · {coins} কয়েন"
+  "coinPackLabel": "₹{rupees} · {coins} কয়েন",
+  "logOutOfAllDevices": "সমস্ত ডিভাইস থেকে লগ আউট করুন",
+  "useThisIfYouLostYour": "আপনার ফোন হারিয়ে গেলে বা অন্য কেউ লগইন করেছে মনে হলে এটি ব্যবহার করুন",
+  "logOutOfAllDevices2": "সমস্ত ডিভাইস থেকে লগ আউট করবেন?",
+  "youWillBeSignedOutEverywhere": "এই ফোন সহ সব জায়গা থেকে আপনাকে সাইন আউট করা হবে। Google বা আপনার ফোন নম্বর দিয়ে আবার সাইন ইন করুন।",
+  "logOutEverywhere": "সব জায়গা থেকে লগ আউট করুন"
 }

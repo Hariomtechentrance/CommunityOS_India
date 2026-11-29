@@ -1,11 +1,12 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEnum, IsOptional, IsUrl } from 'class-validator';
+import { IsEnum, IsOptional } from 'class-validator';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 
 const STORY_MEDIA_TYPES = ['IMAGE', 'VIDEO'] as const;
 
 export class CreateStoryDto {
   @ApiProperty({ example: 'https://media.example.com/images/u1/story.jpg' })
-  @IsUrl()
+  @IsMediaUrl()
   mediaUrl: string;
 
   @ApiProperty({ enum: STORY_MEDIA_TYPES })
@@ -14,9 +15,10 @@ export class CreateStoryDto {
 
   @ApiPropertyOptional({
     example: 'https://media.example.com/audio/u1/voice-note.m4a',
-    description: 'Optional background audio clip - only meaningful for IMAGE stories.',
+    description:
+      'Optional background audio clip - only meaningful for IMAGE stories.',
   })
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   audioUrl?: string;
 }

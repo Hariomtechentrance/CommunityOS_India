@@ -1,4 +1,8 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { CampaignStatus, CampaignTargetType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
@@ -7,7 +11,12 @@ import { RazorpayService } from './razorpay.service';
 
 const EARTH_RADIUS_KM = 6371;
 
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+function haversineKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
@@ -54,14 +63,24 @@ export class CampaignsService {
   }
 
   async checkout(campaignId: string, userId: string) {
-    const campaign = await this.prisma.campaign.findUnique({ where: { id: campaignId } });
+    const campaign = await this.prisma.campaign.findUnique({
+      where: { id: campaignId },
+    });
     if (!campaign) throw new NotFoundException('Campaign not found');
-    if (campaign.userId !== userId) throw new ForbiddenException('Not your campaign');
-    if (campaign.status === CampaignStatus.ACTIVE || campaign.status === CampaignStatus.COMPLETED) {
-      throw new ForbiddenException(`Campaign is already ${campaign.status.toLowerCase()}`);
+    if (campaign.userId !== userId)
+      throw new ForbiddenException('Not your campaign');
+    if (
+      campaign.status === CampaignStatus.ACTIVE ||
+      campaign.status === CampaignStatus.COMPLETED
+    ) {
+      throw new ForbiddenException(
+        `Campaign is already ${campaign.status.toLowerCase()}`,
+      );
     }
 
-    const appUrl = this.config.get<string>('APP_URL') ?? 'https://community-os-india.web.app';
+    const appUrl =
+      this.config.get<string>('APP_URL') ??
+      'https://community-os-india.web.app';
     const link = await this.razorpay.createPaymentLink({
       amountInPaise: campaign.budgetInPaise,
       description: `NIKAT ad campaign: ${campaign.title}`,
@@ -94,8 +113,10 @@ export class CampaignsService {
     const payload = JSON.parse(rawBody.toString('utf8'));
     if (payload.event !== 'payment_link.paid') return { received: true };
 
-    const linkId = payload.payload?.payment_link?.entity?.id as string | undefined;
-    const paymentId = payload.payload?.payment?.entity?.id as string | undefined;
+    const linkId = payload.payload?.payment_link?.entity?.id as
+      string | undefined;
+    const paymentId = payload.payload?.payment?.entity?.id as
+      string | undefined;
     if (!linkId) return { received: true };
 
     const payment = await this.prisma.campaignPayment.findUnique({
@@ -103,13 +124,18 @@ export class CampaignsService {
     });
     if (!payment) return { received: true };
 
-    await this.prisma.campaignPayment.update({
-      where: { id: payment.id },
-      data: { status: 'paid', razorpayPaymentId: paymentId },
-    });
-    await this.prisma.campaign.update({
-      where: { id: payment.campaignId },
-      data: { status: CampaignStatus.ACTIVE, startDate: new Date() },
+    // Same duplicate-delivery guard as the coin purchase webhook: only the
+    // first delivery activates the campaign (a retry must not restart it).
+    await this.prisma.$transaction(async (tx) => {
+      const claimed = await tx.campaignPayment.updateMany({
+        where: { id: payment.id, status: { not: 'paid' } },
+        data: { status: 'paid', razorpayPaymentId: paymentId },
+      });
+      if (claimed.count === 0) return;
+      await tx.campaign.update({
+        where: { id: payment.campaignId },
+        data: { status: CampaignStatus.ACTIVE, startDate: new Date() },
+      });
     });
     return { received: true };
   }
@@ -122,12 +148,20 @@ export class CampaignsService {
     latitude: number | null | undefined;
     longitude: number | null | undefined;
   }) {
-    const clauses: Prisma.CampaignWhereInput[] = [{ targetType: CampaignTargetType.ALL_INDIA }];
+    const clauses: Prisma.CampaignWhereInput[] = [
+      { targetType: CampaignTargetType.ALL_INDIA },
+    ];
     if (viewer.pincode) {
-      clauses.push({ targetType: CampaignTargetType.PINCODE, targetPincode: viewer.pincode });
+      clauses.push({
+        targetType: CampaignTargetType.PINCODE,
+        targetPincode: viewer.pincode,
+      });
     }
     if (viewer.state) {
-      clauses.push({ targetType: CampaignTargetType.STATES, targetStates: { has: viewer.state } });
+      clauses.push({
+        targetType: CampaignTargetType.STATES,
+        targetStates: { has: viewer.state },
+      });
     }
     if (viewer.latitude != null && viewer.longitude != null) {
       // Can't compute exact haversine distance in SQL - pull in every
@@ -136,8 +170,14 @@ export class CampaignsService {
       const maxDelta = 25 / 111;
       clauses.push({
         targetType: CampaignTargetType.NEARBY,
-        targetLatitude: { gte: viewer.latitude - maxDelta, lte: viewer.latitude + maxDelta },
-        targetLongitude: { gte: viewer.longitude - maxDelta, lte: viewer.longitude + maxDelta },
+        targetLatitude: {
+          gte: viewer.latitude - maxDelta,
+          lte: viewer.latitude + maxDelta,
+        },
+        targetLongitude: {
+          gte: viewer.longitude - maxDelta,
+          lte: viewer.longitude + maxDelta,
+        },
       });
     }
 
@@ -150,13 +190,21 @@ export class CampaignsService {
 
     return campaigns.filter((c) => {
       if (c.targetType !== CampaignTargetType.NEARBY) return true;
-      if (c.targetLatitude == null || c.targetLongitude == null || c.targetRadiusKm == null) {
+      if (
+        c.targetLatitude == null ||
+        c.targetLongitude == null ||
+        c.targetRadiusKm == null
+      ) {
         return false;
       }
       if (viewer.latitude == null || viewer.longitude == null) return false;
       return (
-        haversineKm(c.targetLatitude, c.targetLongitude, viewer.latitude, viewer.longitude) <=
-        c.targetRadiusKm
+        haversineKm(
+          c.targetLatitude,
+          c.targetLongitude,
+          viewer.latitude,
+          viewer.longitude,
+        ) <= c.targetRadiusKm
       );
     });
   }

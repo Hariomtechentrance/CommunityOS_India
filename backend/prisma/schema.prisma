@@ -72,6 +72,9 @@ model User {
   // (Google, phone, or both linked). Backfilled on next login for accounts
   // created before this column existed, which were matched by phone.
   firebaseUid String? @unique
+  // Bumped by "log out of all devices" - every login token carries the
+  // version it was issued with, and older ones stop working immediately.
+  tokenVersion Int @default(0)
   name      String?
   avatarUrl String?
   createdAt DateTime @default(now())

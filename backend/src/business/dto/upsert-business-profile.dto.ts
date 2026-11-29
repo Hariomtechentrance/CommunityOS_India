@@ -1,5 +1,6 @@
 import { ApiPropertyOptional, ApiProperty } from '@nestjs/swagger';
 import { IsOptional, IsString, IsUrl, MinLength } from 'class-validator';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 
 export class UpsertBusinessProfileDto {
   @ApiProperty({ example: 'Satpur Fresh Mart' })
@@ -12,23 +13,25 @@ export class UpsertBusinessProfileDto {
   @MinLength(2)
   category: string;
 
-  @ApiPropertyOptional({ example: 'Fresh vegetables and daily essentials, home delivery available.' })
+  @ApiPropertyOptional({
+    example: 'Fresh vegetables and daily essentials, home delivery available.',
+  })
   @IsOptional()
   @IsString()
   description?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   logoUrl?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   coverImageUrl?: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
   website?: string;
 }

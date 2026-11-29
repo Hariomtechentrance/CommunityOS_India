@@ -56,6 +56,12 @@ class AuthRepository {
     );
   }
 
+  /// Ends every session of this account on every device (see the backend's
+  /// AuthService.logoutEverywhere).
+  Future<void> logoutEverywhere() async {
+    await _client.dio.post('/auth/logout-all');
+  }
+
   /// Swaps the current (still valid) token for a fresh one - called on app
   /// launch so regular users never hit the token's expiry and get logged out.
   Future<String> refreshToken() async {

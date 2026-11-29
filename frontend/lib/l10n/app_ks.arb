@@ -309,6 +309,7 @@
   "useCurrentLocation": "موجودہ مقام استعمال کٔریو",
   "sendEmergencyAlert": "ہنگامی الرٹ تھاوِو",
   "eventsAroundYou": "تُہٛدِ آس پاس كؠن تقريبن",
+  "weDonTHaveExactCoordinates": "ہمارے پاس آپ کے علاقے کے لیے اب تک درست نقاط نہیں ہیں۔ اپنی پروفائل سیٹ اپ سے \"Use my current location\" استعمال کریں۔",
   "noEventsNearbyRightNow": "اَز چھِ نہٕ کانہہ تہِ ایونٹ آس پاس۔",
   "nearbyBusinessesOnMap": "نقشس پؠٹھ نزدیکی کاروبار",
   "viewDetails": "تفصیلات وچھیو",
@@ -368,6 +369,7 @@
   "logOut": "لاگ آؤٹ",
   "goLive": "لایو گٔژھِو",
   "noPostsMatch": "\"{query}\" سٟتؠ مِلان کانہہ پوسٹ چھُ نہٕ۔",
+  "nothingHereYetBeTheFirst": "اہتان کُنہِ چیز چھُنہٕ یٔتی۔ گۅڈٕنِک پۄست کرن وول بٔنیو۔",
   "voiceNoteAttached": "وائس نوٹ چھُ جُڑتھ",
   "youReIn": "تُہۍ چھِ ان!",
   "iMAvailable": "بیٛو چھُس دستیاب",
@@ -432,6 +434,7 @@
   "waitingForApproval": "منظوری حٲصل کرنہٕ خٲطرٕ انتظار",
   "yourRequestToJoinIsPending": "{societyName} مَنٛز شٲمِل گژھنٕچ توہِپیٚنٛد درخواست چھِ التواء مَنٛز۔ کمیونٹی مَنٛز وژھنہٕ برٛونٛہہ پانہٕ چھِ کمیٹی ایڈمن سُنٛد اَتھ منظوری دُنٛ زروٗری۔",
   "checkAgain": "دوبارہ وُچھیو",
+  "chooseADifferentSociety": "کُنہِ باقٕے سوسائٹی ہٕنٛز انتخاب کریو",
   "emoji": "إموجی",
   "stickers": "سٹِکرز",
   "mutedAccounts": "میوٹ کٔرمٕژ اَکاونٛٹ",
@@ -514,6 +517,7 @@
   "donTAutoPlayReelsWhile": "سکرول کرنہٕ وقتہٕ ریل پانہٕ وٕچھان مٕہ کٔرِو",
   "textSize": "ٹیکسٹ سائز",
   "hideLikeCountsOnMyPosts": "مِےٲنؠن پوسٹن پؠٹھ لائک گنتی چھپایو",
+  "othersSeeLikedByAFew": "بقیہ لوٗکھ چھِ \"liked by a few people\" وُچھان نمبرس بجٲےٕ۔ توہیٚ ہیکو پننہِ طرفہٕ اصلی کائونٹ وُچھتھ۔",
   "niikatCoins": "Niikat کوینز",
   "reportABugSuggestAFeature": "بگ رپورٹ کریو، فِیچَر سُجھایو، یا ریویو دِیو",
   "contactSupport": "سپورٹ سٟ تؠ رابطہٕ کریو",
@@ -692,5 +696,10 @@
   "submitRequest": "درخواست جمع کٔریو",
   "payoutHistory": "پیاؤٹ ہسٹری",
   "noPayoutRequestsYet": "تھوٚنٛہِ کانٛہہ پیاؤٹ درخواست چھُ نہٕ۔",
-  "coinPackLabel": "₹{rupees} · {coins} کوئن"
+  "coinPackLabel": "₹{rupees} · {coins} کوئن",
+  "logOutOfAllDevices": "تمام ڈیوائسز سے لاگ آؤٹ کرو",
+  "useThisIfYouLostYour": "اگر تمہارا فون گم ہو گیا ہے یا تمہیں لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کرو",
+  "logOutOfAllDevices2": "تمام ڈیوائسز سے لاگ آؤٹ کریں؟",
+  "youWillBeSignedOutEverywhere": "اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔",
+  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کرو"
 }

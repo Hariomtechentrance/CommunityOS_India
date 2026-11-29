@@ -7,7 +7,12 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { ListingCategory, MembershipRole, MembershipStatus, PostType } from '@prisma/client';
+import {
+  ListingCategory,
+  MembershipRole,
+  MembershipStatus,
+  PostType,
+} from '@prisma/client';
 import type { App } from 'firebase-admin/app';
 import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 import { PrismaService } from '../prisma/prisma.service';
@@ -35,7 +40,9 @@ export class AuthService {
 
     let decoded: DecodedIdToken;
     try {
-      decoded = await getAuth(this.firebaseApp).verifyIdToken(idToken);
+      // checkRevoked: after "log out of all devices" the old Firebase session
+      // must not be able to sign straight back in.
+      decoded = await getAuth(this.firebaseApp).verifyIdToken(idToken, true);
     } catch {
       throw new UnauthorizedException('Invalid Firebase token');
     }
@@ -43,7 +50,8 @@ export class AuthService {
     // Google sign-in is the primary login and needs no phone number; phone
     // OTP still works on its own, and a phone can be linked later.
     const phone = decoded.phone_number ?? null;
-    const email = decoded.email && decoded.email_verified ? decoded.email : null;
+    const email =
+      decoded.email && decoded.email_verified ? decoded.email : null;
     if (!phone && !email) {
       throw new UnauthorizedException('Sign in with Google or a phone number');
     }
@@ -65,7 +73,10 @@ export class AuthService {
     this.users.markLoggedIn(user.id).catch(() => {});
     const accessToken = await this.issueToken(user);
 
-    return { accessToken, user: sanitizeUser({ ...user, lastLoginAt: new Date() }) };
+    return {
+      accessToken,
+      user: sanitizeUser({ ...user, lastLoginAt: new Date() }),
+    };
   }
 
   /**
@@ -82,8 +93,44 @@ export class AuthService {
     return { accessToken: await this.issueToken(user) };
   }
 
-  private issueToken(user: { id: string; phone: string | null }) {
-    return this.jwt.signAsync({ sub: user.id, phone: user.phone });
+  private issueToken(user: {
+    id: string;
+    phone: string | null;
+    tokenVersion: number;
+  }) {
+    return this.jwt.signAsync({
+      sub: user.id,
+      phone: user.phone,
+      tv: user.tokenVersion,
+    });
+  }
+
+  /**
+   * "Log out of all devices" - e.g. after losing a phone. Every login token
+   * issued so far stops working at once (see JwtStrategy), and the Firebase
+   * sessions on those devices are revoked too, so the app can't silently
+   * sign itself back in with them.
+   */
+  async logoutEverywhere(userId: string) {
+    const user = await this.prisma.user.update({
+      where: { id: userId },
+      data: { tokenVersion: { increment: 1 } },
+      select: { firebaseUid: true, phone: true },
+    });
+    if (this.firebaseApp) {
+      try {
+        const auth = getAuth(this.firebaseApp);
+        const uid =
+          user.firebaseUid ??
+          (user.phone
+            ? (await auth.getUserByPhoneNumber(user.phone)).uid
+            : null);
+        if (uid) await auth.revokeRefreshTokens(uid);
+      } catch {
+        // Best effort - the app tokens above are already invalid either way.
+      }
+    }
+    return { success: true };
   }
 
   /**
@@ -117,7 +164,10 @@ export class AuthService {
       },
     });
 
-    const accessToken = await this.jwt.signAsync({ sub: demoUser.id, phone: demoUser.phone });
+    const accessToken = await this.jwt.signAsync({
+      sub: demoUser.id,
+      phone: demoUser.phone,
+    });
     return { accessToken, user: sanitizeUser(demoUser), society, membership };
   }
 
@@ -128,8 +178,18 @@ export class AuthService {
    */
   listDemoUsers() {
     return this.prisma.user.findMany({
-      where: { phone: { startsWith: '+91-demo-' }, NOT: { name: 'Demo Seed Author' } },
-      select: { id: true, name: true, area: true, pincode: true, city: true, createdAt: true },
+      where: {
+        phone: { startsWith: '+91-demo-' },
+        NOT: { name: 'Demo Seed Author' },
+      },
+      select: {
+        id: true,
+        name: true,
+        area: true,
+        pincode: true,
+        city: true,
+        createdAt: true,
+      },
       orderBy: { createdAt: 'desc' },
       take: 60,
     });
@@ -145,7 +205,10 @@ export class AuthService {
     if (!user || !user.phone?.startsWith('+91-demo-')) {
       throw new NotFoundException('User not found');
     }
-    const accessToken = await this.jwt.signAsync({ sub: user.id, phone: user.phone });
+    const accessToken = await this.jwt.signAsync({
+      sub: user.id,
+      phone: user.phone,
+    });
     return { accessToken, user: sanitizeUser(user) };
   }
 
@@ -238,7 +301,7 @@ export class AuthService {
           authorId,
           type: PostType.LOST_FOUND,
           title: 'Found a set of keys near Tower B',
-          body: 'Has a red keychain. Contact if it\'s yours.',
+          body: "Has a red keychain. Contact if it's yours.",
         },
       ],
     });
@@ -248,7 +311,13 @@ export class AuthService {
         societyId,
         authorId,
         question: 'Any cricket this Sunday?',
-        options: { create: [{ label: 'Yes, 7am' }, { label: 'Yes, 5pm' }, { label: 'No' }] },
+        options: {
+          create: [
+            { label: 'Yes, 7am' },
+            { label: 'Yes, 5pm' },
+            { label: 'No' },
+          ],
+        },
       },
     });
 

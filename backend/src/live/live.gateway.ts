@@ -9,7 +9,10 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+import { BlocksService } from '../blocks/blocks.service';
+import { authenticateSocket } from '../common/socket-auth';
 import { corsOptions } from '../common/socket-cors';
+import { PrismaService } from '../prisma/prisma.service';
 
 interface BroadcastInfo {
   profileId: string;
@@ -41,21 +44,20 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
   /** Viewer profileId -> broadcaster profileId they're currently watching. */
   private readonly viewerToBroadcast = new Map<string, string>();
 
-  constructor(private readonly jwt: JwtService) {}
+  constructor(
+    private readonly jwt: JwtService,
+    private readonly prisma: PrismaService,
+    private readonly blocks: BlocksService,
+  ) {}
 
-  handleConnection(client: Socket) {
-    const token = client.handshake.auth?.token as string | undefined;
-    if (!token) {
+  async handleConnection(client: Socket) {
+    const userId = await authenticateSocket(client, this.jwt, this.prisma);
+    if (!userId) {
       client.disconnect(true);
       return;
     }
-    try {
-      const payload = this.jwt.verify<{ sub: string }>(token);
-      this.profileToSocket.set(payload.sub, client.id);
-      this.socketToProfile.set(client.id, payload.sub);
-    } catch {
-      client.disconnect(true);
-    }
+    this.profileToSocket.set(userId, client.id);
+    this.socketToProfile.set(client.id, userId);
   }
 
   handleDisconnect(client: Socket) {
@@ -90,17 +92,28 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('live:start')
-  handleStart(
-    @MessageBody() data: { name: string; area: string; title: string },
+  async handleStart(
+    @MessageBody() data: { title?: unknown },
     @ConnectedSocket() client: Socket,
   ) {
     const profileId = this.socketToProfile.get(client.id);
     if (!profileId) return;
+    // Name and area come from the account, not the client - otherwise anyone
+    // could go live as someone else, or appear in another area's live list.
+    const user = await this.prisma.user.findUnique({
+      where: { id: profileId },
+      select: { name: true, username: true, area: true },
+    });
+    if (!user) return;
+    const title =
+      typeof data?.title === 'string' ? data.title.trim().slice(0, 120) : '';
     this.broadcasts.set(profileId, {
       profileId,
-      name: data.name,
-      area: data.area,
-      title: data.title,
+      name:
+        user.name?.trim() ||
+        (user.username ? `@${user.username}` : 'NIKAT user'),
+      area: user.area ?? '',
+      title,
       startedAt: Date.now(),
       viewerIds: new Set(),
     });
@@ -124,14 +137,21 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   @SubscribeMessage('live:join')
-  handleJoin(
+  async handleJoin(
     @MessageBody() data: { broadcasterProfileId: string },
     @ConnectedSocket() client: Socket,
   ) {
     const viewerProfileId = this.socketToProfile.get(client.id);
-    if (!viewerProfileId) return;
+    if (!viewerProfileId || typeof data?.broadcasterProfileId !== 'string')
+      return;
     const info = this.broadcasts.get(data.broadcasterProfileId);
-    if (!info) {
+    if (
+      !info ||
+      (await this.blocks.isBlockedEitherWay(
+        viewerProfileId,
+        data.broadcasterProfileId,
+      ))
+    ) {
       this.relay('live:ended', viewerProfileId, {
         broadcasterProfileId: data.broadcasterProfileId,
       });
@@ -139,7 +159,9 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
     }
     info.viewerIds.add(viewerProfileId);
     this.viewerToBroadcast.set(viewerProfileId, data.broadcasterProfileId);
-    this.relay('live:viewer-joined', data.broadcasterProfileId, { viewerProfileId });
+    this.relay('live:viewer-joined', data.broadcasterProfileId, {
+      viewerProfileId,
+    });
   }
 
   @SubscribeMessage('live:leave')
@@ -149,9 +171,13 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
   ) {
     const viewerProfileId = this.socketToProfile.get(client.id);
     if (!viewerProfileId) return;
-    this.broadcasts.get(data.broadcasterProfileId)?.viewerIds.delete(viewerProfileId);
+    this.broadcasts
+      .get(data.broadcasterProfileId)
+      ?.viewerIds.delete(viewerProfileId);
     this.viewerToBroadcast.delete(viewerProfileId);
-    this.relay('live:viewer-left', data.broadcasterProfileId, { viewerProfileId });
+    this.relay('live:viewer-left', data.broadcasterProfileId, {
+      viewerProfileId,
+    });
   }
 
   @SubscribeMessage('live:offer')
@@ -160,8 +186,12 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const fromProfileId = this.socketToProfile.get(client.id);
-    if (!fromProfileId) return;
-    this.relay('live:offer', data.toProfileId, { fromProfileId, offer: data.offer });
+    if (!fromProfileId || !this.inSameStream(fromProfileId, data?.toProfileId))
+      return;
+    this.relay('live:offer', data.toProfileId, {
+      fromProfileId,
+      offer: data.offer,
+    });
   }
 
   @SubscribeMessage('live:answer')
@@ -170,8 +200,12 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const fromProfileId = this.socketToProfile.get(client.id);
-    if (!fromProfileId) return;
-    this.relay('live:answer', data.toProfileId, { fromProfileId, answer: data.answer });
+    if (!fromProfileId || !this.inSameStream(fromProfileId, data?.toProfileId))
+      return;
+    this.relay('live:answer', data.toProfileId, {
+      fromProfileId,
+      answer: data.answer,
+    });
   }
 
   @SubscribeMessage('live:ice-candidate')
@@ -180,11 +214,29 @@ export class LiveGateway implements OnGatewayConnection, OnGatewayDisconnect {
     @ConnectedSocket() client: Socket,
   ) {
     const fromProfileId = this.socketToProfile.get(client.id);
-    if (!fromProfileId) return;
-    this.relay('live:ice-candidate', data.toProfileId, { fromProfileId, candidate: data.candidate });
+    if (!fromProfileId || !this.inSameStream(fromProfileId, data?.toProfileId))
+      return;
+    this.relay('live:ice-candidate', data.toProfileId, {
+      fromProfileId,
+      candidate: data.candidate,
+    });
   }
 
-  private relay(event: string, toProfileId: string, payload: Record<string, unknown>) {
+  /** WebRTC signaling may only flow between a broadcaster and one of their
+   * own current viewers - never to an arbitrary user. */
+  private inSameStream(a: string, b: unknown): boolean {
+    if (typeof b !== 'string') return false;
+    return (
+      (this.broadcasts.get(a)?.viewerIds.has(b) ?? false) ||
+      (this.broadcasts.get(b)?.viewerIds.has(a) ?? false)
+    );
+  }
+
+  private relay(
+    event: string,
+    toProfileId: string,
+    payload: Record<string, unknown>,
+  ) {
     const targetSocketId = this.profileToSocket.get(toProfileId);
     if (!targetSocketId) return;
     this.server.to(targetSocketId).emit(event, payload);

@@ -6,6 +6,7 @@ import { SocietyRolesGuard } from '../memberships/guards/society-roles.guard';
 import { CreatePollDto } from './dto/create-poll.dto';
 import { VotePollDto } from './dto/vote-poll.dto';
 import { PollsService } from './polls.service';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('polls')
 @ApiBearerAuth()
@@ -14,6 +15,7 @@ import { PollsService } from './polls.service';
 export class PollsController {
   constructor(private readonly polls: PollsService) {}
 
+  @CreateThrottle()
   @Post()
   create(
     @Param('societyId') societyId: string,
@@ -24,7 +26,10 @@ export class PollsController {
   }
 
   @Get()
-  list(@Param('societyId') societyId: string, @CurrentUser() user: { userId: string }) {
+  list(
+    @Param('societyId') societyId: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.polls.listForSociety(societyId, user.userId);
   }
 

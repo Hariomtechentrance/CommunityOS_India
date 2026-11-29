@@ -203,6 +203,7 @@
   "loadMore": "مزید لوڈ کریں",
   "unblock": "ان بلاک کریں",
   "analytics": "اینالیٹکس",
+  "profileViews": "پروفائل ویوز",
   "followers": "فالوورز",
   "catalogItems": "کیٹلاگ آئٹمز",
   "catalogViews": "کیٹلاگ ویوز",
@@ -308,6 +309,7 @@
   "useCurrentLocation": "موجودہ مقام استعمال کریں",
   "sendEmergencyAlert": "ہنگامی الرٹ بھیجیں",
   "eventsAroundYou": "آپ کے آس پاس کے ایونٹس",
+  "weDonTHaveExactCoordinates": "ہمارے پاس ابھی تک آپ کے علاقے کے لیے درست نقاط نہیں ہیں۔ اپنی پروفائل سیٹ اپ سے \"Use my current location\" استعمال کریں۔",
   "noEventsNearbyRightNow": "اس وقت آس پاس کوئی ایونٹس نہیں ہیں۔",
   "nearbyBusinessesOnMap": "نقشے پر قریبی کاروبار",
   "viewDetails": "تفصیلات دیکھیں",
@@ -522,6 +524,7 @@
   "contactSupport": "سپورٹ سے رابطہ کریں",
   "appVersion": "ایپ کا ورژن",
   "deleteAccount": "اکاؤنٹ ڈیلیٹ کریں",
+  "permanentlyRemovesYourProfilePostsAnd": "آپ کے پروفائل، پوسٹس اور ڈیٹا کو مستقل طور پر ہٹا دیتا ہے",
   "deleteYourAccount": "اپنا اکاؤنٹ ڈیلیٹ کریں؟",
   "typeDeleteToConfirm": "تصدیق کے لیے DELETE ٹائپ کریں",
   "deleteForever": "ہمیشہ کے لیے ڈیلیٹ کریں",
@@ -693,5 +696,10 @@
   "submitRequest": "درخواست جمع کریں",
   "payoutHistory": "پیاؤٹ ہسٹری",
   "noPayoutRequestsYet": "ابھی تک کوئی پیاؤٹ درخواست نہیں ہے۔",
-  "coinPackLabel": "₹{rupees} · {coins} کوئنز"
+  "coinPackLabel": "₹{rupees} · {coins} کوئنز",
+  "logOutOfAllDevices": "تمام ڈیوائسز سے لاگ آؤٹ کریں",
+  "useThisIfYouLostYour": "اگر آپ کا فون گم ہو گیا ہے یا آپ کو لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کریں",
+  "logOutOfAllDevices2": "تمام ڈیوائسز سے لاگ آؤٹ کریں؟",
+  "youWillBeSignedOutEverywhere": "اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔",
+  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کریں"
 }

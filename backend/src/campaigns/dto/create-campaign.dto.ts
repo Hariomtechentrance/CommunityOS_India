@@ -1,7 +1,7 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 import {
   IsArray,
-  IsEnum,
   IsIn,
   IsInt,
   IsNumber,
@@ -25,18 +25,20 @@ export class CreateCampaignDto {
   @MinLength(2)
   title: string;
 
-  @ApiProperty({ example: 'Visit our store this week for exclusive festive discounts.' })
+  @ApiProperty({
+    example: 'Visit our store this week for exclusive festive discounts.',
+  })
   @IsString()
   description: string;
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsUrl()
+  @IsMediaUrl()
   imageUrl?: string;
 
   @ApiPropertyOptional({ description: 'Where tapping the ad takes people' })
   @IsOptional()
-  @IsUrl()
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
   ctaUrl?: string;
 
   @ApiProperty({ enum: TARGET_TYPES })
@@ -67,13 +69,18 @@ export class CreateCampaignDto {
   @IsNumber()
   targetLongitude?: number;
 
-  @ApiPropertyOptional({ description: 'Required when targetType = NEARBY, in km' })
+  @ApiPropertyOptional({
+    description: 'Required when targetType = NEARBY, in km',
+  })
   @IsOptional()
   @IsNumber()
   @Min(0.5)
   targetRadiusKm?: number;
 
-  @ApiProperty({ example: 50000, description: 'Total budget in paise (₹500 = 50000)' })
+  @ApiProperty({
+    example: 50000,
+    description: 'Total budget in paise (₹500 = 50000)',
+  })
   @IsInt()
   @Min(10000)
   budgetInPaise: number;

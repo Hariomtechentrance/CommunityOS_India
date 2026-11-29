@@ -1,5 +1,6 @@
 import { ApiPropertyOptional, ApiProperty } from '@nestjs/swagger';
 import { IsInt, IsOptional, IsString, Min, MinLength } from 'class-validator';
+import { IsMediaUrl } from '../../common/validators/is-media-url';
 
 export class CreateProjectUpdateDto {
   @ApiPropertyOptional({ example: 17 })
@@ -15,6 +16,6 @@ export class CreateProjectUpdateDto {
 
   @ApiPropertyOptional()
   @IsOptional()
-  @IsString()
+  @IsMediaUrl()
   imageUrl?: string;
 }

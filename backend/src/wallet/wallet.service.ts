@@ -1,4 +1,9 @@
-import { BadRequestException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { CoinTransactionType, PayoutStatus } from '@prisma/client';
 import { RazorpayService } from '../campaigns/razorpay.service';
@@ -41,12 +46,16 @@ export class WalletService {
 
   async purchase(userId: string, amountInPaise: number) {
     if (amountInPaise < MIN_PURCHASE_PAISE) {
-      throw new BadRequestException(`Minimum purchase is ₹${MIN_PURCHASE_PAISE / 100}`);
+      throw new BadRequestException(
+        `Minimum purchase is ₹${MIN_PURCHASE_PAISE / 100}`,
+      );
     }
     const wallet = await this.getOrCreateWallet(userId);
     const coinsAmount = Math.floor((amountInPaise / 100) * COINS_PER_RUPEE);
 
-    const appUrl = this.config.get<string>('APP_URL') ?? 'https://community-os-india.web.app';
+    const appUrl =
+      this.config.get<string>('APP_URL') ??
+      'https://community-os-india.web.app';
     const link = await this.razorpay.createPaymentLink({
       amountInPaise,
       description: `${coinsAmount} Niikat Coins`,
@@ -76,32 +85,40 @@ export class WalletService {
     const payload = JSON.parse(rawBody.toString('utf8'));
     if (payload.event !== 'payment_link.paid') return { received: true };
 
-    const linkId = payload.payload?.payment_link?.entity?.id as string | undefined;
-    const paymentId = payload.payload?.payment?.entity?.id as string | undefined;
+    const linkId = payload.payload?.payment_link?.entity?.id as
+      string | undefined;
+    const paymentId = payload.payload?.payment?.entity?.id as
+      string | undefined;
     if (!linkId) return { received: true };
 
-    const purchase = await this.prisma.coinPurchase.findUnique({ where: { razorpayLinkId: linkId } });
+    const purchase = await this.prisma.coinPurchase.findUnique({
+      where: { razorpayLinkId: linkId },
+    });
     // Not ours - some other product's Razorpay link (e.g. a campaign payment).
     if (!purchase || purchase.status === 'paid') return { received: true };
 
-    await this.prisma.$transaction([
-      this.prisma.coinPurchase.update({
-        where: { id: purchase.id },
+    // Razorpay retries webhooks, and two deliveries of the same event can
+    // arrive at once. Claiming the purchase with a conditional update inside
+    // the transaction means only one of them can credit the coins.
+    await this.prisma.$transaction(async (tx) => {
+      const claimed = await tx.coinPurchase.updateMany({
+        where: { id: purchase.id, status: { not: 'paid' } },
         data: { status: 'paid', razorpayPaymentId: paymentId },
-      }),
-      this.prisma.coinTransaction.create({
+      });
+      if (claimed.count === 0) return;
+      await tx.coinTransaction.create({
         data: {
           walletId: purchase.walletId,
           type: CoinTransactionType.PURCHASE,
           amount: purchase.coinsAmount,
           description: `Purchased ${purchase.coinsAmount} coins`,
         },
-      }),
-      this.prisma.wallet.update({
+      });
+      await tx.wallet.update({
         where: { id: purchase.walletId },
         data: { balanceCoins: { increment: purchase.coinsAmount } },
-      }),
-    ]);
+      });
+    });
     return { received: true };
   }
 
@@ -110,11 +127,19 @@ export class WalletService {
    * (balance >= amount) checked inside the same transaction as the credit,
    * so two concurrent gifts from one wallet can't both pass a stale
    * pre-check and overdraw it - updateMany's count is the atomic guard. */
-  async gift(fromUserId: string, toUserId: string, amount: number, description?: string) {
-    if (fromUserId === toUserId) throw new ForbiddenException("You can't gift yourself");
+  async gift(
+    fromUserId: string,
+    toUserId: string,
+    amount: number,
+    description?: string,
+  ) {
+    if (fromUserId === toUserId)
+      throw new ForbiddenException("You can't gift yourself");
     if (amount <= 0) throw new BadRequestException('Amount must be positive');
 
-    const toUser = await this.prisma.user.findUnique({ where: { id: toUserId } });
+    const toUser = await this.prisma.user.findUnique({
+      where: { id: toUserId },
+    });
     if (!toUser) throw new NotFoundException('Recipient not found');
 
     const fromWallet = await this.getOrCreateWallet(fromUserId);
@@ -175,7 +200,9 @@ export class WalletService {
       );
     }
     if (!upiId && !(bankAccountNumber && bankIfsc)) {
-      throw new BadRequestException('Provide either a UPI ID or a bank account number + IFSC');
+      throw new BadRequestException(
+        'Provide either a UPI ID or a bank account number + IFSC',
+      );
     }
 
     const wallet = await this.getOrCreateWallet(userId);
@@ -218,12 +245,20 @@ export class WalletService {
     });
   }
 
-  async listPayoutRequests(status: PayoutStatus | undefined, page: number, pageSize: number) {
+  async listPayoutRequests(
+    status: PayoutStatus | undefined,
+    page: number,
+    pageSize: number,
+  ) {
     const where = status ? { status } : undefined;
     const [items, total] = await Promise.all([
       this.prisma.payoutRequest.findMany({
         where,
-        include: { user: { select: { id: true, name: true, phone: true, avatarUrl: true } } },
+        include: {
+          user: {
+            select: { id: true, name: true, phone: true, avatarUrl: true },
+          },
+        },
         orderBy: { createdAt: 'desc' },
         skip: (page - 1) * pageSize,
         take: pageSize,
@@ -237,9 +272,14 @@ export class WalletService {
    * just updates status - the actual transfer is the admin's own manual
    * bank/UPI action, see requestPayout's doc comment. */
   async setPayoutStatus(id: string, status: PayoutStatus, adminNote?: string) {
-    const payout = await this.prisma.payoutRequest.findUniqueOrThrow({ where: { id } });
+    const payout = await this.prisma.payoutRequest.findUniqueOrThrow({
+      where: { id },
+    });
 
-    if (status === PayoutStatus.REJECTED && payout.status !== PayoutStatus.REJECTED) {
+    if (
+      status === PayoutStatus.REJECTED &&
+      payout.status !== PayoutStatus.REJECTED
+    ) {
       await this.prisma.$transaction([
         this.prisma.wallet.update({
           where: { id: payout.walletId },
@@ -263,7 +303,11 @@ export class WalletService {
 
     return this.prisma.payoutRequest.update({
       where: { id },
-      data: { status, adminNote, processedAt: status !== PayoutStatus.PENDING ? new Date() : undefined },
+      data: {
+        status,
+        adminNote,
+        processedAt: status !== PayoutStatus.PENDING ? new Date() : undefined,
+      },
     });
   }
 }

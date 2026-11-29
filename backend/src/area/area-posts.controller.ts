@@ -1,4 +1,13 @@
-import { Body, Controller, Delete, Get, Param, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { AreaPostKind } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
@@ -7,6 +16,7 @@ import { AreaService } from './area.service';
 import { CreateAreaPostCommentDto } from './dto/create-area-post-comment.dto';
 import { CreateAreaPostDto } from './dto/create-area-post.dto';
 import { ReactToAreaPostDto } from './dto/react-to-area-post.dto';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 
 @ApiTags('area')
 @ApiBearerAuth()
@@ -15,8 +25,12 @@ import { ReactToAreaPostDto } from './dto/react-to-area-post.dto';
 export class AreaPostsController {
   constructor(private readonly area: AreaService) {}
 
+  @CreateThrottle()
   @Post()
-  create(@CurrentUser() user: { userId: string }, @Body() dto: CreateAreaPostDto) {
+  create(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: CreateAreaPostDto,
+  ) {
     return this.area.createAreaPost(user.userId, dto);
   }
 
@@ -69,7 +83,10 @@ export class AreaPostsController {
   }
 
   @Post(':id/interest')
-  toggleInterest(@Param('id') id: string, @CurrentUser() user: { userId: string }) {
+  toggleInterest(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.area.toggleInterest(id, user.userId);
   }
 
@@ -88,7 +105,10 @@ export class AreaPostsController {
   }
 
   @Delete(':id/react')
-  removeReaction(@Param('id') id: string, @CurrentUser() user: { userId: string }) {
+  removeReaction(
+    @Param('id') id: string,
+    @CurrentUser() user: { userId: string },
+  ) {
     return this.area.removeReaction(id, user.userId);
   }
 
@@ -102,6 +122,7 @@ export class AreaPostsController {
     return this.area.listComments(id);
   }
 
+  @CommentThrottle()
   @Post(':id/comments')
   addComment(
     @Param('id') id: string,

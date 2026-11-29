@@ -1,11 +1,19 @@
-import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { StoryMediaType } from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { CreateStoryDto } from './dto/create-story.dto';
 import { ReactStoryDto } from './dto/react-story.dto';
 import { StoriesService } from './stories.service';
+import { CreateThrottle } from '../common/throttles';
 
 @ApiTags('stories')
 @ApiBearerAuth()
@@ -14,12 +22,13 @@ import { StoriesService } from './stories.service';
 export class StoriesController {
   constructor(private readonly stories: StoriesService) {}
 
+  @CreateThrottle()
   @Post()
   create(@CurrentUser() user: { userId: string }, @Body() dto: CreateStoryDto) {
     return this.stories.create(
       user.userId,
       dto.mediaUrl,
-      dto.mediaType as StoryMediaType,
+      dto.mediaType,
       dto.audioUrl,
     );
   }

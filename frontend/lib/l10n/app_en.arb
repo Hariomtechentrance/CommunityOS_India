@@ -2929,5 +2929,25 @@
         "type": "Object"
       }
     }
+  },
+  "logOutOfAllDevices": "Log out of all devices",
+  "@logOutOfAllDevices": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "useThisIfYouLostYour": "Use this if you lost your phone or think someone else is signed in",
+  "@useThisIfYouLostYour": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "logOutOfAllDevices2": "Log out of all devices?",
+  "@logOutOfAllDevices2": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "youWillBeSignedOutEverywhere": "You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.",
+  "@youWillBeSignedOutEverywhere": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "logOutEverywhere": "Log out everywhere",
+  "@logOutEverywhere": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
   }
 }

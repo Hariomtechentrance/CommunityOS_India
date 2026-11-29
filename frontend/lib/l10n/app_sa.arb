@@ -309,6 +309,7 @@
   "useCurrentLocation": "वर्तमानस्थानस्य उपयोगं कुर्वन्तु",
   "sendEmergencyAlert": "आपातकालीन-सूचनां प्रेषयन्तु",
   "eventsAroundYou": "भवतः समन्तात् घटनाः",
+  "weDonTHaveExactCoordinates": "अस्माकं पास्ये भवतः क्षेत्रस्य सटीकस्थाननिर्देशाः नास्ति। भवत्याः प्रोफाइल-सेटअपतः \"Use my current location\" इत्यस्य उपयोगं कुर्वन्तु।",
   "noEventsNearbyRightNow": "अस्मिन् समये समोप्वे कोऽपि कार्यक्रमो नास्ति।",
   "nearbyBusinessesOnMap": "नकाशे समोपस्थानानि वाणिज्यानि",
   "viewDetails": "विवरणं पश्यतु",
@@ -696,5 +697,9 @@
   "submitRequest": "निवेदनं प्रेषयन्तु",
   "payoutHistory": "पेआउट इतिहासः",
   "noPayoutRequestsYet": "अद्य यावत् किमपि पेआउट निवेदनं नास्ति।",
-  "coinPackLabel": "₹{rupees} · {coins} नाण्यानि"
+  "coinPackLabel": "₹{rupees} · {coins} नाण्यानि",
+  "logOutOfAllDevices": "सर्वेभ्यः उपकरणाभ्यः निर्गच्छतु (Log out)",
+  "logOutOfAllDevices2": "सर्वेभ्यः उपकरणाभ्यः निर्गच्छामि?",
+  "youWillBeSignedOutEverywhere": "अस्मिन् दूरभाषे सह सर्वतः भवतः सत्रं समाप्तं भविष्यति। Google इत्यनेन वा भवत्या दूरभाषसङ्ख्यया पुनः प्रविशतु।",
+  "logOutEverywhere": "सर्वतः निर्गच्छतु"
 }

@@ -1,6 +1,11 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreatePollDto } from './dto/create-poll.dto';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class PollsService {
@@ -22,7 +27,7 @@ export class PollsService {
     const polls = await this.prisma.poll.findMany({
       where: { societyId },
       include: {
-        author: true,
+        author: { select: PUBLIC_USER_SELECT },
         options: { include: { _count: { select: { votes: true } } } },
         votes: { where: { userId: currentUserId } },
       },
@@ -36,13 +41,20 @@ export class PollsService {
     }));
   }
 
-  async vote(societyId: string, pollId: string, userId: string, optionId: string) {
+  async vote(
+    societyId: string,
+    pollId: string,
+    userId: string,
+    optionId: string,
+  ) {
     const poll = await this.prisma.poll.findUnique({ where: { id: pollId } });
     if (!poll || poll.societyId !== societyId) {
       throw new NotFoundException('Poll not found');
     }
 
-    const option = await this.prisma.pollOption.findUnique({ where: { id: optionId } });
+    const option = await this.prisma.pollOption.findUnique({
+      where: { id: optionId },
+    });
     if (!option || option.pollId !== pollId) {
       throw new BadRequestException('Option does not belong to this poll');
     }

@@ -8,6 +8,8 @@ export interface JwtPayload {
   sub: string;
   /** Null for Google-only accounts that haven't added a phone. */
   phone: string | null;
+  /** User.tokenVersion when issued; absent in tokens from before it existed (= 0). */
+  tv?: number;
 }
 
 @Injectable()
@@ -34,18 +36,24 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
    * force-logout every active user on their next request. Fail open on
    * ambiguous DB errors; only fail closed on a definitive answer. */
   async validate(payload: JwtPayload) {
-    let user: { isSuspended: boolean } | null;
+    let user: { isSuspended: boolean; tokenVersion: number } | null;
     try {
       user = await this.prisma.user.findUnique({
         where: { id: payload.sub },
-        select: { isSuspended: true },
+        select: { isSuspended: true, tokenVersion: true },
       });
     } catch (error) {
-      this.logger.warn(`Suspend-check DB query failed, allowing request through: ${error}`);
+      this.logger.warn(
+        `Suspend-check DB query failed, allowing request through: ${error}`,
+      );
       return { userId: payload.sub, phone: payload.phone };
     }
     if (!user || user.isSuspended) {
       throw new UnauthorizedException('Account not found or suspended');
+    }
+    // "Log out of all devices" bumps tokenVersion - older tokens are dead.
+    if ((payload.tv ?? 0) !== user.tokenVersion) {
+      throw new UnauthorizedException('Session ended - please sign in again');
     }
     return { userId: payload.sub, phone: payload.phone };
   }

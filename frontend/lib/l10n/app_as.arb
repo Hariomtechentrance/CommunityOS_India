@@ -697,5 +697,10 @@
   "submitRequest": "অনুৰোধ দাখিল কৰক",
   "payoutHistory": "পেআউট ইতিহাস",
   "noPayoutRequestsYet": "এতিয়ালৈকে কোনো পেআউট অনুৰোধ নাই।",
-  "coinPackLabel": "₹{rupees} · {coins} পইচা"
+  "coinPackLabel": "₹{rupees} · {coins} পইচা",
+  "logOutOfAllDevices": "সকলো ডিভাইচৰ পৰা লগ আউট কৰক",
+  "useThisIfYouLostYour": "যদি আপোনাৰ ফোনটো হেৰাই গৈছে বা আপুনি ভাবে যে আন কোনোবাই ছাইন ইন কৰিছে, তেন্তে ইয়াক ব্যৱহাৰ কৰক",
+  "logOutOfAllDevices2": "সকলো ডিভাইচৰ পৰা লগ আউট কৰিবনে?",
+  "youWillBeSignedOutEverywhere": "এই ফোনটোকে ধৰি সকলো ঠাইৰ পৰা আপোনাক ছাইন আউট কৰা হ'ব। Google বা আপোনাৰ ফোন নম্বৰৰ সৈতে পুনৰ ছাইন ইন কৰক।",
+  "logOutEverywhere": "সকলো ঠাইৰ পৰা লগ আউট কৰক"
 }

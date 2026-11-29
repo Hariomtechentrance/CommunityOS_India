@@ -4363,6 +4363,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'₹{rupees} · {coins} coins'**
   String coinPackLabel(Object rupees, Object coins);
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of all devices'**
+  String get logOutOfAllDevices;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Use this if you lost your phone or think someone else is signed in'**
+  String get useThisIfYouLostYour;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of all devices?'**
+  String get logOutOfAllDevices2;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.'**
+  String get youWillBeSignedOutEverywhere;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Log out everywhere'**
+  String get logOutEverywhere;
 }
 
 class _AppLocalizationsDelegate

@@ -1,4 +1,13 @@
-import { Body, Controller, Get, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  Patch,
+  Post,
+  Req,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -8,8 +17,13 @@ import { SocietyRolesGuard } from '../memberships/guards/society-roles.guard';
 import { ComplaintsService } from './complaints.service';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
 import { UpdateComplaintStatusDto } from './dto/update-complaint-status.dto';
+import { CreateThrottle } from '../common/throttles';
 
-const STAFF_ROLES = [MembershipRole.COMMITTEE_ADMIN, MembershipRole.SUPER_ADMIN, MembershipRole.SECURITY];
+const STAFF_ROLES = [
+  MembershipRole.COMMITTEE_ADMIN,
+  MembershipRole.SUPER_ADMIN,
+  MembershipRole.SECURITY,
+];
 
 @ApiTags('complaints')
 @ApiBearerAuth()
@@ -18,6 +32,7 @@ const STAFF_ROLES = [MembershipRole.COMMITTEE_ADMIN, MembershipRole.SUPER_ADMIN,
 export class ComplaintsController {
   constructor(private readonly complaints: ComplaintsService) {}
 
+  @CreateThrottle()
   @Post()
   create(
     @Param('societyId') societyId: string,
@@ -34,7 +49,10 @@ export class ComplaintsController {
     @Req() req: any,
   ) {
     const isStaff = STAFF_ROLES.includes(req.membership.role);
-    return this.complaints.listForSociety(societyId, isStaff ? undefined : user.userId);
+    return this.complaints.listForSociety(
+      societyId,
+      isStaff ? undefined : user.userId,
+    );
   }
 
   @Patch(':complaintId/status')
