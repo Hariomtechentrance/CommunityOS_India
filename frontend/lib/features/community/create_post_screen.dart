@@ -5,6 +5,8 @@ import '../../core/session/session_controller.dart';
 import '../../models/post.dart';
 import 'post_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreatePostScreen extends ConsumerStatefulWidget {
   const CreatePostScreen({super.key});
 
@@ -27,7 +29,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       _error = null;
     });
     try {
-      await ref.read(postRepositoryProvider).create(
+      await ref
+          .read(postRepositoryProvider)
+          .create(
             societyId,
             type: _type,
             title: _titleController.text.trim(),
@@ -51,7 +55,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New post')),
+      appBar: AppBar(title: Text(context.l10n.newPost)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -75,8 +79,8 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Title (optional)',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.titleOptional,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -84,8 +88,8 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                 TextField(
                   controller: _bodyController,
                   maxLines: 5,
-                  decoration: const InputDecoration(
-                    labelText: 'What do you want to share?',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.whatDoYouWantToShare,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -102,7 +106,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Post'),
+                      : Text(context.l10n.post),
                 ),
               ],
             ),

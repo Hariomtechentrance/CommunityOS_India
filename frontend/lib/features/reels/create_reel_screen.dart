@@ -10,6 +10,8 @@ import '../../models/area_post.dart';
 import '../area/area_repository.dart';
 import 'reels_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateReelScreen extends ConsumerStatefulWidget {
   const CreateReelScreen({super.key});
 
@@ -49,9 +51,9 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
           .list(area, kind: AreaPostKind.shop, mine: true);
       if (!mounted) return;
       if (shopPosts.isEmpty) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("You don't have any Shop posts to link yet.")),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.youDonTHaveAnyShop)));
         return;
       }
       final selected = await showModalBottomSheet<AreaPost>(
@@ -60,7 +62,9 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
           child: ListView(
             shrinkWrap: true,
             children: shopPosts
-                .map((p) => ListTile(title: Text(p.title), onTap: () => Navigator.of(context).pop(p)))
+                .map(
+                  (p) => ListTile(title: Text(p.title), onTap: () => Navigator.of(context).pop(p)),
+                )
                 .toList(),
           ),
         ),
@@ -86,7 +90,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
       await controller.dispose();
       if (!mounted) return;
       setState(() {
-        _error = 'Reels are limited to ${_maxReelDuration.inSeconds} seconds. Pick a shorter clip.';
+        _error = l10n.reelsAreLimitedToSecondsPick(_maxReelDuration.inSeconds);
         _video = null;
         _videoController = null;
       });
@@ -105,7 +109,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
 
   Future<void> _submit() async {
     if (_video == null) {
-      setState(() => _error = 'Pick a video first.');
+      setState(() => _error = l10n.pickAVideoFirst);
       return;
     }
     setState(() {
@@ -113,8 +117,12 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
       _error = null;
     });
     try {
-      final videoUrl = await ref.read(mediaUploadServiceProvider).uploadVideo(_video!, onProgress: _onUploadProgress);
-      await ref.read(reelsRepositoryProvider).create(
+      final videoUrl = await ref
+          .read(mediaUploadServiceProvider)
+          .uploadVideo(_video!, onProgress: _onUploadProgress);
+      await ref
+          .read(reelsRepositoryProvider)
+          .create(
             videoUrl: videoUrl,
             caption: _captionController.text.trim(),
             linkedAreaPostId: _linkedPost?.id,
@@ -142,7 +150,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New reel')),
+      appBar: AppBar(title: Text(context.l10n.newReel)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -160,13 +168,13 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
                           color: Colors.black12,
                           borderRadius: BorderRadius.circular(16),
                         ),
-                        child: const Center(
+                        child: Center(
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(Icons.video_call_outlined, size: 48),
                               SizedBox(height: 8),
-                              Text('Tap to pick a video'),
+                              Text(context.l10n.tapToPickAVideo),
                             ],
                           ),
                         ),
@@ -177,8 +185,8 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
             TextField(
               controller: _captionController,
               maxLength: 500,
-              decoration: const InputDecoration(
-                labelText: 'Caption (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.captionOptional,
                 border: OutlineInputBorder(),
               ),
               maxLines: 2,
@@ -188,7 +196,9 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
               onPressed: _pickShopPost,
               icon: const Icon(Icons.storefront),
               label: Text(
-                _linkedPost != null ? 'Shopping: ${_linkedPost!.title}' : 'Link a shop post (optional)',
+                _linkedPost != null
+                    ? context.l10n.shopping(_linkedPost!.title)
+                    : context.l10n.linkAShopPostOptional,
               ),
             ),
             if (_error != null) ...[
@@ -202,7 +212,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
                 onPressed: _loading ? null : _submit,
                 child: _loading
                     ? UploadProgressLabel(stage: _uploadStage, fraction: _uploadFraction)
-                    : const Text('Post reel'),
+                    : Text(context.l10n.postReel),
               ),
             ),
           ],

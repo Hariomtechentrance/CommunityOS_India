@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/goal_community.dart';
 import 'goal_communities_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class GoalCommunityDetailScreen extends ConsumerStatefulWidget {
   final String goalCommunityId;
 
@@ -55,18 +57,16 @@ class _GoalCommunityDetailScreenState extends ConsumerState<GoalCommunityDetailS
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('Join this community?'),
-          content: Text(
-            'This costs 🪙 ${_community!.joinCostCoins} coins, paid once to the creator.',
-          ),
+          title: Text(context.l10n.joinThisCommunity),
+          content: Text(context.l10n.thisCostsCoinsPaidOnceTo(_community!.joinCostCoins)),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(false),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.actionCancel),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Pay & join'),
+              child: Text(context.l10n.payJoin),
             ),
           ],
         ),
@@ -98,7 +98,7 @@ class _GoalCommunityDetailScreenState extends ConsumerState<GoalCommunityDetailS
       await _load();
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Checked in! Streak: ${_community!.myStreak} 🔥')),
+        SnackBar(content: Text(context.l10n.checkedInStreak('${_community!.myStreak}'))),
       );
     } catch (e) {
       if (!mounted) return;
@@ -111,91 +111,91 @@ class _GoalCommunityDetailScreenState extends ConsumerState<GoalCommunityDetailS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_community?.title ?? 'Goal community')),
+      appBar: AppBar(title: Text(_community?.title ?? context.l10n.goalCommunity)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Text(_community!.description),
+                    const SizedBox(height: 8),
+                    Text(
+                      '${_community!.durationDays} days · ${_community!.memberCount} members'
+                      '${_community!.joinCostCoins > 0 ? ' · 🪙 ${_community!.joinCostCoins} to join' : ''}',
+                      style: const TextStyle(color: Colors.black54),
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
                       children: [
-                        Text(_community!.description),
-                        const SizedBox(height: 8),
-                        Text(
-                          '${_community!.durationDays} days · ${_community!.memberCount} members'
-                          '${_community!.joinCostCoins > 0 ? ' · 🪙 ${_community!.joinCostCoins} to join' : ''}',
-                          style: const TextStyle(color: Colors.black54),
-                        ),
-                        const SizedBox(height: 20),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: _community!.joined
-                                  ? OutlinedButton(
-                                      onPressed: _acting ? null : _toggleJoin,
-                                      child: const Text('Leave'),
-                                    )
-                                  : FilledButton(
-                                      onPressed: _acting ? null : _toggleJoin,
-                                      child: const Text('Join'),
-                                    ),
-                            ),
-                          ],
-                        ),
-                        if (_community!.joined) ...[
-                          const SizedBox(height: 16),
-                          Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                children: [
-                                  Text(
-                                    '🔥 ${_community!.myStreak ?? 0} day streak',
-                                    style: Theme.of(context).textTheme.titleLarge,
-                                  ),
-                                  Text('Best: ${_community!.myLongestStreak ?? 0} days'),
-                                  const SizedBox(height: 12),
-                                  FilledButton.icon(
-                                    onPressed: (_acting || _community!.checkedInToday)
-                                        ? null
-                                        : _checkIn,
-                                    icon: const Icon(Icons.check),
-                                    label: Text(
-                                      _community!.checkedInToday
-                                          ? 'Checked in today'
-                                          : 'Check in today',
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 24),
-                        Text('Leaderboard', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 8),
-                        if (_leaderboard.isEmpty)
-                          const Text('No check-ins yet.')
-                        else
-                          ..._leaderboard.asMap().entries.map(
-                                (entry) => ListTile(
-                                  leading: Text('#${entry.key + 1}'),
-                                  title: Row(
-                                    children: [
-                                      UserAvatar(avatarUrl: entry.value.user.avatarUrl, radius: 16),
-                                      const SizedBox(width: 8),
-                                      Text(entry.value.user.name ?? 'Someone'),
-                                    ],
-                                  ),
-                                  trailing: Text('🔥 ${entry.value.currentStreak}'),
+                        Expanded(
+                          child: _community!.joined
+                              ? OutlinedButton(
+                                  onPressed: _acting ? null : _toggleJoin,
+                                  child: Text(context.l10n.leave),
+                                )
+                              : FilledButton(
+                                  onPressed: _acting ? null : _toggleJoin,
+                                  child: Text(context.l10n.join),
                                 ),
-                              ),
+                        ),
                       ],
                     ),
-                  ),
+                    if (_community!.joined) ...[
+                      const SizedBox(height: 16),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Text(
+                                context.l10n.dayStreak(_community!.myStreak ?? 0),
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              Text(context.l10n.bestDays(_community!.myLongestStreak ?? 0)),
+                              const SizedBox(height: 12),
+                              FilledButton.icon(
+                                onPressed: (_acting || _community!.checkedInToday)
+                                    ? null
+                                    : _checkIn,
+                                icon: const Icon(Icons.check),
+                                label: Text(
+                                  _community!.checkedInToday
+                                      ? context.l10n.checkedInToday
+                                      : context.l10n.checkInToday,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    Text(context.l10n.leaderboard, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    if (_leaderboard.isEmpty)
+                      Text(context.l10n.noCheckInsYet)
+                    else
+                      ..._leaderboard.asMap().entries.map(
+                        (entry) => ListTile(
+                          leading: Text('#${entry.key + 1}'),
+                          title: Row(
+                            children: [
+                              UserAvatar(avatarUrl: entry.value.user.avatarUrl, radius: 16),
+                              const SizedBox(width: 8),
+                              Text(entry.value.user.name ?? context.l10n.someone),
+                            ],
+                          ),
+                          trailing: Text('🔥 ${entry.value.currentStreak}'),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
       ),
     );
   }

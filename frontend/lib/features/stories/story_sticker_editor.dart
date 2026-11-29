@@ -8,6 +8,8 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../core/curated_emoji.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class _Overlay {
   Offset position;
   final String text;
@@ -64,13 +66,16 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
     final text = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Add text'),
+        title: Text(context.l10n.addText),
         content: TextField(controller: controller, autofocus: true),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(context.l10n.actionCancel),
+          ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(controller.text.trim()),
-            child: const Text('Add'),
+            child: Text(context.l10n.add),
           ),
         ],
       ),
@@ -84,8 +89,7 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
   Future<void> _done() async {
     setState(() => _exporting = true);
     try {
-      final boundary =
-          _boundaryKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
+      final boundary = _boundaryKey.currentContext!.findRenderObject() as RenderRepaintBoundary;
       final image = await boundary.toImage(pixelRatio: 2);
       final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
       final bytes = byteData!.buffer.asUint8List();
@@ -102,11 +106,11 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Add stickers'),
+        title: Text(context.l10n.addStickers),
         actions: [
           TextButton(
             onPressed: _exporting ? null : () => Navigator.of(context).pop(null),
-            child: const Text('Skip', style: TextStyle(color: Colors.white70)),
+            child: Text(context.l10n.skip, style: TextStyle(color: Colors.white70)),
           ),
         ],
       ),
@@ -126,9 +130,8 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
                         left: overlay.position.dx,
                         top: overlay.position.dy,
                         child: GestureDetector(
-                          onPanUpdate: (details) => setState(
-                            () => overlay.position += details.delta,
-                          ),
+                          onPanUpdate: (details) =>
+                              setState(() => overlay.position += details.delta),
                           child: Text(
                             overlay.text,
                             style: TextStyle(fontSize: overlay.fontSize, color: Colors.white),
@@ -150,7 +153,7 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
                       style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                       onPressed: _exporting ? null : _pickEmoji,
                       icon: const Icon(Icons.emoji_emotions_outlined),
-                      label: const Text('Emoji'),
+                      label: Text(context.l10n.emoji),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -159,7 +162,7 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
                       style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                       onPressed: _exporting ? null : _addText,
                       icon: const Icon(Icons.text_fields),
-                      label: const Text('Text'),
+                      label: Text(context.l10n.text),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -172,7 +175,7 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
                               width: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
-                          : const Text('Done'),
+                          : Text(context.l10n.done),
                     ),
                   ),
                 ],
@@ -184,4 +187,3 @@ class _StoryStickerEditorState extends State<StoryStickerEditor> {
     );
   }
 }
-

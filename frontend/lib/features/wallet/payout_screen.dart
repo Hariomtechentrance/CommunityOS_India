@@ -5,6 +5,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/wallet.dart';
 import 'wallet_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 // ₹1 = 10 coins, matches backend/src/wallet/wallet.service.ts.
 const _minPayoutCoins = 500;
 
@@ -66,30 +68,37 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
     final amount = int.tryParse(_amountController.text.trim());
     if (amount == null || amount < _minPayoutCoins) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Minimum payout is $_minPayoutCoins coins (₹${_minPayoutCoins ~/ 10}).')),
+        SnackBar(
+          content: Text(context.l10n.minimumPayoutIsCoins(_minPayoutCoins, _minPayoutCoins ~/ 10)),
+        ),
       );
       return;
     }
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter the name on your bank/UPI account.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.enterTheNameOnYourBank)));
       return;
     }
     if (_useUpi && _upiController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Enter your UPI ID.')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.enterYourUpiId)));
       return;
     }
-    if (!_useUpi && (_accountController.text.trim().isEmpty || _ifscController.text.trim().isEmpty)) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter your account number and IFSC code.')),
-      );
+    if (!_useUpi &&
+        (_accountController.text.trim().isEmpty || _ifscController.text.trim().isEmpty)) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.enterYourAccountNumberAndIfsc)));
       return;
     }
 
     setState(() => _submitting = true);
     try {
-      await ref.read(walletRepositoryProvider).requestPayout(
+      await ref
+          .read(walletRepositoryProvider)
+          .requestPayout(
             amountCoins: amount,
             payeeName: _nameController.text.trim(),
             upiId: _useUpi ? _upiController.text.trim() : null,
@@ -97,9 +106,9 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
             bankIfsc: _useUpi ? null : _ifscController.text.trim(),
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Payout requested. We\'ll process it within a few business days.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.payoutRequestedWeLlProcessIt)));
       _amountController.clear();
       await _load();
     } catch (e) {
@@ -111,17 +120,17 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
   }
 
   Color _statusColor(String status) => switch (status) {
-        'PENDING' => Colors.orange,
-        'APPROVED' => Colors.blue,
-        'PAID' => Colors.green,
-        'REJECTED' => Colors.red,
-        _ => Colors.grey,
-      };
+    'PENDING' => Colors.orange,
+    'APPROVED' => Colors.blue,
+    'PAID' => Colors.green,
+    'REJECTED' => Colors.red,
+    _ => Colors.grey,
+  };
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Request a payout')),
+      appBar: AppBar(title: Text(context.l10n.requestAPayout)),
       body: MaxWidthBox(
         child: RefreshIndicator(
           onRefresh: _load,
@@ -134,13 +143,18 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Available balance', style: Theme.of(context).textTheme.bodySmall),
+                      Text(
+                        context.l10n.availableBalance,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                       const SizedBox(height: 4),
                       Text('🪙 $_balanceCoins', style: Theme.of(context).textTheme.headlineSmall),
                       const SizedBox(height: 8),
                       Text(
-                        'Minimum payout is $_minPayoutCoins coins (₹${_minPayoutCoins ~/ 10}). '
-                        'Payouts are reviewed and paid out by our team within a few business days.',
+                        context.l10n.minimumPayoutIsCoinsPayoutsAre(
+                          _minPayoutCoins,
+                          _minPayoutCoins ~/ 10,
+                        ),
                         style: const TextStyle(fontSize: 12, color: Colors.black54),
                       ),
                     ],
@@ -151,24 +165,24 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
               TextField(
                 controller: _amountController,
                 keyboardType: TextInputType.number,
-                decoration: const InputDecoration(
-                  labelText: 'Amount (coins)',
+                decoration: InputDecoration(
+                  labelText: context.l10n.amountCoins,
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               TextField(
                 controller: _nameController,
-                decoration: const InputDecoration(
-                  labelText: 'Name on account',
+                decoration: InputDecoration(
+                  labelText: context.l10n.nameOnAccount,
                   border: OutlineInputBorder(),
                 ),
               ),
               const SizedBox(height: 12),
               SegmentedButton<bool>(
-                segments: const [
-                  ButtonSegment(value: true, label: Text('UPI')),
-                  ButtonSegment(value: false, label: Text('Bank account')),
+                segments: [
+                  ButtonSegment(value: true, label: Text(context.l10n.upi)),
+                  ButtonSegment(value: false, label: Text(context.l10n.bankAccount)),
                 ],
                 selected: {_useUpi},
                 onSelectionChanged: (s) => setState(() => _useUpi = s.first),
@@ -177,9 +191,9 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
               if (_useUpi)
                 TextField(
                   controller: _upiController,
-                  decoration: const InputDecoration(
-                    labelText: 'UPI ID',
-                    hintText: 'yourname@okaxis',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.upiId,
+                    hintText: context.l10n.yournameOkaxis,
                     border: OutlineInputBorder(),
                   ),
                 )
@@ -187,16 +201,16 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                 TextField(
                   controller: _accountController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Account number',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.accountNumber,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _ifscController,
-                  decoration: const InputDecoration(
-                    labelText: 'IFSC code',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.ifscCode,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -210,27 +224,34 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                         width: 18,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Submit request'),
+                    : Text(context.l10n.submitRequest),
               ),
               const SizedBox(height: 28),
-              Text('Payout history', style: Theme.of(context).textTheme.titleMedium),
+              Text(context.l10n.payoutHistory, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
               if (_loadingHistory)
                 const Center(child: CircularProgressIndicator())
               else if (_error != null)
                 Text(_error!)
               else if (_history.isEmpty)
-                const Text('No payout requests yet.')
+                Text(context.l10n.noPayoutRequestsYet)
               else
                 ..._history.map(
                   (p) => Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      title: Text('🪙 ${p.amountCoins} · ₹${(p.amountInPaise / 100).toStringAsFixed(0)}'),
-                      subtitle: Text(p.adminNote ?? p.createdAt.toLocal().toString().split('.').first),
+                      title: Text(
+                        '🪙 ${p.amountCoins} · ₹${(p.amountInPaise / 100).toStringAsFixed(0)}',
+                      ),
+                      subtitle: Text(
+                        p.adminNote ?? p.createdAt.toLocal().toString().split('.').first,
+                      ),
                       trailing: Text(
                         p.status,
-                        style: TextStyle(color: _statusColor(p.status), fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          color: _statusColor(p.status),
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ),

@@ -7,9 +7,21 @@ import '../../core/widgets/max_width_box.dart';
 import '../../core/widgets/user_avatar.dart';
 import 'connect_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _suggestedInterests = [
-  'Programming', 'AI', 'Cricket', 'Music', 'Startups', 'Fitness', 'Reading',
-  'Travel', 'Photography', 'Cooking', 'Gaming', 'Art',
+  'Programming',
+  'AI',
+  'Cricket',
+  'Music',
+  'Startups',
+  'Fitness',
+  'Reading',
+  'Travel',
+  'Photography',
+  'Cooking',
+  'Gaming',
+  'Art',
 ];
 
 /// "Talk to strangers - safely": opt-in only, matched by shared interests,
@@ -56,7 +68,7 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('Your interests', style: Theme.of(context).textTheme.titleMedium),
+              Text(context.l10n.yourInterests, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
@@ -80,7 +92,7 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
               const SizedBox(height: 16),
               FilledButton(
                 onPressed: () => Navigator.of(context).pop(true),
-                child: const Text('Save'),
+                child: Text(context.l10n.actionSave),
               ),
             ],
           ),
@@ -90,9 +102,7 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
     if (saved != true) return;
 
     try {
-      await ref
-          .read(connectRepositoryProvider)
-          .updateSettings(interests: selected.toList());
+      await ref.read(connectRepositoryProvider).updateSettings(interests: selected.toList());
       await ref.read(sessionControllerProvider.notifier).refreshUser();
     } catch (e) {
       if (!mounted) return;
@@ -121,26 +131,23 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
     final user = ref.watch(sessionControllerProvider).value?.user;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Niikat Connect')),
+      appBar: AppBar(title: Text(context.l10n.niikatConnect)),
       body: MaxWidthBox(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            const Text(
-              'Get matched with someone nearby who shares your interests - '
-              'opt-in only, and Block/Report work exactly as everywhere else.',
-            ),
+            Text(context.l10n.getMatchedWithSomeoneNearbyWho),
             const SizedBox(height: 16),
             SwitchListTile(
-              title: const Text('Enable Niikat Connect'),
+              title: Text(context.l10n.enableNiikatConnect),
               value: user?.connectEnabled ?? false,
               onChanged: _toggleEnabled,
             ),
             ListTile(
-              title: const Text('Your interests'),
+              title: Text(context.l10n.yourInterests),
               subtitle: Text(
                 (user?.interests ?? []).isEmpty
-                    ? 'None yet - tap to add'
+                    ? context.l10n.noneYetTapToAdd
                     : user!.interests.join(', '),
               ),
               trailing: const Icon(Icons.edit_outlined),
@@ -150,7 +157,9 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
             FilledButton.icon(
               onPressed: _searching ? null : _findMatch,
               icon: const Icon(Icons.shuffle),
-              label: Text(_searching ? 'Finding someone...' : 'Find someone to talk to'),
+              label: Text(
+                _searching ? context.l10n.findingSomeone : context.l10n.findSomeoneToTalkTo,
+              ),
             ),
             if (_error != null) ...[
               const SizedBox(height: 16),
@@ -162,23 +171,21 @@ class _ConnectScreenState extends ConsumerState<ConnectScreen> {
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Text(_result!.reason ?? 'No match found.'),
+                    child: Text(_result!.reason ?? context.l10n.noMatchFound),
                   ),
                 )
               else
                 Card(
                   child: ListTile(
                     leading: UserAvatar(avatarUrl: _result!.user!.avatarUrl),
-                    title: Text(_result!.user!.name ?? 'Someone'),
-                    subtitle: Text(
-                      'Shares: ${_result!.sharedInterests.join(', ')}',
-                    ),
+                    title: Text(_result!.user!.name ?? context.l10n.someone),
+                    subtitle: Text('Shares: ${_result!.sharedInterests.join(', ')}'),
                     trailing: FilledButton(
                       onPressed: () => context.push(
                         '/home/messages/${_result!.user!.id}',
                         extra: _result!.user!.name,
                       ),
-                      child: const Text('Chat'),
+                      child: Text(context.l10n.chat),
                     ),
                   ),
                 ),

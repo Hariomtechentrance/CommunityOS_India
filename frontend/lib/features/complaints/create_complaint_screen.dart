@@ -4,6 +4,8 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import 'complaint_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateComplaintScreen extends ConsumerStatefulWidget {
   const CreateComplaintScreen({super.key});
 
@@ -25,7 +27,9 @@ class _CreateComplaintScreenState extends ConsumerState<CreateComplaintScreen> {
       _error = null;
     });
     try {
-      await ref.read(complaintRepositoryProvider).create(
+      await ref
+          .read(complaintRepositoryProvider)
+          .create(
             societyId,
             category: _categoryController.text.trim(),
             description: _descriptionController.text.trim(),
@@ -48,7 +52,7 @@ class _CreateComplaintScreenState extends ConsumerState<CreateComplaintScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Raise a complaint')),
+      appBar: AppBar(title: Text(context.l10n.raiseAComplaint)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -59,9 +63,9 @@ class _CreateComplaintScreenState extends ConsumerState<CreateComplaintScreen> {
               children: [
                 TextField(
                   controller: _categoryController,
-                  decoration: const InputDecoration(
-                    labelText: 'Category',
-                    hintText: 'Plumbing, Electrical, Security...',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.category,
+                    hintText: context.l10n.plumbingElectricalSecurity,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -69,8 +73,8 @@ class _CreateComplaintScreenState extends ConsumerState<CreateComplaintScreen> {
                 TextField(
                   controller: _descriptionController,
                   maxLines: 5,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.description,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -87,7 +91,7 @@ class _CreateComplaintScreenState extends ConsumerState<CreateComplaintScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Submit complaint'),
+                      : Text(context.l10n.submitComplaint),
                 ),
               ],
             ),

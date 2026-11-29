@@ -7,6 +7,8 @@ import '../../models/area_post.dart';
 import 'area_post_kind_ui.dart';
 import 'area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Reachable from the Profile tab - everything the user has bookmarked via
 /// the Save button on a post/business card.
 class SavedPostsScreen extends ConsumerStatefulWidget {
@@ -45,38 +47,38 @@ class _SavedPostsScreenState extends ConsumerState<SavedPostsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Saved posts')),
+      appBar: AppBar(title: Text(context.l10n.savedPosts)),
       body: MaxWidthBox(
         child: RefreshIndicator(
           onRefresh: _load,
           child: _loading
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(child: Text(_error!))
-                  : _posts.isEmpty
-                      ? ListView(
-                          children: const [
-                            Padding(
-                              padding: EdgeInsets.all(24),
-                              child: Text('Nothing saved yet - tap the bookmark icon on any post.'),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          itemCount: _posts.length,
-                          itemBuilder: (context, index) {
-                            final post = _posts[index];
-                            return Card(
-                              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                              child: ListTile(
-                                leading: Icon(areaPostKindIcon(post.kind)),
-                                title: Text(post.title),
-                                subtitle: Text(areaPostKindLabel(post.kind)),
-                                onTap: () => context.push('/home/posts/${post.id}'),
-                              ),
-                            );
-                          },
-                        ),
+              ? Center(child: Text(_error!))
+              : _posts.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.nothingSavedYetTapTheBookmark),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _posts.length,
+                  itemBuilder: (context, index) {
+                    final post = _posts[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: ListTile(
+                        leading: Icon(areaPostKindIcon(post.kind)),
+                        title: Text(post.title),
+                        subtitle: Text(areaPostKindLabel(post.kind)),
+                        onTap: () => context.push('/home/posts/${post.id}'),
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

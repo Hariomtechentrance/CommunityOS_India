@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/story.dart';
 import 'story_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Author-only bottom sheet listing who's viewed a story, newest first, with
 /// each viewer's reaction emoji (if any) shown as a trailing badge.
 class StoryViewersSheet extends ConsumerStatefulWidget {
@@ -49,7 +51,7 @@ class _StoryViewersSheetState extends ConsumerState<StoryViewersSheet> {
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'Viewers (${_viewers.length})',
+                context.l10n.viewers(_viewers.length),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -57,23 +59,23 @@ class _StoryViewersSheetState extends ConsumerState<StoryViewersSheet> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : _viewers.isEmpty
-                          ? const Center(child: Text('No views yet.'))
-                          : ListView.builder(
-                              itemCount: _viewers.length,
-                              itemBuilder: (context, index) {
-                                final viewer = _viewers[index];
-                                return ListTile(
-                                  leading: UserAvatar(avatarUrl: viewer.avatarUrl),
-                                  title: Text(viewer.name ?? 'Someone'),
-                                  subtitle: Text(relativeTime(viewer.viewedAt)),
-                                  trailing: viewer.reaction != null
-                                      ? Text(viewer.reaction!, style: const TextStyle(fontSize: 22))
-                                      : null,
-                                );
-                              },
-                            ),
+                  ? Center(child: Text(_error!))
+                  : _viewers.isEmpty
+                  ? Center(child: Text(context.l10n.noViewsYet))
+                  : ListView.builder(
+                      itemCount: _viewers.length,
+                      itemBuilder: (context, index) {
+                        final viewer = _viewers[index];
+                        return ListTile(
+                          leading: UserAvatar(avatarUrl: viewer.avatarUrl),
+                          title: Text(viewer.name ?? context.l10n.someone),
+                          subtitle: Text(relativeTime(viewer.viewedAt)),
+                          trailing: viewer.reaction != null
+                              ? Text(viewer.reaction!, style: const TextStyle(fontSize: 22))
+                              : null,
+                        );
+                      },
+                    ),
             ),
           ],
         ),

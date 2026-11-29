@@ -4,6 +4,8 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import 'notice_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateNoticeScreen extends ConsumerStatefulWidget {
   const CreateNoticeScreen({super.key});
 
@@ -26,7 +28,9 @@ class _CreateNoticeScreenState extends ConsumerState<CreateNoticeScreen> {
       _error = null;
     });
     try {
-      await ref.read(noticeRepositoryProvider).create(
+      await ref
+          .read(noticeRepositoryProvider)
+          .create(
             societyId,
             title: _titleController.text.trim(),
             body: _bodyController.text.trim(),
@@ -50,7 +54,7 @@ class _CreateNoticeScreenState extends ConsumerState<CreateNoticeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New notice')),
+      appBar: AppBar(title: Text(context.l10n.newNotice)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -61,8 +65,8 @@ class _CreateNoticeScreenState extends ConsumerState<CreateNoticeScreen> {
               children: [
                 TextField(
                   controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Title',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.title,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -70,15 +74,15 @@ class _CreateNoticeScreenState extends ConsumerState<CreateNoticeScreen> {
                 TextField(
                   controller: _bodyController,
                   maxLines: 5,
-                  decoration: const InputDecoration(
-                    labelText: 'Details',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.details,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 CheckboxListTile(
                   value: _pinned,
                   onChanged: (v) => setState(() => _pinned = v ?? false),
-                  title: const Text('Pin to top'),
+                  title: Text(context.l10n.pinToTop),
                   contentPadding: EdgeInsets.zero,
                 ),
                 if (_error != null) ...[
@@ -94,7 +98,7 @@ class _CreateNoticeScreenState extends ConsumerState<CreateNoticeScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Post notice'),
+                      : Text(context.l10n.postNotice),
                 ),
               ],
             ),

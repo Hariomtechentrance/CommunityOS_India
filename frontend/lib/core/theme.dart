@@ -30,6 +30,8 @@ final ColorScheme _nikatColorScheme = ColorScheme.fromSeed(
 
 final nikatTheme = ThemeData(
   useMaterial3: true,
+  // Glyphs for Santali/Manipuri when the phone has no font for them.
+  fontFamilyFallback: const ['NotoSansOlChiki', 'NotoSansMeeteiMayek'],
   colorScheme: _nikatColorScheme,
   scaffoldBackgroundColor: nikatScaffoldBg,
   splashFactory: InkRipple.splashFactory,

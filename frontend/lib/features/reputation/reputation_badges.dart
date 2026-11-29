@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'reputation_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Score + earned badges for a user - "what have you actually contributed"
 /// alongside the plain follower count already shown elsewhere on the
 /// profile. Silently renders nothing on error/empty, same spirit as other
@@ -21,7 +23,7 @@ class ReputationBadges extends ConsumerWidget {
         return Column(
           children: [
             Text(
-              'Reputation: ${reputation.score}',
+              context.l10n.reputation(reputation.score),
               style: Theme.of(context).textTheme.titleSmall,
             ),
             if (reputation.badges.isNotEmpty) ...[
@@ -31,12 +33,7 @@ class ReputationBadges extends ConsumerWidget {
                 spacing: 8,
                 runSpacing: 8,
                 children: reputation.badges
-                    .map(
-                      (b) => Chip(
-                        avatar: Text(b.emoji),
-                        label: Text(b.label),
-                      ),
-                    )
+                    .map((b) => Chip(avatar: Text(b.emoji), label: Text(b.label)))
                     .toList(),
               ),
             ],

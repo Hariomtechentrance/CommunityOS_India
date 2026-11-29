@@ -8,6 +8,8 @@ import '../../models/listing.dart';
 import 'create_listing_screen.dart';
 import 'listing_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ListingsListScreen extends ConsumerStatefulWidget {
   const ListingsListScreen({super.key});
 
@@ -47,16 +49,16 @@ class _ListingsListScreenState extends ConsumerState<ListingsListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Marketplace')),
+      appBar: AppBar(title: Text(context.l10n.marketplace)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final posted = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreateListingScreen()),
-          );
+          final posted = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreateListingScreen()));
           if (posted == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('Sell / Rent / Give away'),
+        label: Text(context.l10n.sellRentGiveAway),
       ),
       body: Column(
         children: [
@@ -66,7 +68,7 @@ class _ListingsListScreenState extends ConsumerState<ListingsListScreen> {
               spacing: 8,
               children: [
                 ChoiceChip(
-                  label: const Text('All'),
+                  label: Text(context.l10n.all),
                   selected: _filter == null,
                   onSelected: (_) {
                     setState(() => _filter = null);
@@ -92,77 +94,76 @@ class _ListingsListScreenState extends ConsumerState<ListingsListScreen> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : _listings.isEmpty
-                          ? ListView(
-                              children: const [
+                  ? Center(child: Text(_error!))
+                  : _listings.isEmpty
+                  ? ListView(
+                      children: [
+                        Padding(
+                          padding: EdgeInsets.all(24),
+                          child: Text(context.l10n.noListingsYetPostTheFirst),
+                        ),
+                      ],
+                    )
+                  : GridView.builder(
+                      padding: const EdgeInsets.all(16),
+                      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                        maxCrossAxisExtent: 260,
+                        mainAxisExtent: 260,
+                        crossAxisSpacing: 12,
+                        mainAxisSpacing: 12,
+                      ),
+                      itemCount: _listings.length,
+                      itemBuilder: (context, index) {
+                        final listing = _listings[index];
+                        return Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap: () => context.push('/home/society/marketplace/${listing.id}'),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AspectRatio(
+                                  aspectRatio: 1.4,
+                                  child: listing.imageUrls.isNotEmpty
+                                      ? CachedNetworkImage(
+                                          imageUrl: listing.imageUrls.first,
+                                          fit: BoxFit.cover,
+                                          errorWidget: (_, _, _) => const ColoredBox(
+                                            color: Color(0xFFEEEEEE),
+                                            child: Icon(Icons.image_not_supported),
+                                          ),
+                                        )
+                                      : const ColoredBox(
+                                          color: Color(0xFFEEEEEE),
+                                          child: Icon(Icons.image, size: 40),
+                                        ),
+                                ),
                                 Padding(
-                                  padding: EdgeInsets.all(24),
-                                  child: Text('No listings yet. Post the first one.'),
+                                  padding: const EdgeInsets.all(8),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        listing.title,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context).textTheme.titleSmall,
+                                      ),
+                                      Text(
+                                        listing.price != null
+                                            ? '₹${listing.price!.toStringAsFixed(0)}'
+                                            : listingCategoryLabel(listing.category),
+                                        style: Theme.of(context).textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ],
-                            )
-                          : GridView.builder(
-                              padding: const EdgeInsets.all(16),
-                              gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                                maxCrossAxisExtent: 260,
-                                mainAxisExtent: 260,
-                                crossAxisSpacing: 12,
-                                mainAxisSpacing: 12,
-                              ),
-                              itemCount: _listings.length,
-                              itemBuilder: (context, index) {
-                                final listing = _listings[index];
-                                return Card(
-                                  clipBehavior: Clip.antiAlias,
-                                  child: InkWell(
-                                    onTap: () =>
-                                        context.push('/home/society/marketplace/${listing.id}'),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        AspectRatio(
-                                          aspectRatio: 1.4,
-                                          child: listing.imageUrls.isNotEmpty
-                                              ? CachedNetworkImage(
-                                                  imageUrl: listing.imageUrls.first,
-                                                  fit: BoxFit.cover,
-                                                  errorWidget: (_, _, _) => const ColoredBox(
-                                                    color: Color(0xFFEEEEEE),
-                                                    child: Icon(Icons.image_not_supported),
-                                                  ),
-                                                )
-                                              : const ColoredBox(
-                                                  color: Color(0xFFEEEEEE),
-                                                  child: Icon(Icons.image, size: 40),
-                                                ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.all(8),
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                listing.title,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: Theme.of(context).textTheme.titleSmall,
-                                              ),
-                                              Text(
-                                                listing.price != null
-                                                    ? '₹${listing.price!.toStringAsFixed(0)}'
-                                                    : listingCategoryLabel(listing.category),
-                                                style: Theme.of(context).textTheme.bodySmall,
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
                             ),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ),
         ],

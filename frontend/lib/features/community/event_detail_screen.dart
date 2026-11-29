@@ -6,6 +6,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/event.dart';
 import 'event_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class EventDetailScreen extends ConsumerStatefulWidget {
   final String eventId;
 
@@ -61,60 +63,62 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
     final myStatus = userId != null ? _event?.myStatus(userId) : null;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Event')),
+      appBar: AppBar(title: Text(context.l10n.event)),
       body: MaxWidthBox(
         child: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(child: Text(_error!))
-              : _event == null
-                  ? const SizedBox.shrink()
-                  : ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        Text(_event!.title, style: Theme.of(context).textTheme.headlineSmall),
-                        const SizedBox(height: 8),
-                        Text(_event!.description),
-                        const SizedBox(height: 12),
-                        Row(
-                          children: [
-                            const Icon(Icons.location_on, size: 18),
-                            const SizedBox(width: 4),
-                            Expanded(child: Text(_event!.location)),
-                          ],
-                        ),
-                        const SizedBox(height: 4),
-                        Row(
-                          children: [
-                            const Icon(Icons.schedule, size: 18),
-                            const SizedBox(width: 4),
-                            Expanded(child: Text(_event!.startAt.toLocal().toString())),
-                          ],
-                        ),
-                        const SizedBox(height: 20),
-                        Text('Your RSVP', style: Theme.of(context).textTheme.titleSmall),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          children: RsvpStatus.values
-                              .map(
-                                (status) => ChoiceChip(
-                                  label: Text(rsvpStatusLabel(status)),
-                                  selected: myStatus == status,
-                                  onSelected: (_) => _rsvp(status),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                        const SizedBox(height: 20),
-                        Text(
-                          '${_event!.countFor(RsvpStatus.going)} going · '
-                          '${_event!.countFor(RsvpStatus.maybe)} maybe · '
-                          '${_event!.countFor(RsvpStatus.notGoing)} not going',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? Center(child: Text(_error!))
+            : _event == null
+            ? const SizedBox.shrink()
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(_event!.title, style: Theme.of(context).textTheme.headlineSmall),
+                  const SizedBox(height: 8),
+                  Text(_event!.description),
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      const Icon(Icons.location_on, size: 18),
+                      const SizedBox(width: 4),
+                      Expanded(child: Text(_event!.location)),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(Icons.schedule, size: 18),
+                      const SizedBox(width: 4),
+                      Expanded(child: Text(_event!.startAt.toLocal().toString())),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+                  Text(context.l10n.yourRsvp, style: Theme.of(context).textTheme.titleSmall),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    children: RsvpStatus.values
+                        .map(
+                          (status) => ChoiceChip(
+                            label: Text(rsvpStatusLabel(status)),
+                            selected: myStatus == status,
+                            onSelected: (_) => _rsvp(status),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    context.l10n.goingMaybeNotGoing(
+                      _event!.countFor(RsvpStatus.going),
+                      _event!.countFor(RsvpStatus.maybe),
+                      _event!.countFor(RsvpStatus.notGoing),
                     ),
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ),
       ),
     );
   }

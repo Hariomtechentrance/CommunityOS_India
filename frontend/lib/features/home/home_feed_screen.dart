@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
+import '../../core/locale/language_picker.dart';
 import '../../core/media_urls.dart';
 import '../../core/relative_time.dart';
 import '../../core/session/session_controller.dart';
@@ -22,6 +23,8 @@ import '../emergency/emergency_sos_screen.dart';
 import '../live/go_live_screen.dart';
 import '../live/live_now_bar.dart';
 import '../stories/stories_bar.dart';
+
+import 'package:frontend/l10n/l10n.dart';
 
 /// One sponsored campaign is interleaved after every this-many posts, so
 /// ads stay noticeable without dominating an organic feed.
@@ -72,9 +75,13 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
       // Sponsored posts are a nice-to-have overlay on the real feed - never
       // let an ads outage block the feed itself from loading.
       unawaited(
-        ref.read(campaignsRepositoryProvider).feed().then((campaigns) {
-          if (mounted) setState(() => _campaigns = campaigns);
-        }).catchError((_) {}),
+        ref
+            .read(campaignsRepositoryProvider)
+            .feed()
+            .then((campaigns) {
+              if (mounted) setState(() => _campaigns = campaigns);
+            })
+            .catchError((_) {}),
       );
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -116,30 +123,28 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
     final posts = _visiblePosts;
     // The area changes under us when the automatic location sync moves the
     // user to a new locality - reload so the feed matches the title.
-    ref.listen(
-      sessionControllerProvider.select((s) => s.value?.user?.area),
-      (previous, next) {
-        if (next != null && previous != next) _load();
-      },
-    );
+    ref.listen(sessionControllerProvider.select((s) => s.value?.user?.area), (previous, next) {
+      if (next != null && previous != next) _load();
+    });
 
     return Scaffold(
       appBar: AppBar(
         title: Text(user?.area ?? 'NIKAT'),
         actions: [
+          const LanguageButton(),
           IconButton(
             icon: const Icon(Icons.search),
-            tooltip: 'Search everything',
+            tooltip: context.l10n.searchEverything,
             onPressed: () => context.push('/home/search'),
           ),
           IconButton(
             icon: const Icon(Icons.person_search_outlined),
-            tooltip: 'Find people',
+            tooltip: context.l10n.findPeople,
             onPressed: () => context.push('/home/search-people'),
           ),
           IconButton(
             icon: const Icon(Icons.map_outlined),
-            tooltip: 'View on map',
+            tooltip: context.l10n.viewOnMap,
             onPressed: () => context.push('/home/map'),
           ),
         ],
@@ -153,7 +158,10 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    Text(user?.name ?? 'You', style: Theme.of(context).textTheme.titleLarge),
+                    Text(
+                      user?.name ?? context.l10n.you,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
                     const SizedBox(height: 4),
                     Text(user?.area ?? ''),
                   ],
@@ -161,7 +169,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.person),
-                title: const Text('My profile'),
+                title: Text(context.l10n.myProfile),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/profile');
@@ -169,7 +177,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.chat_bubble_outline),
-                title: const Text('Messages'),
+                title: Text(context.l10n.messages),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/messages');
@@ -177,7 +185,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.apartment),
-                title: const Text('My society'),
+                title: Text(context.l10n.mySociety),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/society');
@@ -185,7 +193,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.local_fire_department_outlined),
-                title: const Text('Goal communities'),
+                title: Text(context.l10n.goalCommunities),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/goals');
@@ -193,7 +201,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.event_outlined),
-                title: const Text('Events around you'),
+                title: Text(context.l10n.eventsAroundYou),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/events-map');
@@ -201,7 +209,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.work_outline),
-                title: const Text('Jobs'),
+                title: Text(context.l10n.jobs),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/jobs');
@@ -209,7 +217,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.shuffle),
-                title: const Text('Niikat Connect'),
+                title: Text(context.l10n.niikatConnect),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/connect');
@@ -217,15 +225,24 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               ),
               ListTile(
                 leading: const Icon(Icons.storefront_outlined),
-                title: const Text('Niikat Business'),
+                title: Text(context.l10n.niikatBusiness),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/business');
                 },
               ),
               ListTile(
+                leading: const Icon(Icons.translate),
+                title: Text(context.l10n.language),
+                subtitle: Text(currentLanguageName(context)),
+                onTap: () {
+                  Navigator.of(context).pop();
+                  showLanguagePicker(context, ref);
+                },
+              ),
+              ListTile(
                 leading: const Icon(Icons.settings_outlined),
-                title: const Text('Settings'),
+                title: Text(context.l10n.settings),
                 onTap: () {
                   Navigator.of(context).pop();
                   context.push('/home/settings');
@@ -234,7 +251,7 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               const Spacer(),
               ListTile(
                 leading: const Icon(Icons.logout),
-                title: const Text('Log out'),
+                title: Text(context.l10n.logOut),
                 onTap: () {
                   Navigator.of(context).pop();
                   ref.read(sessionControllerProvider.notifier).logout();
@@ -250,11 +267,11 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
           FloatingActionButton(
             heroTag: 'sos-fab',
             backgroundColor: Colors.red.shade700,
-            tooltip: 'Emergency SOS',
+            tooltip: context.l10n.pillarEmergencyTitle,
             onPressed: () async {
-              final posted = await Navigator.of(context).push<bool>(
-                MaterialPageRoute(builder: (_) => const EmergencySosScreen()),
-              );
+              final posted = await Navigator.of(
+                context,
+              ).push<bool>(MaterialPageRoute(builder: (_) => const EmergencySosScreen()));
               if (posted == true) _load();
             },
             child: const Icon(Icons.emergency, color: Colors.white),
@@ -262,11 +279,9 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
           const SizedBox(height: 12),
           FloatingActionButton(
             heroTag: 'go-live-fab',
-            tooltip: 'Go live',
+            tooltip: context.l10n.goLive,
             onPressed: () {
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (_) => const GoLiveScreen()),
-              );
+              Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GoLiveScreen()));
             },
             child: const Icon(Icons.videocam),
           ),
@@ -282,128 +297,132 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
               if (posted == true) _load();
             },
             icon: const Icon(Icons.add),
-            label: const Text('New post'),
+            label: Text(context.l10n.newPost),
           ),
         ],
       ),
       body: MaxWidthBox(
         child: Column(
-        children: [
-          const StoriesBar(),
-          const LiveNowBar(),
-          const NearbyActivityBanner(),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-            child: TextField(
-              onChanged: (value) => setState(() => _query = value),
-              decoration: InputDecoration(
-                hintText: 'Search posts, shops, people...',
-                prefixIcon: const Icon(Icons.search),
-                filled: true,
-                isDense: true,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+          children: [
+            const StoriesBar(),
+            const LiveNowBar(),
+            const NearbyActivityBanner(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: TextField(
+                onChanged: (value) => setState(() => _query = value),
+                decoration: InputDecoration(
+                  hintText: context.l10n.searchPostsShopsPeople,
+                  prefixIcon: const Icon(Icons.search),
+                  filled: true,
+                  isDense: true,
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24)),
+                ),
               ),
             ),
-          ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: SegmentedButton<bool>(
-              segments: const [
-                ButtonSegment(value: false, label: Text('Latest'), icon: Icon(Icons.schedule)),
-                ButtonSegment(
-                  value: true,
-                  label: Text('For You'),
-                  icon: Icon(Icons.auto_awesome),
-                ),
-              ],
-              selected: {_forYou},
-              onSelectionChanged: (selection) {
-                setState(() => _forYou = selection.first);
-                _load();
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  ChoiceChip(
-                    label: const Text('All'),
-                    selected: _filter == null,
-                    onSelected: _forYou
-                        ? null
-                        : (_) {
-                            setState(() => _filter = null);
-                            _load();
-                          },
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: SegmentedButton<bool>(
+                segments: [
+                  ButtonSegment(
+                    value: false,
+                    label: Text(context.l10n.latest),
+                    icon: Icon(Icons.schedule),
                   ),
-                  const SizedBox(width: 8),
-                  ...allAreaPostKinds.map(
-                    (kind) => Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        avatar: Icon(areaPostKindIcon(kind), size: 18),
-                        label: Text(areaPostKindLabel(kind)),
-                        selected: _filter == kind,
-                        onSelected: _forYou
-                            ? null
-                            : (_) {
-                                setState(() => _filter = kind);
-                                _load();
-                              },
-                      ),
-                    ),
+                  ButtonSegment(
+                    value: true,
+                    label: Text(context.l10n.forYou),
+                    icon: Icon(Icons.auto_awesome),
                   ),
                 ],
+                selected: {_forYou},
+                onSelectionChanged: (selection) {
+                  setState(() => _forYou = selection.first);
+                  _load();
+                },
               ),
             ),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _load,
-              child: _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _error != null
-                      ? Center(child: Text(_error!))
-                      : posts.isEmpty
-                          ? ListView(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(24),
-                                  child: Text(
-                                    _query.isNotEmpty
-                                        ? 'No posts match "$_query".'
-                                        : 'Nothing here yet. Be the first to post.',
-                                  ),
-                                ),
-                              ],
-                            )
-                          : Builder(
-                              builder: (context) {
-                                final feedItems = _mergeWithSponsored(posts);
-                                return ListView.builder(
-                                  padding: const EdgeInsets.only(bottom: 80),
-                                  itemCount: feedItems.length,
-                                  itemBuilder: (context, index) {
-                                    final item = feedItems[index];
-                                    if (item is Campaign) {
-                                      return SponsoredPostCard(campaign: item);
-                                    }
-                                    final post = item as AreaPost;
-                                    return _PostCard(
-                                      post: post,
-                                      onTap: () => context.push('/home/posts/${post.id}'),
-                                      onChanged: _load,
-                                    );
-                                  },
-                                );
-                              },
-                            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    ChoiceChip(
+                      label: Text(context.l10n.all),
+                      selected: _filter == null,
+                      onSelected: _forYou
+                          ? null
+                          : (_) {
+                              setState(() => _filter = null);
+                              _load();
+                            },
+                    ),
+                    const SizedBox(width: 8),
+                    ...allAreaPostKinds.map(
+                      (kind) => Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          avatar: Icon(areaPostKindIcon(kind), size: 18),
+                          label: Text(areaPostKindLabel(kind)),
+                          selected: _filter == kind,
+                          onSelected: _forYou
+                              ? null
+                              : (_) {
+                                  setState(() => _filter = kind);
+                                  _load();
+                                },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ],
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _load,
+                child: _loading
+                    ? const Center(child: CircularProgressIndicator())
+                    : _error != null
+                    ? Center(child: Text(_error!))
+                    : posts.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(24),
+                            child: Text(
+                              _query.isNotEmpty
+                                  ? context.l10n.noPostsMatch(_query)
+                                  : context.l10n.nothingHereYetBeTheFirst,
+                            ),
+                          ),
+                        ],
+                      )
+                    : Builder(
+                        builder: (context) {
+                          final feedItems = _mergeWithSponsored(posts);
+                          return ListView.builder(
+                            padding: const EdgeInsets.only(bottom: 80),
+                            itemCount: feedItems.length,
+                            itemBuilder: (context, index) {
+                              final item = feedItems[index];
+                              if (item is Campaign) {
+                                return SponsoredPostCard(campaign: item);
+                              }
+                              final post = item as AreaPost;
+                              return _PostCard(
+                                post: post,
+                                onTap: () => context.push('/home/posts/${post.id}'),
+                                onChanged: _load,
+                              );
+                            },
+                          );
+                        },
+                      ),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -469,9 +488,7 @@ class _PostCard extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  CircleAvatar(
-                    child: Text(name.isNotEmpty ? name[0].toUpperCase() : '?'),
-                  ),
+                  CircleAvatar(child: Text(name.isNotEmpty ? name[0].toUpperCase() : '?')),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -544,10 +561,11 @@ class _PostCard extends ConsumerWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (post.sportName != null) Text('Activity: ${post.sportName}'),
-                      if (post.activityTime != null) Text('Time: ${post.activityTime}'),
+                      if (post.sportName != null) Text(context.l10n.activity2('${post.sportName}')),
+                      if (post.activityTime != null)
+                        Text(context.l10n.time2('${post.activityTime}')),
                       if (post.partnersNeeded != null)
-                        Text('Looking for: ${post.partnersNeeded} partner(s)'),
+                        Text(context.l10n.lookingForPartnerS('${post.partnersNeeded}')),
                     ],
                   ),
                 ),
@@ -562,7 +580,9 @@ class _PostCard extends ConsumerWidget {
                       fit: StackFit.expand,
                       children: [
                         CachedNetworkImage(
-                          imageUrl: hasImage ? post.imageUrls.first : videoThumbnailUrl(post.videoUrl!),
+                          imageUrl: hasImage
+                              ? post.imageUrls.first
+                              : videoThumbnailUrl(post.videoUrl!),
                           fit: BoxFit.cover,
                           errorWidget: (_, _, _) => ColoredBox(
                             color: Theme.of(context).colorScheme.surfaceContainerHighest,
@@ -591,11 +611,11 @@ class _PostCard extends ConsumerWidget {
                     color: Theme.of(context).colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(24),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.mic, size: 18),
                       SizedBox(width: 8),
-                      Text('Voice note attached'),
+                      Text(context.l10n.voiceNoteAttached),
                     ],
                   ),
                 ),
@@ -615,22 +635,22 @@ class _PostCard extends ConsumerWidget {
                             ),
                           )
                         : null,
-                    label: 'Interested (${post.interestCount})',
+                    label: context.l10n.interested(post.interestCount),
                     onTap: () => _toggleInterest(ref, context),
                   ),
                   _PostActionButton(
                     icon: Icons.chat_bubble_outline,
-                    label: 'Comment',
+                    label: context.l10n.actionComment,
                     onTap: onTap,
                   ),
                   _PostActionButton(
                     icon: Icons.share_outlined,
-                    label: 'Share',
+                    label: context.l10n.actionShare,
                     onTap: () => shareAreaPost(post),
                   ),
                   _PostActionButton(
                     icon: post.mySaved ? Icons.bookmark : Icons.bookmark_border,
-                    label: 'Save',
+                    label: context.l10n.actionSave,
                     onTap: () => _toggleSave(ref, context),
                   ),
                 ],
@@ -642,7 +662,7 @@ class _PostCard extends ConsumerWidget {
                   child: FilledButton.icon(
                     onPressed: () => _toggleInterest(ref, context),
                     icon: Icon(post.myInterest ? Icons.check_circle : Icons.people),
-                    label: Text(post.myInterest ? "You're in!" : "I'm Available"),
+                    label: Text(post.myInterest ? context.l10n.youReIn : context.l10n.iMAvailable),
                   ),
                 ),
               ],

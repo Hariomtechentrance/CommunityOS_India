@@ -5,6 +5,8 @@ import '../../core/session/session_controller.dart';
 import '../../models/society.dart';
 import 'membership_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class JoinSocietyScreen extends ConsumerStatefulWidget {
   final Society society;
 
@@ -29,15 +31,15 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
       _error = null;
     });
     try {
-      final membership = await ref.read(membershipRepositoryProvider).requestToJoin(
+      final membership = await ref
+          .read(membershipRepositoryProvider)
+          .requestToJoin(
             widget.society.id,
             unitNumber: _isCollege ? null : _unitController.text.trim(),
             blockName: _isCollege ? null : _blockController.text.trim(),
             collegeEmail: _isCollege ? _collegeEmailController.text.trim() : null,
           );
-      await ref
-          .read(sessionControllerProvider.notifier)
-          .selectSociety(widget.society, membership);
+      await ref.read(sessionControllerProvider.notifier).selectSociety(widget.society, membership);
       // Router redirect logic sends this to the pending-approval screen.
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -57,7 +59,7 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Join ${widget.society.name}')),
+      appBar: AppBar(title: Text(context.l10n.join2(widget.society.name))),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 420),
@@ -68,8 +70,8 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
               children: [
                 Text(
                   _isCollege
-                      ? 'A Committee Admin will approve your request.'
-                      : 'Enter your unit details. A Committee Admin will approve your request.',
+                      ? context.l10n.aCommitteeAdminWillApproveYour
+                      : context.l10n.enterYourUnitDetailsACommittee,
                 ),
                 const SizedBox(height: 16),
                 if (_isCollege)
@@ -77,9 +79,9 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
                     controller: _collegeEmailController,
                     keyboardType: TextInputType.emailAddress,
                     decoration: InputDecoration(
-                      labelText: 'College email',
+                      labelText: context.l10n.collegeEmail,
                       hintText: widget.society.emailDomain != null
-                          ? 'you@${widget.society.emailDomain}'
+                          ? context.l10n.you2('${widget.society.emailDomain}')
                           : 'you@college.edu',
                       border: const OutlineInputBorder(),
                     ),
@@ -87,18 +89,18 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
                 else ...[
                   TextField(
                     controller: _unitController,
-                    decoration: const InputDecoration(
-                      labelText: 'Unit / Flat number',
-                      hintText: 'A-1203',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.unitFlatNumber,
+                      hintText: context.l10n.a1203,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _blockController,
-                    decoration: const InputDecoration(
-                      labelText: 'Block / Tower (optional)',
-                      hintText: 'Tower A',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.blockTowerOptional,
+                      hintText: context.l10n.towerA,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -116,7 +118,7 @@ class _JoinSocietyScreenState extends ConsumerState<JoinSocietyScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Request to join'),
+                      : Text(context.l10n.requestToJoin),
                 ),
               ],
             ),

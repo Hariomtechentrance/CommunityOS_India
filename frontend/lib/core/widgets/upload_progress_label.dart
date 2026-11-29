@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../media_upload_service.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Busy-state content for a submit button while media uploads. On-device
 /// video compression can take tens of seconds, so once progress is known it
 /// shows a determinate ring (and, unless [compact], the stage and percent)
@@ -26,7 +28,11 @@ class UploadProgressLabel extends StatelessWidget {
       children: [
         ring,
         const SizedBox(width: 10),
-        Text(stage == UploadStage.compressing ? 'Compressing video… $percent%' : 'Uploading… $percent%'),
+        Text(
+          stage == UploadStage.compressing
+              ? context.l10n.compressingVideo(percent)
+              : context.l10n.uploading(percent),
+        ),
       ],
     );
   }

@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import 'mutes_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class MutedAccountsScreen extends ConsumerStatefulWidget {
   const MutedAccountsScreen({super.key});
 
@@ -63,58 +65,58 @@ class _MutedAccountsScreenState extends ConsumerState<MutedAccountsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Muted accounts')),
+      appBar: AppBar(title: Text(context.l10n.mutedAccounts)),
       body: MaxWidthBox(
         child: RefreshIndicator(
           onRefresh: () => _load(),
           child: _loading && _users.isEmpty
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(child: Text(_error!))
-                  : _users.isEmpty
-                      ? ListView(
-                          children: const [
-                            Padding(
-                              padding: EdgeInsets.all(24),
-                              child: Text("You haven't muted anyone."),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          itemCount: _users.length + (_hasMore ? 1 : 0),
-                          itemBuilder: (context, index) {
-                            if (index == _users.length) {
-                              return Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Center(
-                                  child: _loading
-                                      ? const CircularProgressIndicator()
-                                      : OutlinedButton(
-                                          onPressed: () => _load(append: true),
-                                          child: const Text('Load more'),
-                                        ),
+              ? Center(child: Text(_error!))
+              : _users.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.youHavenTMutedAnyone),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _users.length + (_hasMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index == _users.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Center(
+                          child: _loading
+                              ? const CircularProgressIndicator()
+                              : OutlinedButton(
+                                  onPressed: () => _load(append: true),
+                                  child: Text(context.l10n.loadMore),
                                 ),
-                              );
-                            }
-                            final user = _users[index];
-                            final isUnmuting = _unmuting.contains(user.id);
-                            return ListTile(
-                              leading: UserAvatar(avatarUrl: user.avatarUrl),
-                              title: Text(user.name ?? 'Someone'),
-                              subtitle: user.area != null ? Text(user.area!) : null,
-                              trailing: OutlinedButton(
-                                onPressed: isUnmuting ? null : () => _unmute(user),
-                                child: isUnmuting
-                                    ? const SizedBox(
-                                        width: 16,
-                                        height: 16,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      )
-                                    : const Text('Unmute'),
-                              ),
-                            );
-                          },
                         ),
+                      );
+                    }
+                    final user = _users[index];
+                    final isUnmuting = _unmuting.contains(user.id);
+                    return ListTile(
+                      leading: UserAvatar(avatarUrl: user.avatarUrl),
+                      title: Text(user.name ?? context.l10n.someone),
+                      subtitle: user.area != null ? Text(user.area!) : null,
+                      trailing: OutlinedButton(
+                        onPressed: isUnmuting ? null : () => _unmute(user),
+                        child: isUnmuting
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Text(context.l10n.unmute),
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

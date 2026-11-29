@@ -8,6 +8,8 @@ import '../../models/post.dart';
 import 'create_post_screen.dart';
 import 'post_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class PostsListScreen extends ConsumerStatefulWidget {
   const PostsListScreen({super.key});
 
@@ -49,103 +51,101 @@ class _PostsListScreenState extends ConsumerState<PostsListScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final posted = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreatePostScreen()),
-          );
+          final posted = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreatePostScreen()));
           if (posted == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('New post'),
+        label: Text(context.l10n.newPost),
       ),
       body: MaxWidthBox(
         child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  label: const Text('All'),
-                  selected: _filter == null,
-                  onSelected: (_) {
-                    setState(() => _filter = null);
-                    _load();
-                  },
-                ),
-                ...PostType.values.map(
-                  (type) => ChoiceChip(
-                    label: Text(postTypeLabel(type)),
-                    selected: _filter == type,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Wrap(
+                spacing: 8,
+                children: [
+                  ChoiceChip(
+                    label: Text(context.l10n.all),
+                    selected: _filter == null,
                     onSelected: (_) {
-                      setState(() => _filter = type);
+                      setState(() => _filter = null);
                       _load();
                     },
                   ),
-                ),
-              ],
+                  ...PostType.values.map(
+                    (type) => ChoiceChip(
+                      label: Text(postTypeLabel(type)),
+                      selected: _filter == type,
+                      onSelected: (_) {
+                        setState(() => _filter = type);
+                        _load();
+                      },
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _load,
-              child: _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _error != null
-                      ? Center(child: Text(_error!))
-                      : _posts.isEmpty
-                          ? ListView(
-                              children: const [
-                                Padding(
-                                  padding: EdgeInsets.all(24),
-                                  child: Text('No posts yet. Be the first to share something.'),
-                                ),
-                              ],
-                            )
-                          : ListView.builder(
-                              itemCount: _posts.length,
-                              itemBuilder: (context, index) {
-                                final post = _posts[index];
-                                return Card(
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                                  child: ListTile(
-                                    onTap: () =>
-                                        context.push('/home/society/community/posts/${post.id}'),
-                                    title: Text(post.title ?? postTypeLabel(post.type)),
-                                    subtitle: Text(
-                                      post.body,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _load,
+                child: _loading
+                    ? const Center(child: CircularProgressIndicator())
+                    : _error != null
+                    ? Center(child: Text(_error!))
+                    : _posts.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Text(context.l10n.noPostsYetBeTheFirst),
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        itemCount: _posts.length,
+                        itemBuilder: (context, index) {
+                          final post = _posts[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            child: ListTile(
+                              onTap: () => context.push('/home/society/community/posts/${post.id}'),
+                              title: Text(post.title ?? postTypeLabel(post.type)),
+                              subtitle: Text(
+                                post.body,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              trailing: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Chip(
+                                    label: Text(
+                                      postTypeLabel(post.type),
+                                      style: const TextStyle(fontSize: 10),
                                     ),
-                                    trailing: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Chip(
-                                          label: Text(
-                                            postTypeLabel(post.type),
-                                            style: const TextStyle(fontSize: 10),
-                                          ),
-                                          visualDensity: VisualDensity.compact,
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            const Icon(Icons.comment, size: 14),
-                                            const SizedBox(width: 4),
-                                            Text('${post.commentCount}'),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
+                                    visualDensity: VisualDensity.compact,
                                   ),
-                                );
-                              },
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const Icon(Icons.comment, size: 14),
+                                      const SizedBox(width: 4),
+                                      Text('${post.commentCount}'),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
+                          );
+                        },
+                      ),
+              ),
             ),
-          ),
-        ],
+          ],
         ),
       ),
     );

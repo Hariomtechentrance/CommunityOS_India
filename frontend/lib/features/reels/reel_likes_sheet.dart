@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import 'reels_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Public "liked by" list for a reel, Instagram-style - anyone can open it,
 /// unlike StoryViewersSheet (author-only) or AreaPost's interestedUsers
 /// (owner-only, since that gates real-world contact info).
@@ -50,7 +52,7 @@ class _ReelLikesSheetState extends ConsumerState<ReelLikesSheet> {
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'Liked by (${_likers.length})',
+                context.l10n.likedBy(_likers.length),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -58,23 +60,23 @@ class _ReelLikesSheetState extends ConsumerState<ReelLikesSheet> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : _likers.isEmpty
-                          ? const Center(child: Text('No likes yet.'))
-                          : ListView.builder(
-                              itemCount: _likers.length,
-                              itemBuilder: (context, index) {
-                                final liker = _likers[index];
-                                return ListTile(
-                                  leading: UserAvatar(avatarUrl: liker.avatarUrl),
-                                  title: Text(liker.name ?? 'Someone'),
-                                  onTap: () {
-                                    Navigator.of(context).pop();
-                                    context.push('/home/users/${liker.id}');
-                                  },
-                                );
-                              },
-                            ),
+                  ? Center(child: Text(_error!))
+                  : _likers.isEmpty
+                  ? Center(child: Text(context.l10n.noLikesYet))
+                  : ListView.builder(
+                      itemCount: _likers.length,
+                      itemBuilder: (context, index) {
+                        final liker = _likers[index];
+                        return ListTile(
+                          leading: UserAvatar(avatarUrl: liker.avatarUrl),
+                          title: Text(liker.name ?? context.l10n.someone),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            context.push('/home/users/${liker.id}');
+                          },
+                        );
+                      },
+                    ),
             ),
           ],
         ),

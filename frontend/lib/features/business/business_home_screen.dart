@@ -7,6 +7,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/business.dart';
 import 'business_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Entry point for "Niikat Business" from the drawer. No profile yet -> a
 /// setup pitch (this is the WhatsApp-Business-alternative pitch in-product);
 /// profile exists -> a dashboard linking to catalog/broadcasts/analytics.
@@ -46,16 +48,18 @@ class _BusinessHomeScreenState extends ConsumerState<BusinessHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Niikat Business')),
+      appBar: AppBar(title: Text(context.l10n.niikatBusiness)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: _profile == null ? _buildPitch(context) : _buildDashboard(context, _profile!),
-                  ),
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: _profile == null
+                    ? _buildPitch(context)
+                    : _buildDashboard(context, _profile!),
+              ),
       ),
     );
   }
@@ -67,24 +71,19 @@ class _BusinessHomeScreenState extends ConsumerState<BusinessHomeScreen> {
         const Icon(Icons.storefront, size: 72, color: nikatOrange),
         const SizedBox(height: 16),
         Text(
-          'A storefront for your business, free of per-message pricing',
+          context.l10n.aStorefrontForYourBusinessFree,
           style: Theme.of(context).textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 12),
-        const Text(
-          'Set up a verified business profile: list your products or services, '
-          'broadcast offers to your followers, and see how many people you reach - '
-          'all without paying per conversation.',
-          textAlign: TextAlign.center,
-        ),
+        Text(context.l10n.setUpAVerifiedBusinessProfile, textAlign: TextAlign.center),
         const SizedBox(height: 24),
         FilledButton(
           onPressed: () async {
             final created = await context.push<bool>('/home/business/edit');
             if (created == true) _load();
           },
-          child: const Text('Set up my business profile'),
+          child: Text(context.l10n.setUpMyBusinessProfile),
         ),
       ],
     );
@@ -115,33 +114,33 @@ class _BusinessHomeScreenState extends ConsumerState<BusinessHomeScreen> {
                 final updated = await context.push<bool>('/home/business/edit');
                 if (updated == true) _load();
               },
-              child: const Text('Edit'),
+              child: Text(context.l10n.actionEdit),
             ),
           ),
         ),
         const SizedBox(height: 16),
         _DashboardTile(
           icon: Icons.inventory_2_outlined,
-          title: 'Catalog',
-          subtitle: '${profile.catalogItemCount} items',
+          title: context.l10n.catalog,
+          subtitle: context.l10n.items(profile.catalogItemCount),
           onTap: () => context.push('/home/business/catalog'),
         ),
         _DashboardTile(
           icon: Icons.campaign_outlined,
-          title: 'Broadcasts',
-          subtitle: '${profile.broadcastCount} sent',
+          title: context.l10n.broadcasts,
+          subtitle: context.l10n.sent(profile.broadcastCount),
           onTap: () => context.push('/home/business/broadcast'),
         ),
         _DashboardTile(
           icon: Icons.bar_chart_outlined,
-          title: 'Analytics',
-          subtitle: 'Reach and engagement',
+          title: context.l10n.analytics,
+          subtitle: context.l10n.reachAndEngagement,
           onTap: () => context.push('/home/business/analytics'),
         ),
         _DashboardTile(
           icon: Icons.visibility_outlined,
-          title: 'View public storefront',
-          subtitle: 'What customers see',
+          title: context.l10n.viewPublicStorefront,
+          subtitle: context.l10n.whatCustomersSee,
           onTap: () => context.push('/home/business/view/${profile.userId}'),
         ),
       ],

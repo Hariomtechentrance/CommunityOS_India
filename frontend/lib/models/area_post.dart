@@ -1,5 +1,7 @@
 import 'user.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum AreaPostKind {
   update,
   shop,
@@ -58,21 +60,21 @@ String areaPostKindToJson(AreaPostKind kind) {
 String areaPostKindLabel(AreaPostKind kind) {
   switch (kind) {
     case AreaPostKind.shop:
-      return 'Shop';
+      return l10n.shop2;
     case AreaPostKind.sportsInvite:
-      return 'Sports Invite';
+      return l10n.sportsInvite;
     case AreaPostKind.helpRequest:
-      return 'Help Request';
+      return l10n.helpRequest;
     case AreaPostKind.socialEvent:
-      return 'Social Event';
+      return l10n.socialEvent;
     case AreaPostKind.safetyAlert:
-      return 'Safety Alert';
+      return l10n.safetyAlert;
     case AreaPostKind.serviceRequest:
-      return 'Local Service';
+      return l10n.localService;
     case AreaPostKind.emergencySos:
-      return 'Emergency SOS';
+      return l10n.pillarEmergencyTitle;
     case AreaPostKind.update:
-      return 'Area Update';
+      return l10n.areaUpdate;
   }
 }
 
@@ -113,15 +115,15 @@ String emergencyCategoryToJson(EmergencyCategory category) {
 String emergencyCategoryLabel(EmergencyCategory category) {
   switch (category) {
     case EmergencyCategory.accident:
-      return 'Accident';
+      return l10n.accident;
     case EmergencyCategory.medical:
-      return 'Medical';
+      return l10n.medical;
     case EmergencyCategory.fire:
-      return 'Fire';
+      return l10n.fire;
     case EmergencyCategory.womensSafety:
-      return "Women's Safety";
+      return l10n.womenSSafety;
     case EmergencyCategory.other:
-      return 'Other';
+      return l10n.other;
   }
 }
 
@@ -225,56 +227,52 @@ class AreaPost {
   });
 
   factory AreaPost.fromJson(Map<String, dynamic> json) => AreaPost(
-        id: json['id'] as String,
-        area: json['area'] as String,
-        pincode: json['pincode'] as String?,
-        latitude: (json['latitude'] as num?)?.toDouble(),
-        longitude: (json['longitude'] as num?)?.toDouble(),
-        kind: areaPostKindFromJson(json['kind'] as String),
-        visibility: areaPostVisibilityFromJson(json['visibility'] as String?),
-        title: json['title'] as String,
-        description: json['description'] as String,
-        imageUrls: (json['imageUrls'] as List?)?.cast<String>() ?? [],
-        videoUrl: json['videoUrl'] as String?,
-        videoTrimStart: (json['videoTrimStart'] as num?)?.toDouble(),
-        videoTrimEnd: (json['videoTrimEnd'] as num?)?.toDouble(),
-        audioUrl: json['audioUrl'] as String?,
-        location: json['location'] as String?,
-        sportName: json['sportName'] as String?,
-        serviceType: json['serviceType'] as String?,
-        businessCategory: json['businessCategory'] as String?,
-        offerText: json['offerText'] as String?,
-        businessHours: json['businessHours'] as String?,
-        emergencyCategory: emergencyCategoryFromJson(json['emergencyCategory'] as String?),
-        activityTime: json['activityTime'] as String?,
-        partnersNeeded: json['partnersNeeded'] as int?,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        user: json['user'] != null
-            ? AppUser.fromJson(json['user'] as Map<String, dynamic>)
-            : null,
-        interestCount: json['_count'] != null
-            ? (json['_count'] as Map<String, dynamic>)['interests'] as int? ?? 0
-            : 0,
-        myInterest: json['myInterest'] as bool? ?? false,
-        mySaved: json['mySaved'] as bool? ?? false,
-        interestedUsers: json['interestedUsers'] != null
-            ? (json['interestedUsers'] as List)
-                .map((e) => AppUser.fromJson(e as Map<String, dynamic>))
-                .toList()
-            : null,
-        distanceKm: (json['distanceKm'] as num?)?.toDouble(),
-        reactionCount: json['_count'] != null
-            ? (json['_count'] as Map<String, dynamic>)['reactions'] as int? ?? 0
-            : 0,
-        myReaction: json['myReaction'] as String?,
-        reactionCounts: json['reactionCounts'] != null
-            ? (json['reactionCounts'] as Map<String, dynamic>).map(
-                (k, v) => MapEntry(k, v as int),
-              )
-            : const {},
-        aiGenerated: json['aiGenerated'] as bool?,
-        aiGeneratedConfidence: json['aiGeneratedConfidence'] as int?,
-      );
+    id: json['id'] as String,
+    area: json['area'] as String,
+    pincode: json['pincode'] as String?,
+    latitude: (json['latitude'] as num?)?.toDouble(),
+    longitude: (json['longitude'] as num?)?.toDouble(),
+    kind: areaPostKindFromJson(json['kind'] as String),
+    visibility: areaPostVisibilityFromJson(json['visibility'] as String?),
+    title: json['title'] as String,
+    description: json['description'] as String,
+    imageUrls: (json['imageUrls'] as List?)?.cast<String>() ?? [],
+    videoUrl: json['videoUrl'] as String?,
+    videoTrimStart: (json['videoTrimStart'] as num?)?.toDouble(),
+    videoTrimEnd: (json['videoTrimEnd'] as num?)?.toDouble(),
+    audioUrl: json['audioUrl'] as String?,
+    location: json['location'] as String?,
+    sportName: json['sportName'] as String?,
+    serviceType: json['serviceType'] as String?,
+    businessCategory: json['businessCategory'] as String?,
+    offerText: json['offerText'] as String?,
+    businessHours: json['businessHours'] as String?,
+    emergencyCategory: emergencyCategoryFromJson(json['emergencyCategory'] as String?),
+    activityTime: json['activityTime'] as String?,
+    partnersNeeded: json['partnersNeeded'] as int?,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    user: json['user'] != null ? AppUser.fromJson(json['user'] as Map<String, dynamic>) : null,
+    interestCount: json['_count'] != null
+        ? (json['_count'] as Map<String, dynamic>)['interests'] as int? ?? 0
+        : 0,
+    myInterest: json['myInterest'] as bool? ?? false,
+    mySaved: json['mySaved'] as bool? ?? false,
+    interestedUsers: json['interestedUsers'] != null
+        ? (json['interestedUsers'] as List)
+              .map((e) => AppUser.fromJson(e as Map<String, dynamic>))
+              .toList()
+        : null,
+    distanceKm: (json['distanceKm'] as num?)?.toDouble(),
+    reactionCount: json['_count'] != null
+        ? (json['_count'] as Map<String, dynamic>)['reactions'] as int? ?? 0
+        : 0,
+    myReaction: json['myReaction'] as String?,
+    reactionCounts: json['reactionCounts'] != null
+        ? (json['reactionCounts'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as int))
+        : const {},
+    aiGenerated: json['aiGenerated'] as bool?,
+    aiGeneratedConfidence: json['aiGeneratedConfidence'] as int?,
+  );
 }
 
 class AreaPostComment {
@@ -283,19 +281,14 @@ class AreaPostComment {
   final DateTime createdAt;
   final AppUser? author;
 
-  AreaPostComment({
-    required this.id,
-    required this.body,
-    required this.createdAt,
-    this.author,
-  });
+  AreaPostComment({required this.id, required this.body, required this.createdAt, this.author});
 
   factory AreaPostComment.fromJson(Map<String, dynamic> json) => AreaPostComment(
-        id: json['id'] as String,
-        body: json['body'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        author: json['author'] != null
-            ? AppUser.fromJson(json['author'] as Map<String, dynamic>)
-            : null,
-      );
+    id: json['id'] as String,
+    body: json['body'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    author: json['author'] != null
+        ? AppUser.fromJson(json['author'] as Map<String, dynamic>)
+        : null,
+  );
 }

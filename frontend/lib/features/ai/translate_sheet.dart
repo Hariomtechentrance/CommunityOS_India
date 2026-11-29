@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'ai_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _languages = {
   'en': 'English',
   'hi': 'Hindi',
@@ -24,15 +26,12 @@ Future<void> showTranslateSheet(BuildContext context, WidgetRef ref, String text
     builder: (context) => SafeArea(
       child: Wrap(
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('Translate to', style: TextStyle(fontWeight: FontWeight.bold)),
+            child: Text(context.l10n.translateTo, style: TextStyle(fontWeight: FontWeight.bold)),
           ),
           for (final entry in _languages.entries)
-            ListTile(
-              title: Text(entry.value),
-              onTap: () => Navigator.of(context).pop(entry.key),
-            ),
+            ListTile(title: Text(entry.value), onTap: () => Navigator.of(context).pop(entry.key)),
         ],
       ),
     ),
@@ -52,13 +51,10 @@ Future<void> showTranslateSheet(BuildContext context, WidgetRef ref, String text
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Translated to ${_languages[language]}'),
+        title: Text(context.l10n.translatedTo('${_languages[language]}')),
         content: SingleChildScrollView(child: Text(translated)),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Close'),
-          ),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.close)),
         ],
       ),
     );

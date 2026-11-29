@@ -1,5 +1,7 @@
 import 'user.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum JobType { fullTime, partTime, internship, freelance, dailyWage }
 
 JobType jobTypeFromJson(String value) {
@@ -35,15 +37,15 @@ String jobTypeToJson(JobType type) {
 String jobTypeLabel(JobType type) {
   switch (type) {
     case JobType.fullTime:
-      return 'Full-time';
+      return l10n.fullTime;
     case JobType.partTime:
-      return 'Part-time';
+      return l10n.partTime;
     case JobType.internship:
-      return 'Internship';
+      return l10n.internship;
     case JobType.freelance:
-      return 'Freelance';
+      return l10n.freelance;
     case JobType.dailyWage:
-      return 'Daily wage';
+      return l10n.dailyWage;
   }
 }
 
@@ -87,25 +89,27 @@ class JobPosting {
   });
 
   factory JobPosting.fromJson(Map<String, dynamic> json) => JobPosting(
-        id: json['id'] as String,
-        area: json['area'] as String,
-        pincode: json['pincode'] as String?,
-        title: json['title'] as String,
-        description: json['description'] as String,
-        companyName: json['companyName'] as String?,
-        jobType: jobTypeFromJson(json['jobType'] as String),
-        salaryMin: json['salaryMin'] as int?,
-        salaryMax: json['salaryMax'] as int?,
-        salaryPeriod: json['salaryPeriod'] as String?,
-        location: json['location'] as String?,
-        contactPhone: json['contactPhone'] as String?,
-        status: json['status'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        poster: json['poster'] != null ? AppUser.fromJson(json['poster'] as Map<String, dynamic>) : null,
-        applicationCount: json['_count'] != null
-            ? (json['_count'] as Map<String, dynamic>)['applications'] as int? ?? 0
-            : 0,
-      );
+    id: json['id'] as String,
+    area: json['area'] as String,
+    pincode: json['pincode'] as String?,
+    title: json['title'] as String,
+    description: json['description'] as String,
+    companyName: json['companyName'] as String?,
+    jobType: jobTypeFromJson(json['jobType'] as String),
+    salaryMin: json['salaryMin'] as int?,
+    salaryMax: json['salaryMax'] as int?,
+    salaryPeriod: json['salaryPeriod'] as String?,
+    location: json['location'] as String?,
+    contactPhone: json['contactPhone'] as String?,
+    status: json['status'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    poster: json['poster'] != null
+        ? AppUser.fromJson(json['poster'] as Map<String, dynamic>)
+        : null,
+    applicationCount: json['_count'] != null
+        ? (json['_count'] as Map<String, dynamic>)['applications'] as int? ?? 0
+        : 0,
+  );
 }
 
 class JobApplication {
@@ -128,13 +132,14 @@ class JobApplication {
   });
 
   factory JobApplication.fromJson(Map<String, dynamic> json) => JobApplication(
-        id: json['id'] as String,
-        jobId: json['jobId'] as String,
-        message: json['message'] as String?,
-        status: json['status'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        applicant:
-            json['applicant'] != null ? AppUser.fromJson(json['applicant'] as Map<String, dynamic>) : null,
-        job: json['job'] != null ? JobPosting.fromJson(json['job'] as Map<String, dynamic>) : null,
-      );
+    id: json['id'] as String,
+    jobId: json['jobId'] as String,
+    message: json['message'] as String?,
+    status: json['status'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    applicant: json['applicant'] != null
+        ? AppUser.fromJson(json['applicant'] as Map<String, dynamic>)
+        : null,
+    job: json['job'] != null ? JobPosting.fromJson(json['job'] as Map<String, dynamic>) : null,
+  );
 }

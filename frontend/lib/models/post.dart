@@ -1,6 +1,8 @@
 import 'comment.dart';
 import 'user.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum PostType { general, question, recommendation, lostFound }
 
 PostType postTypeFromJson(String value) {
@@ -32,13 +34,13 @@ String postTypeToJson(PostType type) {
 String postTypeLabel(PostType type) {
   switch (type) {
     case PostType.question:
-      return 'Question';
+      return l10n.question;
     case PostType.recommendation:
-      return 'Recommendation';
+      return l10n.recommendation;
     case PostType.lostFound:
-      return 'Lost & Found';
+      return l10n.lostFound;
     case PostType.general:
-      return 'General';
+      return l10n.general;
   }
 }
 
@@ -64,21 +66,21 @@ class Post {
   });
 
   factory Post.fromJson(Map<String, dynamic> json) => Post(
-        id: json['id'] as String,
-        type: postTypeFromJson(json['type'] as String),
-        title: json['title'] as String?,
-        body: json['body'] as String,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        author: json['author'] != null
-            ? AppUser.fromJson(json['author'] as Map<String, dynamic>)
-            : null,
-        commentCount: json['_count'] != null
-            ? (json['_count'] as Map<String, dynamic>)['comments'] as int? ?? 0
-            : (json['comments'] as List?)?.length ?? 0,
-        comments: json['comments'] != null
-            ? (json['comments'] as List)
-                .map((e) => Comment.fromJson(e as Map<String, dynamic>))
-                .toList()
-            : null,
-      );
+    id: json['id'] as String,
+    type: postTypeFromJson(json['type'] as String),
+    title: json['title'] as String?,
+    body: json['body'] as String,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    author: json['author'] != null
+        ? AppUser.fromJson(json['author'] as Map<String, dynamic>)
+        : null,
+    commentCount: json['_count'] != null
+        ? (json['_count'] as Map<String, dynamic>)['comments'] as int? ?? 0
+        : (json['comments'] as List?)?.length ?? 0,
+    comments: json['comments'] != null
+        ? (json['comments'] as List)
+              .map((e) => Comment.fromJson(e as Map<String, dynamic>))
+              .toList()
+        : null,
+  );
 }

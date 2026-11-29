@@ -8,7 +8,6 @@ import '../../core/locale/locale_controller.dart';
 import '../../core/media_upload_service.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
-import '../../l10n/generated/app_localizations.dart';
 import '../../models/area_post.dart';
 import '../../models/user.dart';
 import '../../core/widgets/user_avatar.dart';
@@ -20,6 +19,8 @@ import '../users/user_repository.dart';
 import 'area_post_kind_ui.dart';
 import 'area_repository.dart';
 import 'create_area_post_screen.dart';
+
+import 'package:frontend/l10n/l10n.dart';
 
 class AreaProfileScreen extends ConsumerStatefulWidget {
   const AreaProfileScreen({super.key});
@@ -63,12 +64,12 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
           children: [
             ListTile(
               leading: const Icon(Icons.photo),
-              title: const Text('Choose photo'),
+              title: Text(context.l10n.choosePhoto),
               onTap: () => Navigator.of(context).pop('photo'),
             ),
             ListTile(
               leading: const Icon(Icons.auto_awesome),
-              title: const Text('Generate avatar'),
+              title: Text(context.l10n.generateAvatar),
               onTap: () => Navigator.of(context).pop('generate'),
             ),
           ],
@@ -79,9 +80,9 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
     if (choice == 'photo') {
       await _pickAndUploadPhoto();
     } else {
-      await Navigator.of(context).push(
-        MaterialPageRoute(builder: (_) => const AvatarPickerScreen()),
-      );
+      await Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (_) => const AvatarPickerScreen()));
     }
   }
 
@@ -132,35 +133,35 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Professional profile', style: Theme.of(context).textTheme.titleMedium),
+            Text(context.l10n.professionalProfile, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 12),
             TextField(
               controller: headlineController,
-              decoration: const InputDecoration(
-                labelText: 'Headline',
-                hintText: 'Software Developer',
+              decoration: InputDecoration(
+                labelText: context.l10n.headline,
+                hintText: context.l10n.softwareDeveloper,
               ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: skillsController,
-              decoration: const InputDecoration(
-                labelText: 'Skills (comma-separated)',
-                hintText: 'React, Flutter, Node.js',
+              decoration: InputDecoration(
+                labelText: context.l10n.skillsCommaSeparated,
+                hintText: context.l10n.reactFlutterNodeJs,
               ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: availableForController,
-              decoration: const InputDecoration(
-                labelText: 'Available for (comma-separated)',
-                hintText: 'Freelance, Jobs, Collaboration',
+              decoration: InputDecoration(
+                labelText: context.l10n.availableForCommaSeparated,
+                hintText: context.l10n.freelanceJobsCollaboration,
               ),
             ),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(true),
-              child: const Text('Save'),
+              child: Text(context.l10n.actionSave),
             ),
           ],
         ),
@@ -172,7 +173,9 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
         text.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
 
     try {
-      await ref.read(userRepositoryProvider).updateProfessionalProfile(
+      await ref
+          .read(userRepositoryProvider)
+          .updateProfessionalProfile(
             headline: headlineController.text.trim(),
             skills: parseCsv(skillsController.text),
             availableFor: parseCsv(availableForController.text),
@@ -192,7 +195,7 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('My profile'),
+        title: Text(context.l10n.myProfile),
         actions: [
           IconButton(
             icon: const Icon(Icons.language),
@@ -201,17 +204,17 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.bookmark_border),
-            tooltip: 'Saved posts',
+            tooltip: context.l10n.savedPosts,
             onPressed: () => context.push('/home/saved'),
           ),
           IconButton(
             icon: const Icon(Icons.campaign_outlined),
-            tooltip: 'Ad campaigns',
+            tooltip: context.l10n.adCampaigns,
             onPressed: () => context.push('/home/ads/mine'),
           ),
           IconButton(
             icon: const Icon(Icons.edit_location_alt),
-            tooltip: 'Edit address / area',
+            tooltip: context.l10n.editAddressArea,
             onPressed: () async {
               await context.push('/home/profile/edit-location');
               _load();
@@ -219,7 +222,7 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
           ),
           IconButton(
             icon: const Icon(Icons.settings_outlined),
-            tooltip: 'Settings',
+            tooltip: context.l10n.settings,
             onPressed: () => context.push('/home/settings'),
           ),
         ],
@@ -234,161 +237,164 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
           if (posted == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('New post'),
+        label: Text(context.l10n.newPost),
       ),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : ListView(
-                    padding: const EdgeInsets.all(16),
-                    children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Row(
-                            children: [
-                              InkWell(
-                                customBorder: const CircleBorder(),
-                                onTap: _uploadingAvatar ? null : _chooseAvatarSource,
-                                child: Stack(
-                                  children: [
-                                    CircleAvatar(
-                                      radius: 32,
-                                      backgroundImage: user.avatarUrl != null
-                                          ? NetworkImage(user.avatarUrl!)
-                                          : null,
-                                      child: _uploadingAvatar
-                                          ? const SizedBox(
-                                              height: 20,
-                                              width: 20,
-                                              child: CircularProgressIndicator(strokeWidth: 2),
-                                            )
-                                          : user.avatarUrl == null
-                                              ? const Icon(Icons.person, size: 32)
-                                              : null,
-                                    ),
-                                    Positioned(
-                                      bottom: 0,
-                                      right: 0,
-                                      child: CircleAvatar(
-                                        radius: 11,
-                                        backgroundColor: Theme.of(context).colorScheme.primary,
-                                        child: const Icon(
-                                          Icons.camera_alt,
-                                          size: 13,
-                                          color: Colors.white,
-                                        ),
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            InkWell(
+                              customBorder: const CircleBorder(),
+                              onTap: _uploadingAvatar ? null : _chooseAvatarSource,
+                              child: Stack(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 32,
+                                    backgroundImage: user.avatarUrl != null
+                                        ? NetworkImage(user.avatarUrl!)
+                                        : null,
+                                    child: _uploadingAvatar
+                                        ? const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(strokeWidth: 2),
+                                          )
+                                        : user.avatarUrl == null
+                                        ? const Icon(Icons.person, size: 32)
+                                        : null,
+                                  ),
+                                  Positioned(
+                                    bottom: 0,
+                                    right: 0,
+                                    child: CircleAvatar(
+                                      radius: 11,
+                                      backgroundColor: Theme.of(context).colorScheme.primary,
+                                      child: const Icon(
+                                        Icons.camera_alt,
+                                        size: 13,
+                                        color: Colors.white,
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      user.name ?? 'You',
-                                      style: Theme.of(context).textTheme.titleLarge,
-                                    ),
+                            ),
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    user.name ?? context.l10n.you,
+                                    style: Theme.of(context).textTheme.titleLarge,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    children: [
+                                      const Icon(Icons.place, size: 16),
+                                      const SizedBox(width: 4),
+                                      Expanded(child: Text(user.area ?? '')),
+                                    ],
+                                  ),
+                                  if (user.username != null) ...[
                                     const SizedBox(height: 4),
                                     Row(
                                       children: [
-                                        const Icon(Icons.place, size: 16),
-                                        const SizedBox(width: 4),
-                                        Expanded(child: Text(user.area ?? '')),
+                                        Expanded(
+                                          child: Text(
+                                            '@${user.username}',
+                                            style: const TextStyle(color: Colors.black54),
+                                          ),
+                                        ),
+                                        IconButton(
+                                          icon: const Icon(Icons.share_outlined, size: 20),
+                                          tooltip: context.l10n.shareMyProfile,
+                                          visualDensity: VisualDensity.compact,
+                                          onPressed: () => SharePlus.instance.share(
+                                            ShareParams(
+                                              text: context.l10n.findMeOnNikat('${user.username}'),
+                                              subject: 'My NIKAT profile',
+                                            ),
+                                          ),
+                                        ),
                                       ],
                                     ),
-                                    if (user.username != null) ...[
-                                      const SizedBox(height: 4),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: Text(
-                                              '@${user.username}',
-                                              style: const TextStyle(color: Colors.black54),
-                                            ),
-                                          ),
-                                          IconButton(
-                                            icon: const Icon(Icons.share_outlined, size: 20),
-                                            tooltip: 'Share my profile',
-                                            visualDensity: VisualDensity.compact,
-                                            onPressed: () => SharePlus.instance.share(
-                                              ShareParams(
-                                                text:
-                                                    'Find me on NIKAT: @${user.username}',
-                                                subject: 'My NIKAT profile',
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ],
                                   ],
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    ReputationBadges(userId: user.id),
+                    ProfessionalProfileSection(user: user, isSelf: true),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: () => _editProfessionalProfile(user),
+                        icon: const Icon(Icons.edit_outlined, size: 16),
+                        label: Text(context.l10n.editSkillsAvailability),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      context.l10n.neighbours(_neighbours.length),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    if (_neighbours.isEmpty)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Text(context.l10n.noOneElseHasJoinedThis),
+                      )
+                    else
+                      ..._neighbours.map(
+                        (n) => Card(
+                          child: ListTile(
+                            leading: UserAvatar(avatarUrl: n.avatarUrl),
+                            title: Text(n.name ?? context.l10n.someone),
+                            onTap: () => context.push('/home/users/${n.id}'),
+                            trailing: _NeighbourCallButton(neighbour: n),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      ReputationBadges(userId: user.id),
-                      ProfessionalProfileSection(user: user, isSelf: true),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: TextButton.icon(
-                          onPressed: () => _editProfessionalProfile(user),
-                          icon: const Icon(Icons.edit_outlined, size: 16),
-                          label: const Text('Edit skills / availability'),
+                    const SizedBox(height: 24),
+                    Text(
+                      context.l10n.myPosts(_myPosts.length),
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 8),
+                    if (_myPosts.isEmpty)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: Text(context.l10n.youHavenTPostedAnythingYet),
+                      )
+                    else
+                      ..._myPosts.map(
+                        (post) => Card(
+                          child: ListTile(
+                            leading: Icon(areaPostKindIcon(post.kind)),
+                            title: Text(post.title),
+                            subtitle: Text(areaPostKindLabel(post.kind)),
+                            onTap: () => context.push('/home/posts/${post.id}'),
+                          ),
                         ),
                       ),
-                      const SizedBox(height: 16),
-                      Text('Neighbours (${_neighbours.length})',
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 8),
-                      if (_neighbours.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text('No one else has joined this area yet.'),
-                        )
-                      else
-                        ..._neighbours.map(
-                          (n) => Card(
-                            child: ListTile(
-                              leading: UserAvatar(avatarUrl: n.avatarUrl),
-                              title: Text(n.name ?? 'Someone'),
-                              onTap: () => context.push('/home/users/${n.id}'),
-                              trailing: _NeighbourCallButton(neighbour: n),
-                            ),
-                          ),
-                        ),
-                      const SizedBox(height: 24),
-                      Text('My posts (${_myPosts.length})',
-                          style: Theme.of(context).textTheme.titleMedium),
-                      const SizedBox(height: 8),
-                      if (_myPosts.isEmpty)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 8),
-                          child: Text('You haven\'t posted anything yet.'),
-                        )
-                      else
-                        ..._myPosts.map(
-                          (post) => Card(
-                            child: ListTile(
-                              leading: Icon(areaPostKindIcon(post.kind)),
-                              title: Text(post.title),
-                              subtitle: Text(areaPostKindLabel(post.kind)),
-                              onTap: () => context.push('/home/posts/${post.id}'),
-                            ),
-                          ),
-                        ),
-                    ],
-                  ),
+                  ],
+                ),
         ),
       ),
     );

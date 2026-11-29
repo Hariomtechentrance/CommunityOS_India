@@ -7,6 +7,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/message.dart';
 import 'message_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ChatListScreen extends ConsumerStatefulWidget {
   const ChatListScreen({super.key});
 
@@ -43,42 +45,42 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Messages')),
+      appBar: AppBar(title: Text(context.l10n.messages)),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _threads.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No conversations yet.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _threads.length,
-                        itemBuilder: (context, index) {
-                          final thread = _threads[index];
-                          return ListTile(
-                            leading: UserAvatar(avatarUrl: thread.otherUser.avatarUrl),
-                            title: Text(thread.otherUser.name ?? 'Someone'),
-                            subtitle: Text(
-                              thread.lastMessage.body,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            onTap: () => context.push(
-                              '/home/messages/${thread.otherUser.id}',
-                              extra: thread.otherUser.name,
-                            ),
-                          );
-                        },
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _threads.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.noConversationsYet),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _threads.length,
+                  itemBuilder: (context, index) {
+                    final thread = _threads[index];
+                    return ListTile(
+                      leading: UserAvatar(avatarUrl: thread.otherUser.avatarUrl),
+                      title: Text(thread.otherUser.name ?? context.l10n.someone),
+                      subtitle: Text(
+                        thread.lastMessage.body,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
+                      onTap: () => context.push(
+                        '/home/messages/${thread.otherUser.id}',
+                        extra: thread.otherUser.name,
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

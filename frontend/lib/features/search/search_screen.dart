@@ -8,6 +8,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/society.dart';
 import 'search_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// One search box across people, communities, posts and goal communities -
 /// a distinct "search everything" entry point alongside the existing
 /// people-only search (UserSearchScreen).
@@ -63,8 +65,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
         title: TextField(
           controller: _controller,
           autofocus: true,
-          decoration: const InputDecoration(
-            hintText: 'Search people, communities, posts, goals...',
+          decoration: InputDecoration(
+            hintText: context.l10n.searchPeopleCommunitiesPostsGoals,
             border: InputBorder.none,
           ),
           onChanged: _onChanged,
@@ -73,66 +75,58 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Text(_error!))
-              : _results == null
-                  ? const Center(child: Text('Start typing to search everything.'))
-                  : _results!.isEmpty
-                      ? const Center(child: Text('No results.'))
-                      : ListView(
-                          children: [
-                            if (_results!.users.isNotEmpty) ...[
-                              const _SectionHeader('People'),
-                              ..._results!.users.map(
-                                (u) => ListTile(
-                                  leading: UserAvatar(avatarUrl: u.avatarUrl),
-                                  title: Text(u.name ?? 'Someone'),
-                                  subtitle: u.area != null ? Text(u.area!) : null,
-                                  onTap: () => context.push('/home/users/${u.id}'),
-                                ),
-                              ),
-                            ],
-                            if (_results!.communities.isNotEmpty) ...[
-                              const _SectionHeader('Communities'),
-                              ..._results!.communities.map(
-                                (c) => ListTile(
-                                  leading: Icon(
-                                    c.type == SocietyType.college
-                                        ? Icons.school
-                                        : Icons.apartment,
-                                  ),
-                                  title: Text(c.name),
-                                  subtitle: Text('${c.city}, ${c.state}'),
-                                ),
-                              ),
-                            ],
-                            if (_results!.posts.isNotEmpty) ...[
-                              const _SectionHeader('Posts'),
-                              ..._results!.posts.map(
-                                (p) => ListTile(
-                                  leading: const Icon(Icons.article_outlined),
-                                  title: Text(p.title),
-                                  subtitle: Text(
-                                    p.description,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                  onTap: () => context.push('/home/posts/${p.id}'),
-                                ),
-                              ),
-                            ],
-                            if (_results!.goalCommunities.isNotEmpty) ...[
-                              const _SectionHeader('Goal communities'),
-                              ..._results!.goalCommunities.map(
-                                (g) => ListTile(
-                                  leading: const Icon(Icons.local_fire_department_outlined),
-                                  title: Text(g.title),
-                                  subtitle: Text('${g.durationDays} days'),
-                                  onTap: () => context.push('/home/goals/${g.id}'),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
+          ? Center(child: Text(_error!))
+          : _results == null
+          ? Center(child: Text(context.l10n.startTypingToSearchEverything))
+          : _results!.isEmpty
+          ? Center(child: Text(context.l10n.noResults))
+          : ListView(
+              children: [
+                if (_results!.users.isNotEmpty) ...[
+                  const _SectionHeader('People'),
+                  ..._results!.users.map(
+                    (u) => ListTile(
+                      leading: UserAvatar(avatarUrl: u.avatarUrl),
+                      title: Text(u.name ?? context.l10n.someone),
+                      subtitle: u.area != null ? Text(u.area!) : null,
+                      onTap: () => context.push('/home/users/${u.id}'),
+                    ),
+                  ),
+                ],
+                if (_results!.communities.isNotEmpty) ...[
+                  const _SectionHeader('Communities'),
+                  ..._results!.communities.map(
+                    (c) => ListTile(
+                      leading: Icon(c.type == SocietyType.college ? Icons.school : Icons.apartment),
+                      title: Text(c.name),
+                      subtitle: Text('${c.city}, ${c.state}'),
+                    ),
+                  ),
+                ],
+                if (_results!.posts.isNotEmpty) ...[
+                  const _SectionHeader('Posts'),
+                  ..._results!.posts.map(
+                    (p) => ListTile(
+                      leading: const Icon(Icons.article_outlined),
+                      title: Text(p.title),
+                      subtitle: Text(p.description, maxLines: 1, overflow: TextOverflow.ellipsis),
+                      onTap: () => context.push('/home/posts/${p.id}'),
+                    ),
+                  ),
+                ],
+                if (_results!.goalCommunities.isNotEmpty) ...[
+                  const _SectionHeader('Goal communities'),
+                  ..._results!.goalCommunities.map(
+                    (g) => ListTile(
+                      leading: const Icon(Icons.local_fire_department_outlined),
+                      title: Text(g.title),
+                      subtitle: Text(context.l10n.days(g.durationDays)),
+                      onTap: () => context.push('/home/goals/${g.id}'),
+                    ),
+                  ),
+                ],
+              ],
+            ),
     );
   }
 }
@@ -149,9 +143,9 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.w700,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }

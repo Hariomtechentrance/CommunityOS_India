@@ -9,6 +9,8 @@ import '../../models/message.dart';
 import 'message_repository.dart';
 import 'message_service.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ChatScreen extends ConsumerStatefulWidget {
   final String otherUserId;
   final String? otherUserName;
@@ -77,8 +79,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     if (body.isEmpty) return;
     if (overrideBody == null) _textController.clear();
     try {
-      final message =
-          await ref.read(messageRepositoryProvider).send(widget.otherUserId, body, kind: kind);
+      final message = await ref
+          .read(messageRepositoryProvider)
+          .send(widget.otherUserId, body, kind: kind);
       setState(() => _messages = [..._messages, message]);
       _scrollToBottom();
     } catch (e) {
@@ -125,7 +128,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final myId = ref.watch(sessionControllerProvider).value?.user?.id;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.otherUserName ?? 'Chat')),
+      appBar: AppBar(title: Text(widget.otherUserName ?? context.l10n.chat)),
       body: MaxWidthBox(
         child: Column(
           children: [
@@ -133,39 +136,39 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : ListView.builder(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.all(12),
-                          itemCount: _messages.length,
-                          itemBuilder: (context, index) {
-                            final message = _messages[index];
-                            final isMine = message.senderId == myId;
-                            final isSticker = message.kind == MessageKind.sticker;
-                            return Align(
-                              alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(vertical: 4),
-                                padding: isSticker
-                                    ? const EdgeInsets.all(4)
-                                    : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                                constraints: const BoxConstraints(maxWidth: 420),
-                                decoration: isSticker
-                                    ? null
-                                    : BoxDecoration(
-                                        color: isMine
-                                            ? Theme.of(context).colorScheme.primaryContainer
-                                            : Theme.of(context).colorScheme.surfaceContainerHighest,
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                child: Text(
-                                  message.body,
-                                  style: isSticker ? const TextStyle(fontSize: 48) : null,
-                                ),
-                              ),
-                            );
-                          },
-                        ),
+                  ? Center(child: Text(_error!))
+                  : ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.all(12),
+                      itemCount: _messages.length,
+                      itemBuilder: (context, index) {
+                        final message = _messages[index];
+                        final isMine = message.senderId == myId;
+                        final isSticker = message.kind == MessageKind.sticker;
+                        return Align(
+                          alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(vertical: 4),
+                            padding: isSticker
+                                ? const EdgeInsets.all(4)
+                                : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                            constraints: const BoxConstraints(maxWidth: 420),
+                            decoration: isSticker
+                                ? null
+                                : BoxDecoration(
+                                    color: isMine
+                                        ? Theme.of(context).colorScheme.primaryContainer
+                                        : Theme.of(context).colorScheme.surfaceContainerHighest,
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                            child: Text(
+                              message.body,
+                              style: isSticker ? const TextStyle(fontSize: 48) : null,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
             ),
             SafeArea(
               top: false,
@@ -175,19 +178,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                   children: [
                     IconButton(
                       icon: const Icon(Icons.emoji_emotions_outlined),
-                      tooltip: 'Emoji',
+                      tooltip: context.l10n.emoji,
                       onPressed: _toggleEmojiPicker,
                     ),
                     IconButton(
                       icon: const Icon(Icons.auto_awesome_outlined),
-                      tooltip: 'Stickers',
+                      tooltip: context.l10n.stickers,
                       onPressed: _showStickerPicker,
                     ),
                     Expanded(
                       child: TextField(
                         controller: _textController,
-                        decoration: const InputDecoration(
-                          hintText: 'Message',
+                        decoration: InputDecoration(
+                          hintText: context.l10n.message,
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),

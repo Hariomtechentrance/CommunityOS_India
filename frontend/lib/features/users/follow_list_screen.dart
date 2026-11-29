@@ -7,6 +7,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import '../follows/follows_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum FollowListMode { followers, following }
 
 class FollowListScreen extends ConsumerStatefulWidget {
@@ -66,45 +68,45 @@ class _FollowListScreenState extends ConsumerState<FollowListScreen> {
           child: _loading && _users.isEmpty
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(child: Text(_error!))
-                  : _users.isEmpty
-                      ? ListView(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(24),
-                              child: Text(
-                                widget.mode == FollowListMode.followers
-                                    ? 'No followers yet.'
-                                    : 'Not following anyone yet.',
-                              ),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          itemCount: _users.length + (_hasMore ? 1 : 0),
-                          itemBuilder: (context, index) {
-                            if (index == _users.length) {
-                              return Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Center(
-                                  child: _loading
-                                      ? const CircularProgressIndicator()
-                                      : OutlinedButton(
-                                          onPressed: () => _load(append: true),
-                                          child: const Text('Load more'),
-                                        ),
+              ? Center(child: Text(_error!))
+              : _users.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(
+                        widget.mode == FollowListMode.followers
+                            ? context.l10n.noFollowersYet
+                            : context.l10n.notFollowingAnyoneYet,
+                      ),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _users.length + (_hasMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index == _users.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Center(
+                          child: _loading
+                              ? const CircularProgressIndicator()
+                              : OutlinedButton(
+                                  onPressed: () => _load(append: true),
+                                  child: Text(context.l10n.loadMore),
                                 ),
-                              );
-                            }
-                            final user = _users[index];
-                            return ListTile(
-                              leading: UserAvatar(avatarUrl: user.avatarUrl),
-                              title: Text(user.name ?? 'Someone'),
-                              subtitle: user.area != null ? Text(user.area!) : null,
-                              onTap: () => context.push('/home/users/${user.id}'),
-                            );
-                          },
                         ),
+                      );
+                    }
+                    final user = _users[index];
+                    return ListTile(
+                      leading: UserAvatar(avatarUrl: user.avatarUrl),
+                      title: Text(user.name ?? context.l10n.someone),
+                      subtitle: user.area != null ? Text(user.area!) : null,
+                      onTap: () => context.push('/home/users/${user.id}'),
+                    );
+                  },
+                ),
         ),
       ),
     );

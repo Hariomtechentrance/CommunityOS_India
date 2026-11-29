@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'ai_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class _QA {
   final String question;
   String? answer;
@@ -54,17 +56,16 @@ class _CommunityAssistantScreenState extends ConsumerState<CommunityAssistantScr
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Ask the community')),
+      appBar: AppBar(title: Text(context.l10n.askTheCommunity)),
       body: Column(
         children: [
           Expanded(
             child: _history.isEmpty
-                ? const Center(
+                ? Center(
                     child: Padding(
                       padding: EdgeInsets.all(24),
                       child: Text(
-                        'Ask anything about this community\'s recent notices, '
-                        'events, and posts - e.g. "Any meetups this week?"',
+                        context.l10n.askAnythingAboutThisCommunityS,
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -116,7 +117,7 @@ class _CommunityAssistantScreenState extends ConsumerState<CommunityAssistantScr
                   Expanded(
                     child: TextField(
                       controller: _controller,
-                      decoration: const InputDecoration(hintText: 'Ask a question...'),
+                      decoration: InputDecoration(hintText: context.l10n.askAQuestion),
                       onSubmitted: (_) => _ask(),
                     ),
                   ),

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/session/session_controller.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class PendingApprovalScreen extends ConsumerWidget {
   const PendingApprovalScreen({super.key});
 
@@ -22,25 +24,24 @@ class PendingApprovalScreen extends ConsumerWidget {
                 const Icon(Icons.hourglass_top, size: 48),
                 const SizedBox(height: 16),
                 Text(
-                  'Waiting for approval',
+                  context.l10n.waitingForApproval,
                   style: Theme.of(context).textTheme.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Your request to join $societyName is pending. A Committee Admin needs to approve it before you can access the community.',
+                  context.l10n.yourRequestToJoinIsPending(societyName),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 24),
                 FilledButton(
-                  onPressed: () =>
-                      ref.read(sessionControllerProvider.notifier).refreshMembership(),
-                  child: const Text('Check again'),
+                  onPressed: () => ref.read(sessionControllerProvider.notifier).refreshMembership(),
+                  child: Text(context.l10n.checkAgain),
                 ),
                 const SizedBox(height: 8),
                 TextButton(
                   onPressed: () => ref.read(sessionControllerProvider.notifier).leaveSociety(),
-                  child: const Text('Choose a different society'),
+                  child: Text(context.l10n.chooseADifferentSociety),
                 ),
               ],
             ),

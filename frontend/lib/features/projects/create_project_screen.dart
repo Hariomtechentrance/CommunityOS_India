@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'projects_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateProjectScreen extends ConsumerStatefulWidget {
   const CreateProjectScreen({super.key});
 
@@ -27,7 +29,7 @@ class _CreateProjectScreenState extends ConsumerState<CreateProjectScreen> {
 
   Future<void> _create() async {
     if (_nameController.text.trim().isEmpty || _descriptionController.text.trim().isEmpty) {
-      setState(() => _error = 'Name and description are required.');
+      setState(() => _error = l10n.nameAndDescriptionAreRequired);
       return;
     }
     setState(() {
@@ -35,7 +37,9 @@ class _CreateProjectScreenState extends ConsumerState<CreateProjectScreen> {
       _error = null;
     });
     try {
-      await ref.read(projectsRepositoryProvider).create(
+      await ref
+          .read(projectsRepositoryProvider)
+          .create(
             name: _nameController.text.trim(),
             description: _descriptionController.text.trim(),
             category: _categoryController.text.trim(),
@@ -51,32 +55,32 @@ class _CreateProjectScreenState extends ConsumerState<CreateProjectScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Start a project')),
+      appBar: AppBar(title: Text(context.l10n.startAProject)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: _nameController,
-            decoration: const InputDecoration(
-              labelText: 'Project name',
-              hintText: 'My Startup Journey',
+            decoration: InputDecoration(
+              labelText: context.l10n.projectName,
+              hintText: context.l10n.myStartupJourney,
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _descriptionController,
             maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Description',
-              hintText: 'What are you building?',
+            decoration: InputDecoration(
+              labelText: context.l10n.description,
+              hintText: context.l10n.whatAreYouBuilding,
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _categoryController,
-            decoration: const InputDecoration(
-              labelText: 'Category (optional)',
-              hintText: 'Startup, Coding, Fitness...',
+            decoration: InputDecoration(
+              labelText: context.l10n.categoryOptional,
+              hintText: context.l10n.startupCodingFitness,
             ),
           ),
           if (_error != null) ...[
@@ -92,7 +96,7 @@ class _CreateProjectScreenState extends ConsumerState<CreateProjectScreen> {
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Start'),
+                : Text(context.l10n.start),
           ),
         ],
       ),

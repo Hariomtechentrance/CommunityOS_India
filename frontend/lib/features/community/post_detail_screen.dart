@@ -6,6 +6,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/post.dart';
 import 'post_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class PostDetailScreen extends ConsumerStatefulWidget {
   final String postId;
 
@@ -72,89 +74,92 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Post')),
+      appBar: AppBar(title: Text(context.l10n.post)),
       body: MaxWidthBox(
         child: _loading
-          ? const Center(child: CircularProgressIndicator())
-          : _error != null
-              ? Center(child: Text(_error!))
-              : _post == null
-                  ? const SizedBox.shrink()
-                  : Column(
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? Center(child: Text(_error!))
+            : _post == null
+            ? const SizedBox.shrink()
+            : Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
                       children: [
-                        Expanded(
-                          child: ListView(
-                            padding: const EdgeInsets.all(16),
-                            children: [
-                              Card(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Chip(label: Text(postTypeLabel(_post!.type))),
-                                      const SizedBox(height: 8),
-                                      if (_post!.title != null)
-                                        Text(
-                                          _post!.title!,
-                                          style: Theme.of(context).textTheme.titleLarge,
-                                        ),
-                                      const SizedBox(height: 4),
-                                      Text(_post!.body),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        _post!.author?.phone ?? '',
-                                        style: Theme.of(context).textTheme.bodySmall,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 16),
-                              Text('Comments', style: Theme.of(context).textTheme.titleMedium),
-                              const SizedBox(height: 8),
-                              ...?_post!.comments?.map(
-                                (comment) => Card(
-                                  child: ListTile(
-                                    title: Text(comment.body),
-                                    subtitle: Text(comment.author?.phone ?? ''),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        SafeArea(
+                        Card(
                           child: Padding(
-                            padding: const EdgeInsets.all(8),
-                            child: Row(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Expanded(
-                                  child: TextField(
-                                    controller: _commentController,
-                                    decoration: const InputDecoration(
-                                      hintText: 'Add a comment...',
-                                      border: OutlineInputBorder(),
-                                    ),
+                                Chip(label: Text(postTypeLabel(_post!.type))),
+                                const SizedBox(height: 8),
+                                if (_post!.title != null)
+                                  Text(
+                                    _post!.title!,
+                                    style: Theme.of(context).textTheme.titleLarge,
                                   ),
-                                ),
-                                const SizedBox(width: 8),
-                                IconButton(
-                                  icon: _submitting
-                                      ? const SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                          child: CircularProgressIndicator(strokeWidth: 2),
-                                        )
-                                      : const Icon(Icons.send),
-                                  onPressed: _submitting ? null : _addComment,
+                                const SizedBox(height: 4),
+                                Text(_post!.body),
+                                const SizedBox(height: 4),
+                                Text(
+                                  _post!.author?.phone ?? '',
+                                  style: Theme.of(context).textTheme.bodySmall,
                                 ),
                               ],
                             ),
                           ),
                         ),
+                        const SizedBox(height: 16),
+                        Text(
+                          context.l10n.comments2,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        ...?_post!.comments?.map(
+                          (comment) => Card(
+                            child: ListTile(
+                              title: Text(comment.body),
+                              subtitle: Text(comment.author?.phone ?? ''),
+                            ),
+                          ),
+                        ),
                       ],
                     ),
+                  ),
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _commentController,
+                              decoration: InputDecoration(
+                                hintText: context.l10n.addAComment,
+                                border: OutlineInputBorder(),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            icon: _submitting
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.send),
+                            onPressed: _submitting ? null : _addComment,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

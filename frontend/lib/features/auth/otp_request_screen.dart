@@ -8,10 +8,12 @@ import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 import '../../core/google_signin_button.dart' as gsi_button;
+import '../../core/locale/language_picker.dart';
 import '../../core/theme.dart';
-import '../../l10n/generated/app_localizations.dart';
 import 'google_auth.dart';
 import 'phone_verification.dart';
+
+import 'package:frontend/l10n/l10n.dart';
 
 /// Login screen. "Continue with Google" is the main path - one tap, no OTP,
 /// no phone number required. Signing in with a phone number (OTP) is still
@@ -51,17 +53,14 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
   Future<void> _initWebGoogleButton() async {
     try {
       await GoogleAuth.ensureInitialized();
-      _webGoogleSub = GoogleSignIn.instance.authenticationEvents.listen(
-        (event) {
-          if (event is GoogleSignInAuthenticationEventSignIn) {
-            _runGoogle(() => GoogleAuth.completeWithIdToken(ref, event.user.authentication.idToken));
-          }
-        },
-        onError: (Object e) => setState(() => _error = googleSignInErrorMessage(e)),
-      );
+      _webGoogleSub = GoogleSignIn.instance.authenticationEvents.listen((event) {
+        if (event is GoogleSignInAuthenticationEventSignIn) {
+          _runGoogle(() => GoogleAuth.completeWithIdToken(ref, event.user.authentication.idToken));
+        }
+      }, onError: (Object e) => setState(() => _error = googleSignInErrorMessage(e)));
       if (mounted) setState(() => _googleReady = true);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Google sign-in unavailable: $e');
+      if (mounted) setState(() => _error = l10n.googleSignInUnavailable(e));
     }
   }
 
@@ -85,7 +84,7 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
     final isLinking = widget.linkPhone;
     final verifyRoute = isLinking ? '/home/settings/add-phone/verify' : '/login/verify';
     if (isLinking && FirebaseAuth.instance.currentUser == null) {
-      setState(() => _error = 'Please log out and sign in again, then add your number.');
+      setState(() => _error = l10n.pleaseLogOutAndSignIn);
       return;
     }
     setState(() {
@@ -98,7 +97,10 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
             ? await FirebaseAuth.instance.currentUser!.linkWithPhoneNumber(phone)
             : await FirebaseAuth.instance.signInWithPhoneNumber(phone);
         if (!mounted) return;
-        context.push(verifyRoute, extra: PhoneVerificationPending.web(confirmation, isLinking: isLinking));
+        context.push(
+          verifyRoute,
+          extra: PhoneVerificationPending.web(confirmation, isLinking: isLinking),
+        );
       } else {
         // Android/iOS have no ConfirmationResult - verifyPhoneNumber reports
         // back via callbacks instead, with codeSent carrying the id needed
@@ -184,23 +186,29 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                           Center(
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(16),
-                              child: Image.asset('assets/images/nikat_logo.jpg', height: 72, width: 72),
+                              child: Image.asset(
+                                'assets/images/nikat_logo.jpg',
+                                height: 72,
+                                width: 72,
+                              ),
                             ),
                           ),
                           const SizedBox(height: 16),
                           Text(
-                            linking ? 'Add your mobile number' : 'Welcome to NIKAT',
+                            linking
+                                ? context.l10n.addYourMobileNumber
+                                : context.l10n.welcomeToNikat,
                             textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .headlineSmall
-                                ?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
+                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: nikatNavy,
+                            ),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             linking
-                                ? "Optional - lets neighbours and shops reach you, and lets you sign in with an OTP too. We'll text you a code."
-                                : 'Sign in to post, chat and connect with people around you.',
+                                ? context.l10n.optionalLetsNeighboursAndShopsReach
+                                : context.l10n.signInToPostChatAnd,
                             textAlign: TextAlign.center,
                             style: const TextStyle(color: Colors.black54),
                           ),
@@ -210,7 +218,10 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                               Center(
                                 child: _googleReady
                                     ? gsi_button.renderButton()
-                                    : const SizedBox(height: 44, child: Center(child: CircularProgressIndicator())),
+                                    : const SizedBox(
+                                        height: 44,
+                                        child: Center(child: CircularProgressIndicator()),
+                                      ),
                               )
                             else
                               FilledButton.icon(
@@ -218,23 +229,34 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                                   minimumSize: const Size.fromHeight(52),
                                   backgroundColor: nikatNavy,
                                 ),
-                                onPressed: _loading ? null : () => _runGoogle(() => GoogleAuth.signIn(ref)),
+                                onPressed: _loading
+                                    ? null
+                                    : () => _runGoogle(() => GoogleAuth.signIn(ref)),
                                 icon: _loading && !_showPhone
                                     ? const SizedBox(
                                         height: 20,
                                         width: 20,
-                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 2,
+                                          color: Colors.white,
+                                        ),
                                       )
                                     : const GoogleMark(),
-                                label: const Text('Continue with Google', style: TextStyle(fontSize: 16)),
+                                label: Text(
+                                  context.l10n.continueWithGoogle,
+                                  style: TextStyle(fontSize: 16),
+                                ),
                               ),
                             const SizedBox(height: 16),
-                            const Row(
+                            Row(
                               children: [
                                 Expanded(child: Divider()),
                                 Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 8),
-                                  child: Text('or', style: TextStyle(color: Colors.black45)),
+                                  child: Text(
+                                    context.l10n.or,
+                                    style: TextStyle(color: Colors.black45),
+                                  ),
                                 ),
                                 Expanded(child: Divider()),
                               ],
@@ -245,7 +267,7 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                             TextButton.icon(
                               onPressed: _loading ? null : () => setState(() => _showPhone = true),
                               icon: const Icon(Icons.phone_outlined),
-                              label: const Text('Use phone number instead'),
+                              label: Text(context.l10n.usePhoneNumberInstead),
                             )
                           else ...[
                             const SizedBox(height: 8),
@@ -261,7 +283,9 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                             ),
                             const SizedBox(height: 12),
                             OutlinedButton(
-                              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size.fromHeight(48),
+                              ),
                               onPressed: _loading ? null : _sendOtp,
                               child: _loading && _showPhone
                                   ? const SizedBox(
@@ -286,12 +310,13 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                   ),
                 ),
               ),
+              const Positioned(top: 4, right: 4, child: LanguageButton(color: Colors.white)),
               if (context.canPop())
                 Positioned(
                   top: 4,
                   left: 4,
                   child: IconButton(
-                    tooltip: linking ? 'Back' : 'Browse without signing in',
+                    tooltip: linking ? context.l10n.back : context.l10n.browseWithoutSigningIn,
                     icon: Icon(linking ? Icons.arrow_back : Icons.close, color: Colors.white),
                     onPressed: () => context.pop(),
                   ),

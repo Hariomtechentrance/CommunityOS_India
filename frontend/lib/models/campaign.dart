@@ -1,11 +1,15 @@
+import 'package:frontend/l10n/l10n.dart';
+
 enum CampaignObjective { sales, downloads, awareness, engagement }
 
 enum CampaignTargetType { nearby, pincode, states, allIndia }
 
 enum CampaignStatus { draft, pendingPayment, active, completed, rejected }
 
-CampaignObjective campaignObjectiveFromJson(String value) =>
-    CampaignObjective.values.firstWhere((e) => e.name.toUpperCase() == value, orElse: () => CampaignObjective.awareness);
+CampaignObjective campaignObjectiveFromJson(String value) => CampaignObjective.values.firstWhere(
+  (e) => e.name.toUpperCase() == value,
+  orElse: () => CampaignObjective.awareness,
+);
 
 CampaignTargetType campaignTargetTypeFromJson(String value) {
   switch (value) {
@@ -56,15 +60,15 @@ CampaignStatus campaignStatusFromJson(String value) {
 String campaignStatusLabel(CampaignStatus status) {
   switch (status) {
     case CampaignStatus.draft:
-      return 'Draft';
+      return l10n.draft;
     case CampaignStatus.pendingPayment:
-      return 'Awaiting payment';
+      return l10n.awaitingPayment;
     case CampaignStatus.active:
-      return 'Active';
+      return l10n.active;
     case CampaignStatus.completed:
-      return 'Completed';
+      return l10n.completed;
     case CampaignStatus.rejected:
-      return 'Rejected';
+      return l10n.rejected;
   }
 }
 
@@ -76,10 +80,10 @@ class CampaignAuthor {
   CampaignAuthor({required this.id, this.name, this.avatarUrl});
 
   factory CampaignAuthor.fromJson(Map<String, dynamic> json) => CampaignAuthor(
-        id: json['id'] as String,
-        name: json['name'] as String?,
-        avatarUrl: json['avatarUrl'] as String?,
-      );
+    id: json['id'] as String,
+    name: json['name'] as String?,
+    avatarUrl: json['avatarUrl'] as String?,
+  );
 }
 
 class Campaign {
@@ -124,22 +128,24 @@ class Campaign {
   double get budgetInRupees => budgetInPaise / 100;
 
   factory Campaign.fromJson(Map<String, dynamic> json) => Campaign(
-        id: json['id'] as String,
-        objective: campaignObjectiveFromJson(json['objective'] as String),
-        title: json['title'] as String,
-        description: json['description'] as String,
-        imageUrl: json['imageUrl'] as String?,
-        ctaUrl: json['ctaUrl'] as String?,
-        targetType: campaignTargetTypeFromJson(json['targetType'] as String),
-        targetPincode: json['targetPincode'] as String?,
-        targetStates: (json['targetStates'] as List?)?.map((e) => e as String).toList() ?? [],
-        targetLatitude: (json['targetLatitude'] as num?)?.toDouble(),
-        targetLongitude: (json['targetLongitude'] as num?)?.toDouble(),
-        targetRadiusKm: (json['targetRadiusKm'] as num?)?.toDouble(),
-        budgetInPaise: json['budgetInPaise'] as int,
-        status: campaignStatusFromJson(json['status'] as String),
-        startDate: json['startDate'] != null ? DateTime.parse(json['startDate'] as String) : null,
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        user: json['user'] != null ? CampaignAuthor.fromJson(json['user'] as Map<String, dynamic>) : null,
-      );
+    id: json['id'] as String,
+    objective: campaignObjectiveFromJson(json['objective'] as String),
+    title: json['title'] as String,
+    description: json['description'] as String,
+    imageUrl: json['imageUrl'] as String?,
+    ctaUrl: json['ctaUrl'] as String?,
+    targetType: campaignTargetTypeFromJson(json['targetType'] as String),
+    targetPincode: json['targetPincode'] as String?,
+    targetStates: (json['targetStates'] as List?)?.map((e) => e as String).toList() ?? [],
+    targetLatitude: (json['targetLatitude'] as num?)?.toDouble(),
+    targetLongitude: (json['targetLongitude'] as num?)?.toDouble(),
+    targetRadiusKm: (json['targetRadiusKm'] as num?)?.toDouble(),
+    budgetInPaise: json['budgetInPaise'] as int,
+    status: campaignStatusFromJson(json['status'] as String),
+    startDate: json['startDate'] != null ? DateTime.parse(json['startDate'] as String) : null,
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    user: json['user'] != null
+        ? CampaignAuthor.fromJson(json['user'] as Map<String, dynamic>)
+        : null,
+  );
 }

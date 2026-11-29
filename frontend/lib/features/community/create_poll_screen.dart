@@ -4,6 +4,8 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import 'poll_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreatePollScreen extends ConsumerStatefulWidget {
   const CreatePollScreen({super.key});
 
@@ -36,7 +38,7 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
         .where((t) => t.isNotEmpty)
         .toList();
     if (options.length < 2) {
-      setState(() => _error = 'Add at least 2 options.');
+      setState(() => _error = l10n.addAtLeast2Options);
       return;
     }
     setState(() {
@@ -44,11 +46,9 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
       _error = null;
     });
     try {
-      await ref.read(pollRepositoryProvider).create(
-            societyId,
-            question: _questionController.text.trim(),
-            options: options,
-          );
+      await ref
+          .read(pollRepositoryProvider)
+          .create(societyId, question: _questionController.text.trim(), options: options);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -69,7 +69,7 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New poll')),
+      appBar: AppBar(title: Text(context.l10n.newPoll)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -80,14 +80,14 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
               children: [
                 TextField(
                   controller: _questionController,
-                  decoration: const InputDecoration(
-                    labelText: 'Question',
-                    hintText: 'Any cricket this Sunday?',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.question,
+                    hintText: context.l10n.anyCricketThisSunday,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 16),
-                Text('Options', style: Theme.of(context).textTheme.titleSmall),
+                Text(context.l10n.options, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: 8),
                 for (var i = 0; i < _optionControllers.length; i++)
                   Padding(
@@ -98,7 +98,7 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
                           child: TextField(
                             controller: _optionControllers[i],
                             decoration: InputDecoration(
-                              labelText: 'Option ${i + 1}',
+                              labelText: context.l10n.option(i + 1),
                               border: const OutlineInputBorder(),
                             ),
                           ),
@@ -116,7 +116,7 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
                   child: TextButton.icon(
                     onPressed: _addOption,
                     icon: const Icon(Icons.add),
-                    label: const Text('Add option'),
+                    label: Text(context.l10n.addOption),
                   ),
                 ),
                 if (_error != null) ...[
@@ -132,7 +132,7 @@ class _CreatePollScreenState extends ConsumerState<CreatePollScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Create poll'),
+                      : Text(context.l10n.createPoll),
                 ),
               ],
             ),

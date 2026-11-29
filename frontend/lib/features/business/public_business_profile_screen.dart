@@ -10,6 +10,8 @@ import '../../models/follow.dart';
 import '../follows/follows_repository.dart';
 import 'business_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Read-only storefront a customer sees - business info, catalog, and a
 /// follow button (following is what makes them a broadcast recipient).
 class PublicBusinessProfileScreen extends ConsumerStatefulWidget {
@@ -94,7 +96,12 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
             if (item.imageUrls.isNotEmpty)
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.network(item.imageUrls.first, height: 200, fit: BoxFit.cover, width: double.infinity),
+                child: Image.network(
+                  item.imageUrls.first,
+                  height: 200,
+                  fit: BoxFit.cover,
+                  width: double.infinity,
+                ),
               ),
             const SizedBox(height: 12),
             Text(item.name, style: Theme.of(context).textTheme.titleLarge),
@@ -102,13 +109,12 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
               const SizedBox(height: 4),
               Text('₹${item.price}', style: const TextStyle(fontWeight: FontWeight.w600)),
             ],
-            if (item.description != null) ...[
-              const SizedBox(height: 8),
-              Text(item.description!),
-            ],
+            if (item.description != null) ...[const SizedBox(height: 8), Text(item.description!)],
             const SizedBox(height: 8),
-            Text(item.inStock ? 'In stock' : 'Out of stock',
-                style: TextStyle(color: item.inStock ? Colors.green : Colors.red)),
+            Text(
+              item.inStock ? context.l10n.inStock : context.l10n.outOfStock,
+              style: TextStyle(color: item.inStock ? Colors.green : Colors.red),
+            ),
           ],
         ),
       ),
@@ -118,13 +124,13 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_profile?.businessName ?? 'Business')),
+      appBar: AppBar(title: Text(_profile?.businessName ?? context.l10n.business)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : _buildBody(context),
+            ? Center(child: Text(_error!))
+            : _buildBody(context),
       ),
     );
   }
@@ -174,26 +180,27 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
                 child: stats.isFollowing == true
                     ? OutlinedButton(
                         onPressed: _acting ? null : _toggleFollow,
-                        child: const Text('Following'),
+                        child: Text(context.l10n.following),
                       )
                     : FilledButton(
                         onPressed: _acting ? null : _toggleFollow,
-                        child: const Text('Follow for offers'),
+                        child: Text(context.l10n.followForOffers),
                       ),
               ),
               const SizedBox(width: 12),
               IconButton.filled(
                 icon: const Icon(Icons.chat_bubble_outline),
-                tooltip: 'Message',
-                onPressed: () => context.push('/home/messages/${widget.userId}', extra: profile.businessName),
+                tooltip: context.l10n.message,
+                onPressed: () =>
+                    context.push('/home/messages/${widget.userId}', extra: profile.businessName),
               ),
             ],
           ),
         const Divider(height: 32),
-        Text('Catalog', style: Theme.of(context).textTheme.titleMedium),
+        Text(context.l10n.catalog, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         if (_items.isEmpty)
-          const Text('No items listed yet.')
+          Text(context.l10n.noItemsListedYet)
         else
           GridView.builder(
             shrinkWrap: true,
@@ -217,8 +224,15 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
                     children: [
                       Expanded(
                         child: item.imageUrls.isNotEmpty
-                            ? Image.network(item.imageUrls.first, fit: BoxFit.cover, width: double.infinity)
-                            : Container(color: Colors.black12, child: const Icon(Icons.inventory_2_outlined)),
+                            ? Image.network(
+                                item.imageUrls.first,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                              )
+                            : Container(
+                                color: Colors.black12,
+                                child: const Icon(Icons.inventory_2_outlined),
+                              ),
                       ),
                       Padding(
                         padding: const EdgeInsets.all(8),
@@ -227,7 +241,10 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
                           children: [
                             Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
                             if (item.price != null)
-                              Text('₹${item.price}', style: const TextStyle(fontWeight: FontWeight.w600)),
+                              Text(
+                                '₹${item.price}',
+                                style: const TextStyle(fontWeight: FontWeight.w600),
+                              ),
                           ],
                         ),
                       ),

@@ -7,6 +7,8 @@ import 'events_list_screen.dart';
 import 'polls_list_screen.dart';
 import 'posts_list_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CommunityHomeScreen extends ConsumerWidget {
   const CommunityHomeScreen({super.key});
 
@@ -18,20 +20,20 @@ class CommunityHomeScreen extends ConsumerWidget {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Community'),
+          title: Text(context.l10n.pillarCommunityTitle),
           actions: [
             if (societyId != null)
               IconButton(
                 icon: const Icon(Icons.auto_awesome),
-                tooltip: 'Ask the community',
+                tooltip: context.l10n.askTheCommunity,
                 onPressed: () => context.push('/home/society/community/ask', extra: societyId),
               ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Feed'),
-              Tab(text: 'Polls'),
-              Tab(text: 'Events'),
+              Tab(text: context.l10n.feed),
+              Tab(text: context.l10n.polls),
+              Tab(text: context.l10n.events),
             ],
           ),
         ),
@@ -40,11 +42,7 @@ class CommunityHomeScreen extends ConsumerWidget {
             if (societyId != null) _CommunitySummaryBanner(societyId: societyId),
             const Expanded(
               child: TabBarView(
-                children: [
-                  PostsListScreen(),
-                  PollsListScreen(),
-                  EventsListScreen(),
-                ],
+                children: [PostsListScreen(), PollsListScreen(), EventsListScreen()],
               ),
             ),
           ],
@@ -94,7 +92,7 @@ class _CommunitySummaryBannerState extends ConsumerState<_CommunitySummaryBanner
         children: [
           ListTile(
             leading: const Icon(Icons.auto_awesome),
-            title: const Text("Today's community summary"),
+            title: Text(context.l10n.todaySCommunitySummary),
             trailing: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
             onTap: _toggle,
           ),

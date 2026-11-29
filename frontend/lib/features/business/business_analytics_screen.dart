@@ -6,6 +6,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/business.dart';
 import 'business_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class BusinessAnalyticsScreen extends ConsumerStatefulWidget {
   const BusinessAnalyticsScreen({super.key});
 
@@ -43,30 +45,30 @@ class _BusinessAnalyticsScreenState extends ConsumerState<BusinessAnalyticsScree
   Widget build(BuildContext context) {
     final a = _analytics;
     return Scaffold(
-      appBar: AppBar(title: const Text('Analytics')),
+      appBar: AppBar(title: Text(context.l10n.analytics)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: GridView.count(
-                      padding: const EdgeInsets.all(16),
-                      crossAxisCount: 2,
-                      mainAxisSpacing: 12,
-                      crossAxisSpacing: 12,
-                      childAspectRatio: 1.3,
-                      children: [
-                        _StatCard(label: 'Profile views', value: a!.profileViews),
-                        _StatCard(label: 'Followers', value: a.followerCount),
-                        _StatCard(label: 'Catalog items', value: a.catalogItemCount),
-                        _StatCard(label: 'Catalog views', value: a.totalCatalogViews),
-                        _StatCard(label: 'Broadcasts sent', value: a.broadcastsSent),
-                        _StatCard(label: 'Total reach', value: a.totalBroadcastReach),
-                      ],
-                    ),
-                  ),
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: GridView.count(
+                  padding: const EdgeInsets.all(16),
+                  crossAxisCount: 2,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 1.3,
+                  children: [
+                    _StatCard(label: context.l10n.profileViews, value: a!.profileViews),
+                    _StatCard(label: context.l10n.followers, value: a.followerCount),
+                    _StatCard(label: context.l10n.catalogItems, value: a.catalogItemCount),
+                    _StatCard(label: context.l10n.catalogViews, value: a.totalCatalogViews),
+                    _StatCard(label: context.l10n.broadcastsSent, value: a.broadcastsSent),
+                    _StatCard(label: context.l10n.totalReach, value: a.totalBroadcastReach),
+                  ],
+                ),
+              ),
       ),
     );
   }
@@ -89,10 +91,9 @@ class _StatCard extends StatelessWidget {
           children: [
             Text(
               '$value',
-              style: Theme.of(context)
-                  .textTheme
-                  .headlineMedium
-                  ?.copyWith(fontWeight: FontWeight.w700, color: nikatNavy),
+              style: Theme.of(
+                context,
+              ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700, color: nikatNavy),
             ),
             const SizedBox(height: 4),
             Text(label, style: const TextStyle(color: Colors.black54)),

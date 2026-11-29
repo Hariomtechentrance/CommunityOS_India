@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import 'area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Public "who reacted" list for an area post - same shape as
 /// ReelLikesSheet. Optionally narrowed to a single emoji by the caller.
 class AreaPostReactorsSheet extends ConsumerStatefulWidget {
@@ -54,7 +56,7 @@ class _AreaPostReactorsSheetState extends ConsumerState<AreaPostReactorsSheet> {
               child: Text(
                 widget.emoji != null
                     ? '${widget.emoji} (${_reactors.length})'
-                    : 'Reactions (${_reactors.length})',
+                    : context.l10n.reactions(_reactors.length),
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
@@ -62,23 +64,23 @@ class _AreaPostReactorsSheetState extends ConsumerState<AreaPostReactorsSheet> {
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : _reactors.isEmpty
-                          ? const Center(child: Text('No reactions yet.'))
-                          : ListView.builder(
-                              itemCount: _reactors.length,
-                              itemBuilder: (context, index) {
-                                final reactor = _reactors[index];
-                                return ListTile(
-                                  leading: UserAvatar(avatarUrl: reactor.avatarUrl),
-                                  title: Text(reactor.name ?? 'Someone'),
-                                  onTap: () {
-                                    Navigator.of(context).pop();
-                                    context.push('/home/users/${reactor.id}');
-                                  },
-                                );
-                              },
-                            ),
+                  ? Center(child: Text(_error!))
+                  : _reactors.isEmpty
+                  ? Center(child: Text(context.l10n.noReactionsYet))
+                  : ListView.builder(
+                      itemCount: _reactors.length,
+                      itemBuilder: (context, index) {
+                        final reactor = _reactors[index];
+                        return ListTile(
+                          leading: UserAvatar(avatarUrl: reactor.avatarUrl),
+                          title: Text(reactor.name ?? context.l10n.someone),
+                          onTap: () {
+                            Navigator.of(context).pop();
+                            context.push('/home/users/${reactor.id}');
+                          },
+                        );
+                      },
+                    ),
             ),
           ],
         ),

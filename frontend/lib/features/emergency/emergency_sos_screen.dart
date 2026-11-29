@@ -7,6 +7,8 @@ import '../../models/area_post.dart';
 import '../area/area_repository.dart';
 import '../users/user_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Focused, minimal-friction emergency posting flow - not the generic New
 /// Post form. Alerts everyone in the same pincode in real time the moment
 /// this is submitted (see EmergencyAlertService on the backend).
@@ -61,7 +63,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
 
   Future<void> _submit() async {
     if (_area == null || _area!.isEmpty) {
-      setState(() => _error = 'We need an area/locality to alert people nearby.');
+      setState(() => _error = l10n.weNeedAnAreaLocalityTo);
       return;
     }
     setState(() {
@@ -69,7 +71,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
       _error = null;
     });
     try {
-      await ref.read(areaRepositoryProvider).create(
+      await ref
+          .read(areaRepositoryProvider)
+          .create(
             area: _area!,
             kind: AreaPostKind.emergencySos,
             title: '${emergencyCategoryLabel(_category)} - urgent help needed',
@@ -96,7 +100,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Emergency SOS'),
+        title: Text(context.l10n.pillarEmergencyTitle),
         backgroundColor: Colors.red.shade700,
         foregroundColor: Colors.white,
       ),
@@ -109,19 +113,17 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
-                  children: const [
+                  children: [
                     Icon(Icons.emergency, color: Colors.red, size: 32),
                     SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'This instantly alerts everyone nearby (same pincode) with a '
-                        'real-time alert and a push notification.',
-                      ),
-                    ),
+                    Expanded(child: Text(context.l10n.thisInstantlyAlertsEveryoneNearbySame)),
                   ],
                 ),
                 const SizedBox(height: 20),
-                Text('What kind of emergency?', style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  context.l10n.whatKindOfEmergency,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -140,9 +142,9 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
                 TextField(
                   controller: _descriptionController,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Details (optional)',
-                    hintText: 'Where exactly, what happened, what help is needed',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.detailsOptional,
+                    hintText: context.l10n.whereExactlyWhatHappenedWhatHelp,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -152,8 +154,8 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
                     Expanded(
                       child: Text(
                         _area == null || _area!.isEmpty
-                            ? 'No area set'
-                            : 'Alerting: $_area',
+                            ? context.l10n.noAreaSet
+                            : context.l10n.alerting('$_area'),
                         style: Theme.of(context).textTheme.bodyMedium,
                       ),
                     ),
@@ -166,7 +168,7 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(Icons.my_location, size: 18),
-                      label: const Text('Use current location'),
+                      label: Text(context.l10n.useCurrentLocation),
                     ),
                   ],
                 ),
@@ -187,8 +189,8 @@ class _EmergencySosScreenState extends ConsumerState<EmergencySosScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                         )
-                      : const Text(
-                          'SEND EMERGENCY ALERT',
+                      : Text(
+                          context.l10n.sendEmergencyAlert,
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                         ),
                 ),

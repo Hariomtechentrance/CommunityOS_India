@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../models/campaign.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Renders an active [Campaign] inline in the area feed, styled to stand
 /// out just enough to be clearly labeled "Sponsored" without looking like
 /// a native post.
@@ -43,7 +45,7 @@ class SponsoredPostCard extends StatelessWidget {
                   Icon(Icons.campaign_outlined, size: 16, color: theme.colorScheme.tertiary),
                   const SizedBox(width: 6),
                   Text(
-                    'Sponsored',
+                    context.l10n.sponsored,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: theme.colorScheme.tertiary,
                       fontWeight: FontWeight.w600,
@@ -79,7 +81,7 @@ class SponsoredPostCard extends StatelessWidget {
                   child: TextButton.icon(
                     onPressed: _open,
                     icon: const Icon(Icons.arrow_outward, size: 16),
-                    label: const Text('Learn more'),
+                    label: Text(context.l10n.learnMore),
                   ),
                 ),
               ],

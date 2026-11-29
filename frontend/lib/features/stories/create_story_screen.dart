@@ -16,6 +16,8 @@ import '../../models/story.dart';
 import 'story_repository.dart';
 import 'story_sticker_editor.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// "Share to story" flow - pick a photo or video, optionally add emoji/text
 /// stickers (photo only - baked into the pixels) and/or a recorded voice
 /// note (also photo only - video already has its own audio track), preview,
@@ -85,7 +87,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       await controller.dispose();
       if (!mounted) return;
       setState(() {
-        _error = 'Story videos are limited to ${_maxStoryVideoDuration.inSeconds} seconds.';
+        _error = l10n.storyVideosAreLimitedToSeconds(_maxStoryVideoDuration.inSeconds);
         _videoController = null;
       });
       return;
@@ -106,9 +108,9 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
 
   Future<void> _openStickerEditor() async {
     if (_image == null) return;
-    final bytes = await Navigator.of(context).push<Uint8List?>(
-      MaterialPageRoute(builder: (_) => StoryStickerEditor(image: _image!)),
-    );
+    final bytes = await Navigator.of(
+      context,
+    ).push<Uint8List?>(MaterialPageRoute(builder: (_) => StoryStickerEditor(image: _image!)));
     if (bytes != null) setState(() => _stickeredBytes = bytes);
   }
 
@@ -122,7 +124,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       return;
     }
     if (!await _recorder.hasPermission()) {
-      setState(() => _error = 'Microphone permission is needed to record a voice note.');
+      setState(() => _error = l10n.microphonePermissionIsNeededToRecord);
       return;
     }
     await _recorder.start(voiceNoteRecordConfig, path: 'voice-note.m4a');
@@ -166,17 +168,11 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       String? audioUrl;
       if (_image != null && _audioPath != null) {
         final bytes = await XFile(_audioPath!).readAsBytes();
-        audioUrl = await upload.uploadAudio(
-          bytes,
-          'voice-note.m4a',
-          purpose: MediaPurpose.story,
-        );
+        audioUrl = await upload.uploadAudio(bytes, 'voice-note.m4a', purpose: MediaPurpose.story);
       }
-      await ref.read(storyRepositoryProvider).create(
-            mediaUrl: mediaUrl,
-            mediaType: mediaType,
-            audioUrl: audioUrl,
-          );
+      await ref
+          .read(storyRepositoryProvider)
+          .create(mediaUrl: mediaUrl, mediaType: mediaType, audioUrl: audioUrl);
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -207,7 +203,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('New story'),
+        title: Text(context.l10n.newStory),
       ),
       body: Column(
         children: [
@@ -215,23 +211,23 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
             child: Center(
               child: _image != null
                   ? (_stickeredBytes != null
-                      ? Image.memory(_stickeredBytes!, fit: BoxFit.contain)
-                      : (kIsWeb
-                          ? Image.network(_image!.path, fit: BoxFit.contain)
-                          : Image.file(File(_image!.path), fit: BoxFit.contain)))
+                        ? Image.memory(_stickeredBytes!, fit: BoxFit.contain)
+                        : (kIsWeb
+                              ? Image.network(_image!.path, fit: BoxFit.contain)
+                              : Image.file(File(_image!.path), fit: BoxFit.contain)))
                   : _videoController != null && _videoController!.value.isInitialized
-                      ? AspectRatio(
-                          aspectRatio: _videoController!.value.aspectRatio,
-                          child: VideoPlayer(_videoController!),
-                        )
-                      : const Icon(Icons.add_photo_alternate, color: Colors.white54, size: 80),
+                  ? AspectRatio(
+                      aspectRatio: _videoController!.value.aspectRatio,
+                      child: VideoPlayer(_videoController!),
+                    )
+                  : const Icon(Icons.add_photo_alternate, color: Colors.white54, size: 80),
             ),
           ),
           if (_video != null)
-            const Padding(
+            Padding(
               padding: EdgeInsets.symmetric(horizontal: 16),
               child: Text(
-                'Stickers and voice notes aren\'t supported on video stories yet.',
+                context.l10n.stickersAndVoiceNotesArenT,
                 style: TextStyle(color: Colors.white54, fontSize: 12),
               ),
             ),
@@ -244,14 +240,16 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
                     style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                     onPressed: _openStickerEditor,
                     icon: const Icon(Icons.emoji_emotions_outlined),
-                    label: const Text('Stickers'),
+                    label: Text(context.l10n.stickers),
                   ),
                   const SizedBox(width: 12),
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                     onPressed: _toggleRecording,
                     icon: Icon(_recording ? Icons.stop_circle : Icons.mic),
-                    label: Text(_recording ? 'Stop recording' : 'Add voice note'),
+                    label: Text(
+                      _recording ? context.l10n.stopRecording : context.l10n.addVoiceNote,
+                    ),
                   ),
                   if (_audioPath != null) ...[
                     const SizedBox(width: 12),
@@ -282,7 +280,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
                       style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                       onPressed: _pickImage,
                       icon: const Icon(Icons.photo),
-                      label: const Text('Photo'),
+                      label: Text(context.l10n.photo),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -291,7 +289,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
                       style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                       onPressed: _pickVideo,
                       icon: const Icon(Icons.videocam),
-                      label: const Text('Video'),
+                      label: Text(context.l10n.video),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -304,7 +302,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
                               fraction: _uploadFraction,
                               compact: true,
                             )
-                          : const Text('Share'),
+                          : Text(context.l10n.actionShare),
                     ),
                   ),
                 ],

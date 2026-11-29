@@ -6,6 +6,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import 'blocks_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class BlockedAccountsScreen extends ConsumerStatefulWidget {
   const BlockedAccountsScreen({super.key});
 
@@ -63,58 +65,58 @@ class _BlockedAccountsScreenState extends ConsumerState<BlockedAccountsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Blocked accounts')),
+      appBar: AppBar(title: Text(context.l10n.blockedAccounts)),
       body: MaxWidthBox(
         child: RefreshIndicator(
           onRefresh: () => _load(),
           child: _loading && _users.isEmpty
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(child: Text(_error!))
-                  : _users.isEmpty
-                      ? ListView(
-                          children: const [
-                            Padding(
-                              padding: EdgeInsets.all(24),
-                              child: Text("You haven't blocked anyone."),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          itemCount: _users.length + (_hasMore ? 1 : 0),
-                          itemBuilder: (context, index) {
-                            if (index == _users.length) {
-                              return Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Center(
-                                  child: _loading
-                                      ? const CircularProgressIndicator()
-                                      : OutlinedButton(
-                                          onPressed: () => _load(append: true),
-                                          child: const Text('Load more'),
-                                        ),
+              ? Center(child: Text(_error!))
+              : _users.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.youHavenTBlockedAnyone),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _users.length + (_hasMore ? 1 : 0),
+                  itemBuilder: (context, index) {
+                    if (index == _users.length) {
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Center(
+                          child: _loading
+                              ? const CircularProgressIndicator()
+                              : OutlinedButton(
+                                  onPressed: () => _load(append: true),
+                                  child: Text(context.l10n.loadMore),
                                 ),
-                              );
-                            }
-                            final user = _users[index];
-                            final isUnblocking = _unblocking.contains(user.id);
-                            return ListTile(
-                              leading: UserAvatar(avatarUrl: user.avatarUrl),
-                              title: Text(user.name ?? 'Someone'),
-                              subtitle: user.area != null ? Text(user.area!) : null,
-                              trailing: OutlinedButton(
-                                onPressed: isUnblocking ? null : () => _unblock(user),
-                                child: isUnblocking
-                                    ? const SizedBox(
-                                        width: 16,
-                                        height: 16,
-                                        child: CircularProgressIndicator(strokeWidth: 2),
-                                      )
-                                    : const Text('Unblock'),
-                              ),
-                            );
-                          },
                         ),
+                      );
+                    }
+                    final user = _users[index];
+                    final isUnblocking = _unblocking.contains(user.id);
+                    return ListTile(
+                      leading: UserAvatar(avatarUrl: user.avatarUrl),
+                      title: Text(user.name ?? context.l10n.someone),
+                      subtitle: user.area != null ? Text(user.area!) : null,
+                      trailing: OutlinedButton(
+                        onPressed: isUnblocking ? null : () => _unblock(user),
+                        child: isUnblocking
+                            ? const SizedBox(
+                                width: 16,
+                                height: 16,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Text(context.l10n.unblock),
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

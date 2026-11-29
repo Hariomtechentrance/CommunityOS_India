@@ -7,6 +7,8 @@ import '../../core/session/session_controller.dart';
 import '../../core/theme.dart';
 import '../auth/google_auth.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// True while nobody is signed in - the app is showing read-only guest
 /// content (see GuestHomeScreen).
 bool isGuest(WidgetRef ref) =>
@@ -76,12 +78,11 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Join NIKAT',
+              context.l10n.joinNikat,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
             ),
             const SizedBox(height: 6),
             Text(
@@ -95,7 +96,7 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
               FilledButton(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                 onPressed: _openLoginScreen,
-                child: const Text('Sign in'),
+                child: Text(context.l10n.signIn),
               )
             else
               FilledButton.icon(
@@ -111,11 +112,11 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
                         child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                       )
                     : const GoogleMark(),
-                label: const Text('Continue with Google', style: TextStyle(fontSize: 16)),
+                label: Text(context.l10n.continueWithGoogle, style: TextStyle(fontSize: 16)),
               ),
             TextButton(
               onPressed: _loading ? null : _openLoginScreen,
-              child: const Text('Use phone number instead'),
+              child: Text(context.l10n.usePhoneNumberInstead),
             ),
             if (_error != null)
               Text(

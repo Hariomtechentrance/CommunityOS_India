@@ -1,15 +1,14 @@
 {
   "@@locale": "en",
-
   "appName": "NIKAT",
-  "@appName": {"description": "App name, shown on the landing screen and app bar"},
-
+  "@appName": {
+    "description": "App name, shown on the landing screen and app bar"
+  },
   "landingTagline": "The Operating System for Every Indian Locality",
   "landingDescription": "One verified digital space for every apartment, society, colony, and locality in India - replacing WhatsApp groups, paper notices, and phone calls with a single AI-powered community platform.",
   "getStarted": "Get started",
   "signIn": "Sign in",
   "login": "Login",
-
   "phoneNumberLabel": "Phone number",
   "enterPhoneToContinue": "Enter your phone number to continue",
   "sendOtp": "Send OTP",
@@ -18,13 +17,11 @@
   "verify": "Verify",
   "didntReceiveCodeResend": "Didn't receive the code? Resend",
   "cancelBackToMainPage": "Cancel and go back to main page",
-
   "navHome": "Home",
   "navExplore": "Explore",
   "navReels": "Reels",
   "navChats": "Chats",
   "navProfile": "Profile",
-
   "actionSave": "Save",
   "actionCancel": "Cancel",
   "actionContinue": "Continue",
@@ -33,68 +30,2904 @@
   "actionSubmit": "Submit",
   "actionShare": "Share",
   "actionComment": "Comment",
-
   "language": "Language",
   "chooseLanguage": "Choose your language",
+  "languageFollowDevice": "Phone's language",
+  "@languageFollowDevice": {
+    "description": "Language picker option: follow the device language setting"
+  },
   "languageEnglish": "English",
   "languageHindi": "हिंदी (Hindi)",
-
   "pillarsHeadline": "Everything your locality needs, in one app",
   "pillarsSubheadline": "A growing set of modules built for Indian communities.",
   "badgeLive": "Live",
   "badgeComingSoon": "Coming soon",
-
   "pillarSocietyTitle": "Society Management",
   "pillarSocietyDesc": "Notices, complaints, and verified membership approval for your society.",
   "pillarSocietyFeature1": "Notices & announcements",
   "pillarSocietyFeature2": "Complaint tracking",
   "pillarSocietyFeature3": "Member approval workflow",
-
   "pillarCommunityTitle": "Community",
   "pillarCommunityDesc": "Posts, questions, recommendations, polls, events, lost & found.",
   "pillarCommunityFeature1": "Posts & discussions",
   "pillarCommunityFeature2": "Polls & events",
   "pillarCommunityFeature3": "Lost & found",
-
   "pillarMarketplaceTitle": "Hyperlocal Marketplace",
   "pillarMarketplaceDesc": "Buy, sell, rent, donate and exchange within your locality.",
   "pillarMarketplaceFeature1": "Buy & sell",
   "pillarMarketplaceFeature2": "Rent & donate",
   "pillarMarketplaceFeature3": "Second-hand goods",
-
   "pillarCommerceTitle": "Local Commerce",
   "pillarCommerceDesc": "Every local business gets a page - residents book directly.",
   "pillarCommerceFeature1": "Business directory",
   "pillarCommerceFeature2": "Direct booking",
   "pillarCommerceFeature3": "Ratings & reviews",
-
   "pillarAiTitle": "AI Assistant",
   "pillarAiDesc": "Ask instead of searching - \"Find me a trusted plumber.\"",
   "pillarAiFeature1": "Natural-language search",
   "pillarAiFeature2": "Trusted recommendations",
   "pillarAiFeature3": "Availability lookup",
-
   "pillarFestivalTitle": "Festival Module",
   "pillarFestivalDesc": "Digitize festival donations, volunteering, and schedules.",
   "pillarFestivalFeature1": "Donation tracking",
   "pillarFestivalFeature2": "Volunteer sign-up",
   "pillarFestivalFeature3": "Event schedules",
-
   "pillarEmergencyTitle": "Emergency SOS",
   "pillarEmergencyDesc": "One button to alert family, neighbors, and security.",
   "pillarEmergencyFeature1": "One-tap SOS",
   "pillarEmergencyFeature2": "Neighbor alerts",
   "pillarEmergencyFeature3": "Security notification",
-
   "pillarHelpTitle": "Domestic Help",
   "pillarHelpDesc": "Find trusted cooks, drivers, maids, and more.",
   "pillarHelpFeature1": "Verified helpers",
   "pillarHelpFeature2": "Availability status",
   "pillarHelpFeature3": "Direct contact",
-
   "pillarJobsTitle": "Local Jobs",
   "pillarJobsDesc": "Hire and get hired within your locality.",
   "pillarJobsFeature1": "Post a need",
   "pillarJobsFeature2": "Local hiring",
-  "pillarJobsFeature3": "Quick responses"
+  "pillarJobsFeature3": "Quick responses",
+  "somethingWentWrong": "Something went wrong",
+  "@somethingWentWrong": {
+    "description": "UI text in lib/core/api_client.dart"
+  },
+  "ourAiDetectorThinksThisText": "Our AI detector thinks this text may be AI-generated. This is an automated guess, not a verified fact.",
+  "@ourAiDetectorThinksThisText": {
+    "description": "UI text in lib/core/widgets/ai_generated_badge.dart"
+  },
+  "possiblyAiWritten2": "Possibly AI-written",
+  "@possiblyAiWritten2": {
+    "description": "UI text in lib/core/widgets/ai_generated_badge.dart"
+  },
+  "speakToType": "Speak to type",
+  "@speakToType": {
+    "description": "UI text in lib/core/widgets/dictation_button.dart"
+  },
+  "speechRecognitionUnavailable": "Speech recognition unavailable",
+  "@speechRecognitionUnavailable": {
+    "description": "UI text in lib/core/widgets/dictation_button.dart"
+  },
+  "compressingVideo": "Compressing video… {percent}%",
+  "@compressingVideo": {
+    "description": "UI text in lib/core/widgets/upload_progress_label.dart",
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "uploading": "Uploading… {percent}%",
+  "@uploading": {
+    "description": "UI text in lib/core/widgets/upload_progress_label.dart",
+    "placeholders": {
+      "percent": {
+        "type": "Object"
+      }
+    }
+  },
+  "titleAndDescriptionAreRequired": "Title and description are required.",
+  "@titleAndDescriptionAreRequired": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "headline": "Headline",
+  "@headline": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "description": "Description",
+  "@description": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "pincode": "Pincode",
+  "@pincode": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "km": "{value} km",
+  "@km": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "thisAdWillBeShownTo": "This ad will be shown to users across India.",
+  "@thisAdWillBeShownTo": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "budget": "Budget",
+  "@budget": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "totalBudget": "Total budget (₹)",
+  "@totalBudget": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "minimum100PaidOnceViaRazorpay": "Minimum ₹100. Paid once via Razorpay before the campaign goes live.",
+  "@minimum100PaidOnceViaRazorpay": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "continueToPayment": "Continue to payment",
+  "@continueToPayment": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "myAdCampaigns": "My ad campaigns",
+  "@myAdCampaigns": {
+    "description": "UI text in lib/features/ads/my_campaigns_screen.dart"
+  },
+  "newCampaign": "New campaign",
+  "@newCampaign": {
+    "description": "UI text in lib/features/ads/my_campaigns_screen.dart"
+  },
+  "budget2": "{value} · ₹{value2} budget",
+  "@budget2": {
+    "description": "UI text in lib/features/ads/my_campaigns_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      }
+    }
+  },
+  "completePayment": "Complete payment",
+  "@completePayment": {
+    "description": "UI text in lib/features/ads/my_campaigns_screen.dart"
+  },
+  "sponsored": "Sponsored",
+  "@sponsored": {
+    "description": "UI text in lib/features/ads/sponsored_post_card.dart"
+  },
+  "learnMore": "Learn more",
+  "@learnMore": {
+    "description": "UI text in lib/features/ads/sponsored_post_card.dart"
+  },
+  "askTheCommunity": "Ask the community",
+  "@askTheCommunity": {
+    "description": "UI text in lib/features/ai/community_assistant_screen.dart"
+  },
+  "askAnythingAboutThisCommunityS": "Ask anything about this community's recent notices, events, and posts - e.g. \"Any meetups this week?\"",
+  "@askAnythingAboutThisCommunityS": {
+    "description": "UI text in lib/features/ai/community_assistant_screen.dart"
+  },
+  "askAQuestion": "Ask a question...",
+  "@askAQuestion": {
+    "description": "UI text in lib/features/ai/community_assistant_screen.dart"
+  },
+  "translateTo": "Translate to",
+  "@translateTo": {
+    "description": "UI text in lib/features/ai/translate_sheet.dart"
+  },
+  "close": "Close",
+  "@close": {
+    "description": "UI text in lib/features/ai/translate_sheet.dart"
+  },
+  "post": "Post",
+  "@post": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "saved": "Saved",
+  "@saved": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "translate": "Translate",
+  "@translate": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "report": "Report",
+  "@report": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "activity": "Activity",
+  "@activity": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "time": "Time",
+  "@time": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "lookingFor": "Looking for",
+  "@lookingFor": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "someone": "Someone",
+  "@someone": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "reacted": "Reacted",
+  "@reacted": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "react": "React",
+  "@react": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "seeWhoReacted": "See who reacted",
+  "@seeWhoReacted": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "peopleWhoCanHelp": "People who can help ({interestCount})",
+  "@peopleWhoCanHelp": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart",
+    "placeholders": {
+      "interestCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "interested": "Interested ({interestCount})",
+  "@interested": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart",
+    "placeholders": {
+      "interestCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "noOneHasOfferedToHelp": "No one has offered to help yet.",
+  "@noOneHasOfferedToHelp": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "noOneYetCheckBackSoon": "No one yet - check back soon.",
+  "@noOneYetCheckBackSoon": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "comments": "Comments ({value})",
+  "@comments": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noCommentsYet": "No comments yet.",
+  "@noCommentsYet": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "addAComment": "Add a comment...",
+  "@addAComment": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "voiceNote": "Voice note",
+  "@voiceNote": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "reactions": "Reactions ({value})",
+  "@reactions": {
+    "description": "UI text in lib/features/area/area_post_reactors_sheet.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noReactionsYet": "No reactions yet.",
+  "@noReactionsYet": {
+    "description": "UI text in lib/features/area/area_post_reactors_sheet.dart"
+  },
+  "choosePhoto": "Choose photo",
+  "@choosePhoto": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "generateAvatar": "Generate avatar",
+  "@generateAvatar": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "professionalProfile": "Professional profile",
+  "@professionalProfile": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "softwareDeveloper": "Software Developer",
+  "@softwareDeveloper": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "skillsCommaSeparated": "Skills (comma-separated)",
+  "@skillsCommaSeparated": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "reactFlutterNodeJs": "React, Flutter, Node.js",
+  "@reactFlutterNodeJs": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "availableForCommaSeparated": "Available for (comma-separated)",
+  "@availableForCommaSeparated": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "freelanceJobsCollaboration": "Freelance, Jobs, Collaboration",
+  "@freelanceJobsCollaboration": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "myProfile": "My profile",
+  "@myProfile": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "savedPosts": "Saved posts",
+  "@savedPosts": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "adCampaigns": "Ad campaigns",
+  "@adCampaigns": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "editAddressArea": "Edit address / area",
+  "@editAddressArea": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "newPost": "New post",
+  "@newPost": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "you": "You",
+  "@you": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "shareMyProfile": "Share my profile",
+  "@shareMyProfile": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "editSkillsAvailability": "Edit skills / availability",
+  "@editSkillsAvailability": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "neighbours": "Neighbours ({value})",
+  "@neighbours": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noOneElseHasJoinedThis": "No one else has joined this area yet.",
+  "@noOneElseHasJoinedThis": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "myPosts": "My posts ({value})",
+  "@myPosts": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "youHavenTPostedAnythingYet": "You haven't posted anything yet.",
+  "@youHavenTPostedAnythingYet": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart"
+  },
+  "microphonePermissionIsNeededToRecord": "Microphone permission is needed to record a voice note.",
+  "@microphonePermissionIsNeededToRecord": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "title": "Title",
+  "@title": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "details": "Details",
+  "@details": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "locationOptional": "Location (optional)",
+  "@locationOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "nearSatpurMidcSignal": "Near Satpur MIDC signal",
+  "@nearSatpurMidcSignal": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "badminton": "Badminton",
+  "@badminton": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "timeOptional": "Time (optional)",
+  "@timeOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "text600Pm700Pm": "6:00 PM - 7:00 PM",
+  "@text600Pm700Pm": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "partnersNeeded": "Partners needed",
+  "@partnersNeeded": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "serviceNeeded": "Service needed",
+  "@serviceNeeded": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "maidDriverHousekeeping": "Maid / Driver / Housekeeping",
+  "@maidDriverHousekeeping": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "businessCategoryOptional": "Business category (optional)",
+  "@businessCategoryOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "restaurantClinicGrocery": "Restaurant / Clinic / Grocery",
+  "@restaurantClinicGrocery": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "ongoingOfferOptional": "Ongoing offer (optional)",
+  "@ongoingOfferOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "text20OffThisWeek": "20% off this week",
+  "@text20OffThisWeek": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "businessHoursOptional": "Business hours (optional)",
+  "@businessHoursOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "text8Am10Pm": "8 AM - 10 PM",
+  "@text8Am10Pm": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "visibleTo": "Visible to",
+  "@visibleTo": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "visibleToAnyoneWithinKm": "Visible to anyone within {value} km",
+  "@visibleToAnyoneWithinKm": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "youHavenTSavedAPincode": "You haven't saved a pincode yet, so this will behave like \"Nearby\" until you add one in My Profile.",
+  "@youHavenTSavedAPincode": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "visibleToEveryUserAcrossIndia": "Visible to every user across India, not just your area.",
+  "@visibleToEveryUserAcrossIndia": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "attachMediaOptional": "Attach media (optional)",
+  "@attachMediaOptional": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "addPhotos": "Add photos",
+  "@addPhotos": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "photoSSelected": "{value} photo(s) selected",
+  "@photoSSelected": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "addVideo": "Add video",
+  "@addVideo": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "removeVideo": "Remove video",
+  "@removeVideo": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "stopRecording": "Stop recording",
+  "@stopRecording": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "recordVoiceNote": "Record voice note",
+  "@recordVoiceNote": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "trimSS": "Trim: {value}s - {value2}s",
+  "@trimSS": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      }
+    }
+  },
+  "voiceNoteRecorded": "Voice note recorded",
+  "@voiceNoteRecorded": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "googleSignInFailedPleaseTry": "Google sign-in failed. Please try again.",
+  "@googleSignInFailedPleaseTry": {
+    "description": "UI text in lib/features/auth/google_auth.dart"
+  },
+  "googleSignInUnavailable": "Google sign-in unavailable: {e}",
+  "@googleSignInUnavailable": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart",
+    "placeholders": {
+      "e": {
+        "type": "Object"
+      }
+    }
+  },
+  "pleaseLogOutAndSignIn": "Please log out and sign in again, then add your number.",
+  "@pleaseLogOutAndSignIn": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "addYourMobileNumber": "Add your mobile number",
+  "@addYourMobileNumber": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "welcomeToNikat": "Welcome to NIKAT",
+  "@welcomeToNikat": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "optionalLetsNeighboursAndShopsReach": "Optional - lets neighbours and shops reach you, and lets you sign in with an OTP too. We'll text you a code.",
+  "@optionalLetsNeighboursAndShopsReach": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "signInToPostChatAnd": "Sign in to post, chat and connect with people around you.",
+  "@signInToPostChatAnd": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "continueWithGoogle": "Continue with Google",
+  "@continueWithGoogle": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "or": "or",
+  "@or": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "usePhoneNumberInstead": "Use phone number instead",
+  "@usePhoneNumberInstead": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "back": "Back",
+  "@back": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "browseWithoutSigningIn": "Browse without signing in",
+  "@browseWithoutSigningIn": {
+    "description": "UI text in lib/features/auth/otp_request_screen.dart"
+  },
+  "text6DigitCode": "6-digit code",
+  "@text6DigitCode": {
+    "description": "UI text in lib/features/auth/otp_verify_screen.dart"
+  },
+  "mobileNumberAddedToYourAccount": "Mobile number added to your account",
+  "@mobileNumberAddedToYourAccount": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "thisNumberAlreadyBelongsToAnother": "This number already belongs to another NIKAT account. To use that account, log out and sign in with this phone number instead.",
+  "@thisNumberAlreadyBelongsToAnother": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "aMobileNumberIsAlreadyLinked": "A mobile number is already linked to this account.",
+  "@aMobileNumberIsAlreadyLinked": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "thatPhoneNumberLooksWrongInclude": "That phone number looks wrong - include the country code, e.g. +919876543210.",
+  "@thatPhoneNumberLooksWrongInclude": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "thatCodeIsnTRightCheck": "That code isn't right. Check the SMS and try again.",
+  "@thatCodeIsnTRightCheck": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "theCodeExpiredGoBackAnd": "The code expired. Go back and request a new one.",
+  "@theCodeExpiredGoBackAnd": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "tooManyAttemptsPleaseWaitA": "Too many attempts. Please wait a while and try again.",
+  "@tooManyAttemptsPleaseWaitA": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "verificationFailedPleaseTryAgain": "Verification failed. Please try again.",
+  "@verificationFailedPleaseTryAgain": {
+    "description": "UI text in lib/features/auth/phone_verification.dart"
+  },
+  "blockedAccounts": "Blocked accounts",
+  "@blockedAccounts": {
+    "description": "UI text in lib/features/blocks/blocked_accounts_screen.dart"
+  },
+  "loadMore": "Load more",
+  "@loadMore": {
+    "description": "UI text in lib/features/blocks/blocked_accounts_screen.dart"
+  },
+  "unblock": "Unblock",
+  "@unblock": {
+    "description": "UI text in lib/features/blocks/blocked_accounts_screen.dart"
+  },
+  "analytics": "Analytics",
+  "@analytics": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "profileViews": "Profile views",
+  "@profileViews": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "followers": "Followers",
+  "@followers": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "catalogItems": "Catalog items",
+  "@catalogItems": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "catalogViews": "Catalog views",
+  "@catalogViews": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "broadcastsSent": "Broadcasts sent",
+  "@broadcastsSent": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "totalReach": "Total reach",
+  "@totalReach": {
+    "description": "UI text in lib/features/business/business_analytics_screen.dart"
+  },
+  "titleAndMessageAreRequired": "Title and message are required.",
+  "@titleAndMessageAreRequired": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "sentToFollowers": "Sent to {recipientCount} followers.",
+  "@sentToFollowers": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart",
+    "placeholders": {
+      "recipientCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "broadcasts": "Broadcasts",
+  "@broadcasts": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "weekendOffer": "Weekend offer",
+  "@weekendOffer": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "message": "Message",
+  "@message": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "text20OffOnAllVegetablesThis": "20% off on all vegetables this weekend!",
+  "@text20OffOnAllVegetablesThis": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "goesToEveryFollowerAsA": "Goes to every follower as a push notification. Limited to one broadcast per day.",
+  "@goesToEveryFollowerAsA": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "sendBroadcast": "Send broadcast",
+  "@sendBroadcast": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "pastBroadcasts": "Past broadcasts",
+  "@pastBroadcasts": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "noBroadcastsSentYet": "No broadcasts sent yet.",
+  "@noBroadcastsSentYet": {
+    "description": "UI text in lib/features/business/business_broadcast_screen.dart"
+  },
+  "removeItem": "Remove item?",
+  "@removeItem": {
+    "description": "UI text in lib/features/business/business_catalog_screen.dart"
+  },
+  "deleteFromYourCatalog": "Delete \"{name}\" from your catalog?",
+  "@deleteFromYourCatalog": {
+    "description": "UI text in lib/features/business/business_catalog_screen.dart",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "myCatalog": "My catalog",
+  "@myCatalog": {
+    "description": "UI text in lib/features/business/business_catalog_screen.dart"
+  },
+  "addItem": "Add item",
+  "@addItem": {
+    "description": "UI text in lib/features/business/business_catalog_screen.dart"
+  },
+  "noCatalogItemsYetAddYour": "No catalog items yet. Add your first product or service.",
+  "@noCatalogItemsYetAddYour": {
+    "description": "UI text in lib/features/business/business_catalog_screen.dart"
+  },
+  "niikatBusiness": "Niikat Business",
+  "@niikatBusiness": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "aStorefrontForYourBusinessFree": "A storefront for your business, free of per-message pricing",
+  "@aStorefrontForYourBusinessFree": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "setUpAVerifiedBusinessProfile": "Set up a verified business profile: list your products or services, broadcast offers to your followers, and see how many people you reach - all without paying per conversation.",
+  "@setUpAVerifiedBusinessProfile": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "setUpMyBusinessProfile": "Set up my business profile",
+  "@setUpMyBusinessProfile": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "catalog": "Catalog",
+  "@catalog": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "items": "{catalogItemCount} items",
+  "@items": {
+    "description": "UI text in lib/features/business/business_home_screen.dart",
+    "placeholders": {
+      "catalogItemCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "sent": "{broadcastCount} sent",
+  "@sent": {
+    "description": "UI text in lib/features/business/business_home_screen.dart",
+    "placeholders": {
+      "broadcastCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "reachAndEngagement": "Reach and engagement",
+  "@reachAndEngagement": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "viewPublicStorefront": "View public storefront",
+  "@viewPublicStorefront": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "whatCustomersSee": "What customers see",
+  "@whatCustomersSee": {
+    "description": "UI text in lib/features/business/business_home_screen.dart"
+  },
+  "itemNameIsRequired": "Item name is required.",
+  "@itemNameIsRequired": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "editItem": "Edit item",
+  "@editItem": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "addCatalogItem": "Add catalog item",
+  "@addCatalogItem": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "name": "Name",
+  "@name": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "alphonsoMango1kg": "Alphonso Mango (1kg)",
+  "@alphonsoMango1kg": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "descriptionOptional": "Description (optional)",
+  "@descriptionOptional": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "priceOptional": "Price (₹, optional)",
+  "@priceOptional": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "inStock": "In stock",
+  "@inStock": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "saveChanges": "Save changes",
+  "@saveChanges": {
+    "description": "UI text in lib/features/business/catalog_item_form_screen.dart"
+  },
+  "businessNameAndCategoryAreRequired": "Business name and category are required.",
+  "@businessNameAndCategoryAreRequired": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "businessProfile": "Business profile",
+  "@businessProfile": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "businessName": "Business name",
+  "@businessName": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "satpurFreshMart": "Satpur Fresh Mart",
+  "@satpurFreshMart": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "category": "Category",
+  "@category": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "grocerySalonTuitionClasses": "Grocery, Salon, Tuition classes...",
+  "@grocerySalonTuitionClasses": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "websiteSocialLinkOptional": "Website / social link (optional)",
+  "@websiteSocialLinkOptional": {
+    "description": "UI text in lib/features/business/edit_business_profile_screen.dart"
+  },
+  "outOfStock": "Out of stock",
+  "@outOfStock": {
+    "description": "UI text in lib/features/business/public_business_profile_screen.dart"
+  },
+  "business": "Business",
+  "@business": {
+    "description": "UI text in lib/features/business/public_business_profile_screen.dart"
+  },
+  "following": "Following",
+  "@following": {
+    "description": "UI text in lib/features/business/public_business_profile_screen.dart"
+  },
+  "followForOffers": "Follow for offers",
+  "@followForOffers": {
+    "description": "UI text in lib/features/business/public_business_profile_screen.dart"
+  },
+  "noItemsListedYet": "No items listed yet.",
+  "@noItemsListedYet": {
+    "description": "UI text in lib/features/business/public_business_profile_screen.dart"
+  },
+  "accept": "Accept",
+  "@accept": {
+    "description": "UI text in lib/features/calls/call_overlay.dart"
+  },
+  "reject": "Reject",
+  "@reject": {
+    "description": "UI text in lib/features/calls/call_overlay.dart"
+  },
+  "hangUp": "Hang up",
+  "@hangUp": {
+    "description": "UI text in lib/features/calls/call_overlay.dart"
+  },
+  "feed": "Feed",
+  "@feed": {
+    "description": "UI text in lib/features/community/community_home_screen.dart"
+  },
+  "polls": "Polls",
+  "@polls": {
+    "description": "UI text in lib/features/community/community_home_screen.dart"
+  },
+  "events": "Events",
+  "@events": {
+    "description": "UI text in lib/features/community/community_home_screen.dart"
+  },
+  "todaySCommunitySummary": "Today's community summary",
+  "@todaySCommunitySummary": {
+    "description": "UI text in lib/features/community/community_home_screen.dart"
+  },
+  "newEvent": "New event",
+  "@newEvent": {
+    "description": "UI text in lib/features/community/create_event_screen.dart"
+  },
+  "sundayMorningCricket": "Sunday Morning Cricket",
+  "@sundayMorningCricket": {
+    "description": "UI text in lib/features/community/create_event_screen.dart"
+  },
+  "location": "Location",
+  "@location": {
+    "description": "UI text in lib/features/community/create_event_screen.dart"
+  },
+  "dateTime": "Date & time",
+  "@dateTime": {
+    "description": "UI text in lib/features/community/create_event_screen.dart"
+  },
+  "createEvent": "Create event",
+  "@createEvent": {
+    "description": "UI text in lib/features/community/create_event_screen.dart"
+  },
+  "addAtLeast2Options": "Add at least 2 options.",
+  "@addAtLeast2Options": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "newPoll": "New poll",
+  "@newPoll": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "question": "Question",
+  "@question": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "anyCricketThisSunday": "Any cricket this Sunday?",
+  "@anyCricketThisSunday": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "options": "Options",
+  "@options": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "option": "Option {value}",
+  "@option": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "addOption": "Add option",
+  "@addOption": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "createPoll": "Create poll",
+  "@createPoll": {
+    "description": "UI text in lib/features/community/create_poll_screen.dart"
+  },
+  "titleOptional": "Title (optional)",
+  "@titleOptional": {
+    "description": "UI text in lib/features/community/create_post_screen.dart"
+  },
+  "whatDoYouWantToShare": "What do you want to share?",
+  "@whatDoYouWantToShare": {
+    "description": "UI text in lib/features/community/create_post_screen.dart"
+  },
+  "event": "Event",
+  "@event": {
+    "description": "UI text in lib/features/community/event_detail_screen.dart"
+  },
+  "yourRsvp": "Your RSVP",
+  "@yourRsvp": {
+    "description": "UI text in lib/features/community/event_detail_screen.dart"
+  },
+  "goingMaybeNotGoing": "{value} going · {value2} maybe · {value3} not going",
+  "@goingMaybeNotGoing": {
+    "description": "UI text in lib/features/community/event_detail_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      },
+      "value2": {
+        "type": "Object"
+      },
+      "value3": {
+        "type": "Object"
+      }
+    }
+  },
+  "going": "{value} going",
+  "@going": {
+    "description": "UI text in lib/features/community/events_list_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "comments2": "Comments",
+  "@comments2": {
+    "description": "UI text in lib/features/community/post_detail_screen.dart"
+  },
+  "all": "All",
+  "@all": {
+    "description": "UI text in lib/features/community/posts_list_screen.dart"
+  },
+  "updateStatus": "Update status",
+  "@updateStatus": {
+    "description": "UI text in lib/features/complaints/complaints_list_screen.dart"
+  },
+  "complaints": "Complaints",
+  "@complaints": {
+    "description": "UI text in lib/features/complaints/complaints_list_screen.dart"
+  },
+  "raiseComplaint": "Raise complaint",
+  "@raiseComplaint": {
+    "description": "UI text in lib/features/complaints/complaints_list_screen.dart"
+  },
+  "raiseAComplaint": "Raise a complaint",
+  "@raiseAComplaint": {
+    "description": "UI text in lib/features/complaints/create_complaint_screen.dart"
+  },
+  "plumbingElectricalSecurity": "Plumbing, Electrical, Security...",
+  "@plumbingElectricalSecurity": {
+    "description": "UI text in lib/features/complaints/create_complaint_screen.dart"
+  },
+  "submitComplaint": "Submit complaint",
+  "@submitComplaint": {
+    "description": "UI text in lib/features/complaints/create_complaint_screen.dart"
+  },
+  "yourInterests": "Your interests",
+  "@yourInterests": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "niikatConnect": "Niikat Connect",
+  "@niikatConnect": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "getMatchedWithSomeoneNearbyWho": "Get matched with someone nearby who shares your interests - opt-in only, and Block/Report work exactly as everywhere else.",
+  "@getMatchedWithSomeoneNearbyWho": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "enableNiikatConnect": "Enable Niikat Connect",
+  "@enableNiikatConnect": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "noneYetTapToAdd": "None yet - tap to add",
+  "@noneYetTapToAdd": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "findingSomeone": "Finding someone...",
+  "@findingSomeone": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "findSomeoneToTalkTo": "Find someone to talk to",
+  "@findSomeoneToTalkTo": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "noMatchFound": "No match found.",
+  "@noMatchFound": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "chat": "Chat",
+  "@chat": {
+    "description": "UI text in lib/features/connect/connect_screen.dart"
+  },
+  "emergencyNearYou": "EMERGENCY NEAR YOU",
+  "@emergencyNearYou": {
+    "description": "UI text in lib/features/emergency/emergency_alert_overlay.dart"
+  },
+  "view": "View",
+  "@view": {
+    "description": "UI text in lib/features/emergency/emergency_alert_overlay.dart"
+  },
+  "dismiss": "Dismiss",
+  "@dismiss": {
+    "description": "UI text in lib/features/emergency/emergency_alert_overlay.dart"
+  },
+  "weNeedAnAreaLocalityTo": "We need an area/locality to alert people nearby.",
+  "@weNeedAnAreaLocalityTo": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "whatKindOfEmergency": "What kind of emergency?",
+  "@whatKindOfEmergency": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "detailsOptional": "Details (optional)",
+  "@detailsOptional": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "whereExactlyWhatHappenedWhatHelp": "Where exactly, what happened, what help is needed",
+  "@whereExactlyWhatHappenedWhatHelp": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "noAreaSet": "No area set",
+  "@noAreaSet": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "useCurrentLocation": "Use current location",
+  "@useCurrentLocation": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "sendEmergencyAlert": "SEND EMERGENCY ALERT",
+  "@sendEmergencyAlert": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "eventsAroundYou": "Events around you",
+  "@eventsAroundYou": {
+    "description": "UI text in lib/features/events/events_map_screen.dart"
+  },
+  "weDonTHaveExactCoordinates": "We don't have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.",
+  "@weDonTHaveExactCoordinates": {
+    "description": "UI text in lib/features/events/events_map_screen.dart"
+  },
+  "noEventsNearbyRightNow": "No events nearby right now.",
+  "@noEventsNearbyRightNow": {
+    "description": "UI text in lib/features/events/events_map_screen.dart"
+  },
+  "nearbyBusinessesOnMap": "Nearby businesses on map",
+  "@nearbyBusinessesOnMap": {
+    "description": "UI text in lib/features/explore/explore_map_screen.dart"
+  },
+  "viewDetails": "View Details",
+  "@viewDetails": {
+    "description": "UI text in lib/features/explore/explore_screen.dart"
+  },
+  "reportABug": "Report a bug",
+  "@reportABug": {
+    "description": "UI text in lib/features/feedback/feedback_repository.dart"
+  },
+  "suggestAFeature": "Suggest a feature",
+  "@suggestAFeature": {
+    "description": "UI text in lib/features/feedback/feedback_repository.dart"
+  },
+  "leaveAReview": "Leave a review",
+  "@leaveAReview": {
+    "description": "UI text in lib/features/feedback/feedback_repository.dart"
+  },
+  "somethingElse": "Something else",
+  "@somethingElse": {
+    "description": "UI text in lib/features/feedback/feedback_repository.dart"
+  },
+  "pleaseWriteABitMoreDetail": "Please write a bit more detail.",
+  "@pleaseWriteABitMoreDetail": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "thanksYourFeedbackHasBeenSent": "Thanks! Your feedback has been sent to our team.",
+  "@thanksYourFeedbackHasBeenSent": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "sendFeedback": "Send feedback",
+  "@sendFeedback": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "whatIsThisAbout": "What is this about?",
+  "@whatIsThisAbout": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "yourRating": "Your rating",
+  "@yourRating": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "tellUsWhatHappenedOrWhat": "Tell us what happened, or what you'd like to see...",
+  "@tellUsWhatHappenedOrWhat": {
+    "description": "UI text in lib/features/feedback/send_feedback_screen.dart"
+  },
+  "startAGoalCommunity": "Start a goal community",
+  "@startAGoalCommunity": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "text100DaysCodingChallenge": "100 Days Coding Challenge",
+  "@text100DaysCodingChallenge": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "whatCountsAsACheckIn": "What counts as a check-in?",
+  "@whatCountsAsACheckIn": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "categoryOptional": "Category (optional)",
+  "@categoryOptional": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "codingFitnessReading": "Coding, Fitness, Reading...",
+  "@codingFitnessReading": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "durationDays": "Duration: {durationDays} days",
+  "@durationDays": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart",
+    "placeholders": {
+      "durationDays": {
+        "type": "Object"
+      }
+    }
+  },
+  "days": "{durationDays} days",
+  "@days": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart",
+    "placeholders": {
+      "durationDays": {
+        "type": "Object"
+      }
+    }
+  },
+  "joinCostCoinsOptional": "Join cost (🪙 coins, optional)",
+  "@joinCostCoinsOptional": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "text0FreeToJoin": "0 = free to join",
+  "@text0FreeToJoin": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "paidOnceWhenSomeoneJoinsGoes": "Paid once when someone joins, goes to your Niikat Coins wallet.",
+  "@paidOnceWhenSomeoneJoinsGoes": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "start": "Start",
+  "@start": {
+    "description": "UI text in lib/features/goals/create_goal_community_screen.dart"
+  },
+  "goalCommunities": "Goal communities",
+  "@goalCommunities": {
+    "description": "UI text in lib/features/goals/goal_communities_list_screen.dart"
+  },
+  "startAGoal": "Start a goal",
+  "@startAGoal": {
+    "description": "UI text in lib/features/goals/goal_communities_list_screen.dart"
+  },
+  "joinThisCommunity": "Join this community?",
+  "@joinThisCommunity": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "thisCostsCoinsPaidOnceTo": "This costs 🪙 {joinCostCoins} coins, paid once to the creator.",
+  "@thisCostsCoinsPaidOnceTo": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart",
+    "placeholders": {
+      "joinCostCoins": {
+        "type": "Object"
+      }
+    }
+  },
+  "payJoin": "Pay & join",
+  "@payJoin": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "goalCommunity": "Goal community",
+  "@goalCommunity": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "leave": "Leave",
+  "@leave": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "join": "Join",
+  "@join": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "dayStreak": "🔥 {value} day streak",
+  "@dayStreak": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "bestDays": "Best: {value} days",
+  "@bestDays": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "checkedInToday": "Checked in today",
+  "@checkedInToday": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "checkInToday": "Check in today",
+  "@checkInToday": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "leaderboard": "Leaderboard",
+  "@leaderboard": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "noCheckInsYet": "No check-ins yet.",
+  "@noCheckInsYet": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart"
+  },
+  "signInToSharePostsAnd": "Sign in to share posts and reels with people around you.",
+  "@signInToSharePostsAnd": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "signInToChatWithNeighbours": "Sign in to chat with neighbours, shops and friends.",
+  "@signInToChatWithNeighbours": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "signInToSetUpYour": "Sign in to set up your profile.",
+  "@signInToSetUpYour": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "tryAgain": "Try again",
+  "@tryAgain": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "noPostsHereYetSignIn": "No posts here yet. Sign in and be the first to post in your area!",
+  "@noPostsHereYetSignIn": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "happeningNearYou": "Happening near you",
+  "@happeningNearYou": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "popularAcrossIndia": "Popular across India",
+  "@popularAcrossIndia": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "postsFromWithin25Km": "Posts from within 25 km",
+  "@postsFromWithin25Km": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "turnOnLocationToSeePosts": "Turn on location to see posts from your area",
+  "@turnOnLocationToSeePosts": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "nothingPostedNearYouYetHere": "Nothing posted near you yet - here's what's happening elsewhere",
+  "@nothingPostedNearYouYetHere": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "turnOn": "Turn on",
+  "@turnOn": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "allow": "Allow",
+  "@allow": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "interested2": "{interestCount} interested",
+  "@interested2": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart",
+    "placeholders": {
+      "interestCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "yourLocalityInOneApp": "Your locality, in one app",
+  "@yourLocalityInOneApp": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "postUpdatesFindShopsAndServices": "Post updates, find shops and services, chat with neighbours and get emergency alerts.",
+  "@postUpdatesFindShopsAndServices": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "joinNikatItSFree": "Join NIKAT - it's free",
+  "@joinNikatItSFree": {
+    "description": "UI text in lib/features/guest/guest_home_screen.dart"
+  },
+  "joinNikat": "Join NIKAT",
+  "@joinNikat": {
+    "description": "UI text in lib/features/guest/sign_in_prompt.dart"
+  },
+  "messages": "Messages",
+  "@messages": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "logOut": "Log out",
+  "@logOut": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "goLive": "Go live",
+  "@goLive": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "noPostsMatch": "No posts match \"{query}\".",
+  "@noPostsMatch": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart",
+    "placeholders": {
+      "query": {
+        "type": "Object"
+      }
+    }
+  },
+  "nothingHereYetBeTheFirst": "Nothing here yet. Be the first to post.",
+  "@nothingHereYetBeTheFirst": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "voiceNoteAttached": "Voice note attached",
+  "@voiceNoteAttached": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "youReIn": "You're in!",
+  "@youReIn": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "iMAvailable": "I'm Available",
+  "@iMAvailable": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "nearbyOnMap": "Nearby on map",
+  "@nearbyOnMap": {
+    "description": "UI text in lib/features/home/home_map_screen.dart"
+  },
+  "weDonTHaveExactCoordinates2": "We don't have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup, or just keep browsing - posts are still visible by area name from the feed.",
+  "@weDonTHaveExactCoordinates2": {
+    "description": "UI text in lib/features/home/home_map_screen.dart"
+  },
+  "yourRole": "Your role: {value}",
+  "@yourRole": {
+    "description": "UI text in lib/features/home/society_home_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "marketplace": "Marketplace",
+  "@marketplace": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "notices": "Notices",
+  "@notices": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "manageMembers": "Manage members",
+  "@manageMembers": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "committeeAdmin": "Committee Admin",
+  "@committeeAdmin": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "superAdmin": "Super Admin",
+  "@superAdmin": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "security": "Security",
+  "@security": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "resident": "Resident",
+  "@resident": {
+    "description": "UI text in lib/features/home/society_home_screen.dart"
+  },
+  "jobPosted": "Job posted!",
+  "@jobPosted": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "postAJob": "Post a job",
+  "@postAJob": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "deliveryStaffNeeded": "Delivery staff needed",
+  "@deliveryStaffNeeded": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "companyBusinessNameOptional": "Company / business name (optional)",
+  "@companyBusinessNameOptional": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "salaryMinOptional": "Salary min (₹, optional)",
+  "@salaryMinOptional": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "salaryMaxOptional": "Salary max (₹, optional)",
+  "@salaryMaxOptional": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "salaryPeriod": "Salary period",
+  "@salaryPeriod": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "contactPhoneOptional": "Contact phone (optional)",
+  "@contactPhoneOptional": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "postJob": "Post job",
+  "@postJob": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "applyToThisJob": "Apply to this job",
+  "@applyToThisJob": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "addAShortMessageOptional": "Add a short message (optional)",
+  "@addAShortMessageOptional": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "apply": "Apply",
+  "@apply": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "applicationSent": "Application sent!",
+  "@applicationSent": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "job": "Job",
+  "@job": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "closed": "Closed",
+  "@closed": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "callPoster": "Call poster",
+  "@callPoster": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "closeJob": "Close job",
+  "@closeJob": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "reopenJob": "Reopen job",
+  "@reopenJob": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "applicants": "Applicants ({value})",
+  "@applicants": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noApplicationsYet": "No applications yet.",
+  "@noApplicationsYet": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "applicant": "Applicant",
+  "@applicant": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart"
+  },
+  "mark": "Mark {s}",
+  "@mark": {
+    "description": "UI text in lib/features/jobs/job_detail_screen.dart",
+    "placeholders": {
+      "s": {
+        "type": "Object"
+      }
+    }
+  },
+  "myApplications": "My applications",
+  "@myApplications": {
+    "description": "UI text in lib/features/jobs/jobs_list_screen.dart"
+  },
+  "liveNow": "Live now",
+  "@liveNow": {
+    "description": "UI text in lib/features/live/go_live_screen.dart"
+  },
+  "couldNotStartCameraMic": "Could not start camera/mic: {e}",
+  "@couldNotStartCameraMic": {
+    "description": "UI text in lib/features/live/go_live_screen.dart",
+    "placeholders": {
+      "e": {
+        "type": "Object"
+      }
+    }
+  },
+  "whatAreYouStreaming": "What are you streaming?",
+  "@whatAreYouStreaming": {
+    "description": "UI text in lib/features/live/go_live_screen.dart"
+  },
+  "watching": "{count} watching",
+  "@watching": {
+    "description": "UI text in lib/features/live/go_live_screen.dart",
+    "placeholders": {
+      "count": {
+        "type": "Object"
+      }
+    }
+  },
+  "starting": "Starting...",
+  "@starting": {
+    "description": "UI text in lib/features/live/go_live_screen.dart"
+  },
+  "live": "LIVE",
+  "@live": {
+    "description": "UI text in lib/features/live/live_now_bar.dart"
+  },
+  "newListing": "New listing",
+  "@newListing": {
+    "description": "UI text in lib/features/marketplace/create_listing_screen.dart"
+  },
+  "price": "Price (₹)",
+  "@price": {
+    "description": "UI text in lib/features/marketplace/create_listing_screen.dart"
+  },
+  "postListing": "Post listing",
+  "@postListing": {
+    "description": "UI text in lib/features/marketplace/create_listing_screen.dart"
+  },
+  "listing": "Listing",
+  "@listing": {
+    "description": "UI text in lib/features/marketplace/listing_detail_screen.dart"
+  },
+  "seller": "Seller: {phone}",
+  "@seller": {
+    "description": "UI text in lib/features/marketplace/listing_detail_screen.dart",
+    "placeholders": {
+      "phone": {
+        "type": "Object"
+      }
+    }
+  },
+  "markAsClosed": "Mark as closed",
+  "@markAsClosed": {
+    "description": "UI text in lib/features/marketplace/listing_detail_screen.dart"
+  },
+  "reactivateListing": "Reactivate listing",
+  "@reactivateListing": {
+    "description": "UI text in lib/features/marketplace/listing_detail_screen.dart"
+  },
+  "sellRentGiveAway": "Sell / Rent / Give away",
+  "@sellRentGiveAway": {
+    "description": "UI text in lib/features/marketplace/listings_list_screen.dart"
+  },
+  "join2": "Join {name}",
+  "@join2": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "aCommitteeAdminWillApproveYour": "A Committee Admin will approve your request.",
+  "@aCommitteeAdminWillApproveYour": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "enterYourUnitDetailsACommittee": "Enter your unit details. A Committee Admin will approve your request.",
+  "@enterYourUnitDetailsACommittee": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "collegeEmail": "College email",
+  "@collegeEmail": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "unitFlatNumber": "Unit / Flat number",
+  "@unitFlatNumber": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "a1203": "A-1203",
+  "@a1203": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "blockTowerOptional": "Block / Tower (optional)",
+  "@blockTowerOptional": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "towerA": "Tower A",
+  "@towerA": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "requestToJoin": "Request to join",
+  "@requestToJoin": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart"
+  },
+  "noUnitSpecified": "No unit specified",
+  "@noUnitSpecified": {
+    "description": "UI text in lib/features/membership/manage_members_screen.dart"
+  },
+  "approve": "Approve",
+  "@approve": {
+    "description": "UI text in lib/features/membership/manage_members_screen.dart"
+  },
+  "waitingForApproval": "Waiting for approval",
+  "@waitingForApproval": {
+    "description": "UI text in lib/features/membership/pending_approval_screen.dart"
+  },
+  "yourRequestToJoinIsPending": "Your request to join {societyName} is pending. A Committee Admin needs to approve it before you can access the community.",
+  "@yourRequestToJoinIsPending": {
+    "description": "UI text in lib/features/membership/pending_approval_screen.dart",
+    "placeholders": {
+      "societyName": {
+        "type": "Object"
+      }
+    }
+  },
+  "checkAgain": "Check again",
+  "@checkAgain": {
+    "description": "UI text in lib/features/membership/pending_approval_screen.dart"
+  },
+  "chooseADifferentSociety": "Choose a different society",
+  "@chooseADifferentSociety": {
+    "description": "UI text in lib/features/membership/pending_approval_screen.dart"
+  },
+  "emoji": "Emoji",
+  "@emoji": {
+    "description": "UI text in lib/features/messages/chat_screen.dart"
+  },
+  "stickers": "Stickers",
+  "@stickers": {
+    "description": "UI text in lib/features/messages/chat_screen.dart"
+  },
+  "mutedAccounts": "Muted accounts",
+  "@mutedAccounts": {
+    "description": "UI text in lib/features/mutes/muted_accounts_screen.dart"
+  },
+  "unmute": "Unmute",
+  "@unmute": {
+    "description": "UI text in lib/features/mutes/muted_accounts_screen.dart"
+  },
+  "newNotice": "New notice",
+  "@newNotice": {
+    "description": "UI text in lib/features/notices/create_notice_screen.dart"
+  },
+  "pinToTop": "Pin to top",
+  "@pinToTop": {
+    "description": "UI text in lib/features/notices/create_notice_screen.dart"
+  },
+  "postNotice": "Post notice",
+  "@postNotice": {
+    "description": "UI text in lib/features/notices/create_notice_screen.dart"
+  },
+  "couldNotDetectYourAreaAutomatically": "Could not detect your area automatically yet - please type it in below.",
+  "@couldNotDetectYourAreaAutomatically": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "locationIsTurnedOffOnThis": "Location is turned off on this phone - turn it on, or type your area below.",
+  "@locationIsTurnedOffOnThis": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "locationPermissionIsOffForNikat": "Location permission is off for NIKAT - allow it in Settings, or type your area below.",
+  "@locationPermissionIsOffForNikat": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "gettingYourLocationIsTakingToo": "Getting your location is taking too long - check GPS/location is on, or type your area in below.",
+  "@gettingYourLocationIsTakingToo": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "completeYourProfile": "Complete your profile",
+  "@completeYourProfile": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "justOnceThisLetsYouSee": "Just once - this lets you see updates, shops, and neighbours near you.",
+  "@justOnceThisLetsYouSee": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "yourName": "Your name",
+  "@yourName": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "amitK": "Amit K.",
+  "@amitK": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "address": "Address",
+  "@address": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "flatHouseStreet": "Flat / house / street",
+  "@flatHouseStreet": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "city": "City",
+  "@city": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "state": "State",
+  "@state": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "localityAreaName": "Locality / area name",
+  "@localityAreaName": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "nashikSatpur": "Nashik Satpur",
+  "@nashikSatpur": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "useMyCurrentLocation": "Use my current location",
+  "@useMyCurrentLocation": {
+    "description": "UI text in lib/features/onboarding/location_setup_screen.dart"
+  },
+  "generateAnAvatar": "Generate an avatar",
+  "@generateAnAvatar": {
+    "description": "UI text in lib/features/profile/avatar_picker_screen.dart"
+  },
+  "shuffle": "Shuffle",
+  "@shuffle": {
+    "description": "UI text in lib/features/profile/avatar_picker_screen.dart"
+  },
+  "style": "Style",
+  "@style": {
+    "description": "UI text in lib/features/profile/avatar_picker_screen.dart"
+  },
+  "useThisAvatar": "Use this avatar",
+  "@useThisAvatar": {
+    "description": "UI text in lib/features/profile/avatar_picker_screen.dart"
+  },
+  "nameAndDescriptionAreRequired": "Name and description are required.",
+  "@nameAndDescriptionAreRequired": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "startAProject": "Start a project",
+  "@startAProject": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "projectName": "Project name",
+  "@projectName": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "myStartupJourney": "My Startup Journey",
+  "@myStartupJourney": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "whatAreYouBuilding": "What are you building?",
+  "@whatAreYouBuilding": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "startupCodingFitness": "Startup, Coding, Fitness...",
+  "@startupCodingFitness": {
+    "description": "UI text in lib/features/projects/create_project_screen.dart"
+  },
+  "availableFor": "Available for {a}",
+  "@availableFor": {
+    "description": "UI text in lib/features/projects/professional_profile_section.dart",
+    "placeholders": {
+      "a": {
+        "type": "Object"
+      }
+    }
+  },
+  "projects": "Projects",
+  "@projects": {
+    "description": "UI text in lib/features/projects/professional_profile_section.dart"
+  },
+  "updates": "{updateCount} updates",
+  "@updates": {
+    "description": "UI text in lib/features/projects/professional_profile_section.dart",
+    "placeholders": {
+      "updateCount": {
+        "type": "Object"
+      }
+    }
+  },
+  "newUpdate": "New update",
+  "@newUpdate": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "dayNumberOptional": "Day number (optional)",
+  "@dayNumberOptional": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "whatHappened": "What happened?",
+  "@whatHappened": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "postUpdate": "Post update",
+  "@postUpdate": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "project": "Project",
+  "@project": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "addUpdate": "Add update",
+  "@addUpdate": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "timeline": "Timeline",
+  "@timeline": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "noUpdatesYet": "No updates yet.",
+  "@noUpdatesYet": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart"
+  },
+  "youDonTHaveAnyShop": "You don't have any Shop posts to link yet.",
+  "@youDonTHaveAnyShop": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "reelsAreLimitedToSecondsPick": "Reels are limited to {inSeconds} seconds. Pick a shorter clip.",
+  "@reelsAreLimitedToSecondsPick": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart",
+    "placeholders": {
+      "inSeconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "pickAVideoFirst": "Pick a video first.",
+  "@pickAVideoFirst": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "newReel": "New reel",
+  "@newReel": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "tapToPickAVideo": "Tap to pick a video",
+  "@tapToPickAVideo": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "captionOptional": "Caption (optional)",
+  "@captionOptional": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "shopping": "Shopping: {title}",
+  "@shopping": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart",
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "linkAShopPostOptional": "Link a shop post (optional)",
+  "@linkAShopPostOptional": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "postReel": "Post reel",
+  "@postReel": {
+    "description": "UI text in lib/features/reels/create_reel_screen.dart"
+  },
+  "likedBy": "Liked by ({value})",
+  "@likedBy": {
+    "description": "UI text in lib/features/reels/reel_likes_sheet.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noLikesYet": "No likes yet.",
+  "@noLikesYet": {
+    "description": "UI text in lib/features/reels/reel_likes_sheet.dart"
+  },
+  "signInToPostYourOwn": "Sign in to post your own reels.",
+  "@signInToPostYourOwn": {
+    "description": "UI text in lib/features/reels/reels_feed_screen.dart"
+  },
+  "noReelsYetBeTheFirst": "No reels yet - be the first to post one!",
+  "@noReelsYetBeTheFirst": {
+    "description": "UI text in lib/features/reels/reels_feed_screen.dart"
+  },
+  "logIn": "Log in",
+  "@logIn": {
+    "description": "UI text in lib/features/reels/reels_feed_screen.dart"
+  },
+  "shop": "Shop: {title}",
+  "@shop": {
+    "description": "UI text in lib/features/reels/reels_feed_screen.dart",
+    "placeholders": {
+      "title": {
+        "type": "Object"
+      }
+    }
+  },
+  "deleteThisReel": "Delete this reel?",
+  "@deleteThisReel": {
+    "description": "UI text in lib/features/reels/reels_feed_screen.dart"
+  },
+  "thanksForLettingUsKnowWe": "Thanks for letting us know. We'll review this.",
+  "@thanksForLettingUsKnowWe": {
+    "description": "UI text in lib/features/reports/report_sheet.dart"
+  },
+  "spam": "Spam",
+  "@spam": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "harassmentOrBullying": "Harassment or bullying",
+  "@harassmentOrBullying": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "inappropriateContent": "Inappropriate content",
+  "@inappropriateContent": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "fakeAccount": "Fake account",
+  "@fakeAccount": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "reputation": "Reputation: {score}",
+  "@reputation": {
+    "description": "UI text in lib/features/reputation/reputation_badges.dart",
+    "placeholders": {
+      "score": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchPeopleCommunitiesPostsGoals": "Search people, communities, posts, goals...",
+  "@searchPeopleCommunitiesPostsGoals": {
+    "description": "UI text in lib/features/search/search_screen.dart"
+  },
+  "startTypingToSearchEverything": "Start typing to search everything.",
+  "@startTypingToSearchEverything": {
+    "description": "UI text in lib/features/search/search_screen.dart"
+  },
+  "noResults": "No results.",
+  "@noResults": {
+    "description": "UI text in lib/features/search/search_screen.dart"
+  },
+  "emailUsAt": "Email us at {supportEmail}",
+  "@emailUsAt": {
+    "description": "UI text in lib/features/settings/settings_screen.dart",
+    "placeholders": {
+      "supportEmail": {
+        "type": "Object"
+      }
+    }
+  },
+  "editProfile": "Edit profile",
+  "@editProfile": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "changeLocation": "Change location",
+  "@changeLocation": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "updatesAutomaticallyWhenLocationIsOn": "Updates automatically when location is on",
+  "@updatesAutomaticallyWhenLocationIsOn": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "addMobileNumber": "Add mobile number",
+  "@addMobileNumber": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "optional": "Optional",
+  "@optional": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "mobileNumber": "Mobile number",
+  "@mobileNumber": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "allowMessagesFromAnyone": "Allow messages from anyone",
+  "@allowMessagesFromAnyone": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "turnThisOffToStopNew": "Turn this off to stop new people from DMing you. Existing chats still work, and blocked users can never reach you either way.",
+  "@turnThisOffToStopNew": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "activityNotifications": "Activity notifications",
+  "@activityNotifications": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "updatesFromPeopleYouFollow": "Updates from people you follow",
+  "@updatesFromPeopleYouFollow": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "dataSaver": "Data saver",
+  "@dataSaver": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "donTAutoPlayReelsWhile": "Don't auto-play reels while scrolling",
+  "@donTAutoPlayReelsWhile": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "textSize": "Text size",
+  "@textSize": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "hideLikeCountsOnMyPosts": "Hide like counts on my posts",
+  "@hideLikeCountsOnMyPosts": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "othersSeeLikedByAFew": "Others see \"liked by a few people\" instead of a number. You can still see the real count yourself.",
+  "@othersSeeLikedByAFew": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "niikatCoins": "Niikat Coins",
+  "@niikatCoins": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "reportABugSuggestAFeature": "Report a bug, suggest a feature, or leave a review",
+  "@reportABugSuggestAFeature": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "contactSupport": "Contact support",
+  "@contactSupport": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "appVersion": "App version",
+  "@appVersion": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "deleteAccount": "Delete account",
+  "@deleteAccount": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "permanentlyRemovesYourProfilePostsAnd": "Permanently removes your profile, posts, and data",
+  "@permanentlyRemovesYourProfilePostsAnd": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "deleteYourAccount": "Delete your account?",
+  "@deleteYourAccount": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "thisPermanentlyDeletesYourProfilePosts": "This permanently deletes your profile, posts, messages, wallet, and everything else tied to your account. This can't be undone.",
+  "@thisPermanentlyDeletesYourProfilePosts": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "typeDeleteToConfirm": "Type DELETE to confirm",
+  "@typeDeleteToConfirm": {
+    "description": "Account deletion dialog, settings_screen.dart. Keep the word DELETE in English capitals - the user must type exactly DELETE to confirm."
+  },
+  "deleteForever": "Delete forever",
+  "@deleteForever": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "createASociety": "Create a society",
+  "@createASociety": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "youWillBecomeThisSocietyS": "You will become this society's Committee Admin automatically.",
+  "@youWillBecomeThisSocietyS": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "collegeEmailDomainOptional": "College email domain (optional)",
+  "@collegeEmailDomainOptional": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "sandipuniversityEduIn": "sandipuniversity.edu.in",
+  "@sandipuniversityEduIn": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "shownToJoinersAsWhatTheir": "Shown to joiners as what their college email should end with. Not independently verified - you still approve each request.",
+  "@shownToJoinersAsWhatTheir": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "createSociety": "Create society",
+  "@createSociety": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "findYourSociety": "Find your society",
+  "@findYourSociety": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "collegeName": "College name",
+  "@collegeName": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "societyName": "Society name",
+  "@societyName": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "search": "Search",
+  "@search": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "noSocietiesFoundTryCreatingOne": "No societies found. Try creating one.",
+  "@noSocietiesFoundTryCreatingOne": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "createANewSociety": "Create a new society",
+  "@createANewSociety": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "storyVideosAreLimitedToSeconds": "Story videos are limited to {inSeconds} seconds.",
+  "@storyVideosAreLimitedToSeconds": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart",
+    "placeholders": {
+      "inSeconds": {
+        "type": "Object"
+      }
+    }
+  },
+  "newStory": "New story",
+  "@newStory": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart"
+  },
+  "stickersAndVoiceNotesArenT": "Stickers and voice notes aren't supported on video stories yet.",
+  "@stickersAndVoiceNotesArenT": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart"
+  },
+  "addVoiceNote": "Add voice note",
+  "@addVoiceNote": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart"
+  },
+  "photo": "Photo",
+  "@photo": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart"
+  },
+  "video": "Video",
+  "@video": {
+    "description": "UI text in lib/features/stories/create_story_screen.dart"
+  },
+  "yourStory": "Your story",
+  "@yourStory": {
+    "description": "UI text in lib/features/stories/stories_bar.dart"
+  },
+  "addText": "Add text",
+  "@addText": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "add": "Add",
+  "@add": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "addStickers": "Add stickers",
+  "@addStickers": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "skip": "Skip",
+  "@skip": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "text": "Text",
+  "@text": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "done": "Done",
+  "@done": {
+    "description": "UI text in lib/features/stories/story_sticker_editor.dart"
+  },
+  "viewers": "Viewers ({value})",
+  "@viewers": {
+    "description": "UI text in lib/features/stories/story_viewers_sheet.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "noViewsYet": "No views yet.",
+  "@noViewsYet": {
+    "description": "UI text in lib/features/stories/story_viewers_sheet.dart"
+  },
+  "noFollowersYet": "No followers yet.",
+  "@noFollowersYet": {
+    "description": "UI text in lib/features/users/follow_list_screen.dart"
+  },
+  "notFollowingAnyoneYet": "Not following anyone yet.",
+  "@notFollowingAnyoneYet": {
+    "description": "UI text in lib/features/users/follow_list_screen.dart"
+  },
+  "blockThisAccount": "Block this account?",
+  "@blockThisAccount": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "wonTBeAbleToMessage": "{name} won't be able to message you or see your posts, and you won't see theirs.",
+  "@wonTBeAbleToMessage": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "block": "Block",
+  "@block": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "blocked": "Blocked {name}.",
+  "@blocked": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "mutedYouWonTSeeTheir": "Muted {name}. You won't see their posts in your feed.",
+  "@mutedYouWonTSeeTheir": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart",
+    "placeholders": {
+      "name": {
+        "type": "Object"
+      }
+    }
+  },
+  "amount": "Amount (🪙)",
+  "@amount": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "send": "Send",
+  "@send": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "follow": "Follow",
+  "@follow": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "callNoNumberShared": "Call (no number shared)",
+  "@callNoNumberShared": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "giftCoins": "Gift coins",
+  "@giftCoins": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "searchByUsernameOrName": "Search by @username or name",
+  "@searchByUsernameOrName": {
+    "description": "UI text in lib/features/users/user_search_screen.dart"
+  },
+  "searchForPeopleByTheirUsername": "Search for people by their @username or name.",
+  "@searchForPeopleByTheirUsername": {
+    "description": "UI text in lib/features/users/user_search_screen.dart"
+  },
+  "noOneFound": "No one found.",
+  "@noOneFound": {
+    "description": "UI text in lib/features/users/user_search_screen.dart"
+  },
+  "requestAPayout": "Request a payout",
+  "@requestAPayout": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "completeThePaymentInYourBrowser": "Complete the payment in your browser, then pull to refresh here.",
+  "@completeThePaymentInYourBrowser": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "purchasedCoins": "Purchased coins",
+  "@purchasedCoins": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "giftSent": "Gift sent",
+  "@giftSent": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "giftReceived": "Gift received",
+  "@giftReceived": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "payout": "Payout",
+  "@payout": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "yourBalance": "Your balance",
+  "@yourBalance": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "buyCoins": "Buy coins",
+  "@buyCoins": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "purchasedCoinsAreSpentOnlyInside": "Purchased coins are spent only inside Niikat and can't be withdrawn. Coins you earn from gifts and tips can be cashed out below.",
+  "@purchasedCoinsAreSpentOnlyInside": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "history": "History",
+  "@history": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "noTransactionsYet": "No transactions yet.",
+  "@noTransactionsYet": {
+    "description": "UI text in lib/features/wallet/wallet_screen.dart"
+  },
+  "shop2": "Shop",
+  "@shop2": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "sportsInvite": "Sports Invite",
+  "@sportsInvite": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "helpRequest": "Help Request",
+  "@helpRequest": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "socialEvent": "Social Event",
+  "@socialEvent": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "safetyAlert": "Safety Alert",
+  "@safetyAlert": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "localService": "Local Service",
+  "@localService": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "areaUpdate": "Area Update",
+  "@areaUpdate": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "accident": "Accident",
+  "@accident": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "medical": "Medical",
+  "@medical": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "fire": "Fire",
+  "@fire": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "womenSSafety": "Women's Safety",
+  "@womenSSafety": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "other": "Other",
+  "@other": {
+    "description": "UI text in lib/models/area_post.dart"
+  },
+  "draft": "Draft",
+  "@draft": {
+    "description": "UI text in lib/models/campaign.dart"
+  },
+  "awaitingPayment": "Awaiting payment",
+  "@awaitingPayment": {
+    "description": "UI text in lib/models/campaign.dart"
+  },
+  "active": "Active",
+  "@active": {
+    "description": "UI text in lib/models/campaign.dart"
+  },
+  "completed": "Completed",
+  "@completed": {
+    "description": "UI text in lib/models/campaign.dart"
+  },
+  "rejected": "Rejected",
+  "@rejected": {
+    "description": "UI text in lib/models/campaign.dart"
+  },
+  "inProgress": "In Progress",
+  "@inProgress": {
+    "description": "UI text in lib/models/complaint.dart"
+  },
+  "resolved": "Resolved",
+  "@resolved": {
+    "description": "UI text in lib/models/complaint.dart"
+  },
+  "open": "Open",
+  "@open": {
+    "description": "UI text in lib/models/complaint.dart"
+  },
+  "going2": "Going",
+  "@going2": {
+    "description": "UI text in lib/models/event.dart"
+  },
+  "maybe": "Maybe",
+  "@maybe": {
+    "description": "UI text in lib/models/event.dart"
+  },
+  "notGoing": "Not going",
+  "@notGoing": {
+    "description": "UI text in lib/models/event.dart"
+  },
+  "fullTime": "Full-time",
+  "@fullTime": {
+    "description": "UI text in lib/models/job.dart"
+  },
+  "partTime": "Part-time",
+  "@partTime": {
+    "description": "UI text in lib/models/job.dart"
+  },
+  "internship": "Internship",
+  "@internship": {
+    "description": "UI text in lib/models/job.dart"
+  },
+  "freelance": "Freelance",
+  "@freelance": {
+    "description": "UI text in lib/models/job.dart"
+  },
+  "dailyWage": "Daily wage",
+  "@dailyWage": {
+    "description": "UI text in lib/models/job.dart"
+  },
+  "free": "Free",
+  "@free": {
+    "description": "UI text in lib/models/listing.dart"
+  },
+  "forRent": "For Rent",
+  "@forRent": {
+    "description": "UI text in lib/models/listing.dart"
+  },
+  "propertySale": "Property - Sale",
+  "@propertySale": {
+    "description": "UI text in lib/models/listing.dart"
+  },
+  "propertyRent": "Property - Rent",
+  "@propertyRent": {
+    "description": "UI text in lib/models/listing.dart"
+  },
+  "forSale": "For Sale",
+  "@forSale": {
+    "description": "UI text in lib/models/listing.dart"
+  },
+  "recommendation": "Recommendation",
+  "@recommendation": {
+    "description": "UI text in lib/models/post.dart"
+  },
+  "lostFound": "Lost & Found",
+  "@lostFound": {
+    "description": "UI text in lib/models/post.dart"
+  },
+  "general": "General",
+  "@general": {
+    "description": "UI text in lib/models/post.dart"
+  },
+  "locationUpdatedTo": "📍 Location updated to {area}",
+  "@locationUpdatedTo": {
+    "description": "UI text in lib/app.dart",
+    "placeholders": {
+      "area": {
+        "type": "Object"
+      }
+    }
+  },
+  "possiblyAiWritten": "Possibly AI-written · {confidence}%",
+  "@possiblyAiWritten": {
+    "description": "UI text in lib/core/widgets/ai_generated_badge.dart",
+    "placeholders": {
+      "confidence": {
+        "type": "Object"
+      }
+    }
+  },
+  "minimumBudgetIs100": "Minimum budget is ₹100.",
+  "@minimumBudgetIs100": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "enterAPincodeToTarget": "Enter a pincode to target.",
+  "@enterAPincodeToTarget": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "pickAtLeastOneState": "Pick at least one state.",
+  "@pickAtLeastOneState": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "setYourLocationInYourProfile": "Set your location in your profile before targeting a nearby radius.",
+  "@setYourLocationInYourProfile": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "createAdCampaign": "Create ad campaign",
+  "@createAdCampaign": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "objective": "Objective",
+  "@objective": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "creative": "Creative",
+  "@creative": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "addAnImageOptional": "Add an image (optional)",
+  "@addAnImageOptional": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "linkWhenTappedOptional": "Link when tapped (optional)",
+  "@linkWhenTappedOptional": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "whoShouldSeeThis": "Who should see this?",
+  "@whoShouldSeeThis": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "nearby": "Nearby",
+  "@nearby": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "states": "States",
+  "@states": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "allIndia": "All India",
+  "@allIndia": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart"
+  },
+  "radiusKmAroundYourLocation": "Radius: {value} km around your location",
+  "@radiusKmAroundYourLocation": {
+    "description": "UI text in lib/features/ads/create_campaign_screen.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "youHavenTRunAnyAd": "You haven't run any ad campaigns yet. Tap \"New campaign\" to reach nearby customers, your pincode, chosen states, or all of India.",
+  "@youHavenTRunAnyAd": {
+    "description": "UI text in lib/features/ads/my_campaigns_screen.dart"
+  },
+  "translatedTo": "Translated to {value}",
+  "@translatedTo": {
+    "description": "UI text in lib/features/ai/translate_sheet.dart",
+    "placeholders": {
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "findMeOnNikat": "Find me on NIKAT: @{username}",
+  "@findMeOnNikat": {
+    "description": "UI text in lib/features/area/area_profile_screen.dart",
+    "placeholders": {
+      "username": {
+        "type": "Object"
+      }
+    }
+  },
+  "myPincodeOnly": "My pincode only",
+  "@myPincodeOnly": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "allOverIndia": "All over India",
+  "@allOverIndia": {
+    "description": "UI text in lib/features/area/create_area_post_screen.dart"
+  },
+  "nothingSavedYetTapTheBookmark": "Nothing saved yet - tap the bookmark icon on any post.",
+  "@nothingSavedYetTapTheBookmark": {
+    "description": "UI text in lib/features/area/saved_posts_screen.dart"
+  },
+  "youHavenTBlockedAnyone": "You haven't blocked anyone.",
+  "@youHavenTBlockedAnyone": {
+    "description": "UI text in lib/features/blocks/blocked_accounts_screen.dart"
+  },
+  "noEventsYet": "No events yet.",
+  "@noEventsYet": {
+    "description": "UI text in lib/features/community/events_list_screen.dart"
+  },
+  "noPollsYet": "No polls yet.",
+  "@noPollsYet": {
+    "description": "UI text in lib/features/community/polls_list_screen.dart"
+  },
+  "noPostsYetBeTheFirst": "No posts yet. Be the first to share something.",
+  "@noPostsYetBeTheFirst": {
+    "description": "UI text in lib/features/community/posts_list_screen.dart"
+  },
+  "noComplaintsYet": "No complaints yet.",
+  "@noComplaintsYet": {
+    "description": "UI text in lib/features/complaints/complaints_list_screen.dart"
+  },
+  "thisInstantlyAlertsEveryoneNearbySame": "This instantly alerts everyone nearby (same pincode) with a real-time alert and a push notification.",
+  "@thisInstantlyAlertsEveryoneNearbySame": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart"
+  },
+  "alerting": "Alerting: {area}",
+  "@alerting": {
+    "description": "UI text in lib/features/emergency/emergency_sos_screen.dart",
+    "placeholders": {
+      "area": {
+        "type": "Object"
+      }
+    }
+  },
+  "viewOnMap": "View on map",
+  "@viewOnMap": {
+    "description": "UI text in lib/features/explore/explore_screen.dart"
+  },
+  "noNewBusinessesPostedHereYet": "No new businesses posted here yet.",
+  "@noNewBusinessesPostedHereYet": {
+    "description": "UI text in lib/features/explore/explore_screen.dart"
+  },
+  "noGoalCommunitiesYetStartOne": "No goal communities yet. Start one - a 100-day coding challenge, a 30-day fitness streak, anything with a daily check-in.",
+  "@noGoalCommunitiesYetStartOne": {
+    "description": "UI text in lib/features/goals/goal_communities_list_screen.dart"
+  },
+  "checkedInStreak": "Checked in! Streak: {myStreak} 🔥",
+  "@checkedInStreak": {
+    "description": "UI text in lib/features/goals/goal_community_detail_screen.dart",
+    "placeholders": {
+      "myStreak": {
+        "type": "Object"
+      }
+    }
+  },
+  "searchEverything": "Search everything",
+  "@searchEverything": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "findPeople": "Find people",
+  "@findPeople": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "mySociety": "My society",
+  "@mySociety": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "jobs": "Jobs",
+  "@jobs": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "searchPostsShopsPeople": "Search posts, shops, people...",
+  "@searchPostsShopsPeople": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "latest": "Latest",
+  "@latest": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "forYou": "For You",
+  "@forYou": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart"
+  },
+  "activity2": "Activity: {sportName}",
+  "@activity2": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart",
+    "placeholders": {
+      "sportName": {
+        "type": "Object"
+      }
+    }
+  },
+  "time2": "Time: {activityTime}",
+  "@time2": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart",
+    "placeholders": {
+      "activityTime": {
+        "type": "Object"
+      }
+    }
+  },
+  "lookingForPartnerS": "Looking for: {partnersNeeded} partner(s)",
+  "@lookingForPartnerS": {
+    "description": "UI text in lib/features/home/home_feed_screen.dart",
+    "placeholders": {
+      "partnersNeeded": {
+        "type": "Object"
+      }
+    }
+  },
+  "monthly": "Monthly",
+  "@monthly": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "daily": "Daily",
+  "@daily": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "perProject": "Per project",
+  "@perProject": {
+    "description": "UI text in lib/features/jobs/create_job_screen.dart"
+  },
+  "noJobsPostedHereYetBe": "No jobs posted here yet. Be the first to post one.",
+  "@noJobsPostedHereYetBe": {
+    "description": "UI text in lib/features/jobs/jobs_list_screen.dart"
+  },
+  "youHavenTAppliedToAny": "You haven't applied to any jobs yet.",
+  "@youHavenTAppliedToAny": {
+    "description": "UI text in lib/features/jobs/my_applications_screen.dart"
+  },
+  "noListingsYetPostTheFirst": "No listings yet. Post the first one.",
+  "@noListingsYetPostTheFirst": {
+    "description": "UI text in lib/features/marketplace/listings_list_screen.dart"
+  },
+  "you2": "you@{emailDomain}",
+  "@you2": {
+    "description": "UI text in lib/features/membership/join_society_screen.dart",
+    "placeholders": {
+      "emailDomain": {
+        "type": "Object"
+      }
+    }
+  },
+  "noPendingJoinRequests": "No pending join requests.",
+  "@noPendingJoinRequests": {
+    "description": "UI text in lib/features/membership/manage_members_screen.dart"
+  },
+  "claimedCollegeEmail": "Claimed college email: {collegeEmail}",
+  "@claimedCollegeEmail": {
+    "description": "UI text in lib/features/membership/manage_members_screen.dart",
+    "placeholders": {
+      "collegeEmail": {
+        "type": "Object"
+      }
+    }
+  },
+  "unit": "Unit {unitNumber}",
+  "@unit": {
+    "description": "UI text in lib/features/membership/manage_members_screen.dart",
+    "placeholders": {
+      "unitNumber": {
+        "type": "Object"
+      }
+    }
+  },
+  "noConversationsYet": "No conversations yet.",
+  "@noConversationsYet": {
+    "description": "UI text in lib/features/messages/chat_list_screen.dart"
+  },
+  "youHavenTMutedAnyone": "You haven't muted anyone.",
+  "@youHavenTMutedAnyone": {
+    "description": "UI text in lib/features/mutes/muted_accounts_screen.dart"
+  },
+  "noNoticesYet": "No notices yet.",
+  "@noNoticesYet": {
+    "description": "UI text in lib/features/notices/notices_list_screen.dart"
+  },
+  "day": "Day {dayNumber}",
+  "@day": {
+    "description": "UI text in lib/features/projects/project_detail_screen.dart",
+    "placeholders": {
+      "dayNumber": {
+        "type": "Object"
+      }
+    }
+  },
+  "apartmentSociety": "Apartment / Society",
+  "@apartmentSociety": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "college": "College",
+  "@college": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "localCommunity": "Local community",
+  "@localCommunity": {
+    "description": "UI text in lib/features/societies/create_society_screen.dart"
+  },
+  "apartments": "Apartments",
+  "@apartments": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "colleges": "Colleges",
+  "@colleges": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "local": "Local",
+  "@local": {
+    "description": "UI text in lib/features/societies/society_search_screen.dart"
+  },
+  "mute": "Mute",
+  "@mute": {
+    "description": "UI text in lib/features/users/public_profile_screen.dart"
+  },
+  "minimumPayoutIsCoins": "Minimum payout is {minPayoutCoins} coins (₹{value}).",
+  "@minimumPayoutIsCoins": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart",
+    "placeholders": {
+      "minPayoutCoins": {
+        "type": "Object"
+      },
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "enterTheNameOnYourBank": "Enter the name on your bank/UPI account.",
+  "@enterTheNameOnYourBank": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "enterYourUpiId": "Enter your UPI ID.",
+  "@enterYourUpiId": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "enterYourAccountNumberAndIfsc": "Enter your account number and IFSC code.",
+  "@enterYourAccountNumberAndIfsc": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "payoutRequestedWeLlProcessIt": "Payout requested. We'll process it within a few business days.",
+  "@payoutRequestedWeLlProcessIt": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "availableBalance": "Available balance",
+  "@availableBalance": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "minimumPayoutIsCoinsPayoutsAre": "Minimum payout is {minPayoutCoins} coins (₹{value}). Payouts are reviewed and paid out by our team within a few business days.",
+  "@minimumPayoutIsCoinsPayoutsAre": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart",
+    "placeholders": {
+      "minPayoutCoins": {
+        "type": "Object"
+      },
+      "value": {
+        "type": "Object"
+      }
+    }
+  },
+  "amountCoins": "Amount (coins)",
+  "@amountCoins": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "nameOnAccount": "Name on account",
+  "@nameOnAccount": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "upi": "UPI",
+  "@upi": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "bankAccount": "Bank account",
+  "@bankAccount": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "upiId": "UPI ID",
+  "@upiId": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "yournameOkaxis": "yourname@okaxis",
+  "@yournameOkaxis": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "accountNumber": "Account number",
+  "@accountNumber": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "ifscCode": "IFSC code",
+  "@ifscCode": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "submitRequest": "Submit request",
+  "@submitRequest": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "payoutHistory": "Payout history",
+  "@payoutHistory": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "noPayoutRequestsYet": "No payout requests yet.",
+  "@noPayoutRequestsYet": {
+    "description": "UI text in lib/features/wallet/payout_screen.dart"
+  },
+  "coinPackLabel": "₹{rupees} · {coins} coins",
+  "@coinPackLabel": {
+    "description": "Coin pack button in the wallet, e.g. '₹10 · 100 coins'",
+    "placeholders": {
+      "rupees": {
+        "type": "Object"
+      },
+      "coins": {
+        "type": "Object"
+      }
+    }
+  }
 }

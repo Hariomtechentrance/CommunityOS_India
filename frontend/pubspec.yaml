@@ -98,6 +98,18 @@ flutter:
   assets:
     - assets/images/nikat_logo.jpg
 
+  # Fallback fonts for the two Indian scripts older Android phones often
+  # lack: Ol Chiki (Santali) and Meetei Mayek (Manipuri). Every other Indian
+  # script is covered by the system's own Noto fonts. SIL OFL licensed - see
+  # assets/fonts/OFL-Noto.txt.
+  fonts:
+    - family: NotoSansOlChiki
+      fonts:
+        - asset: assets/fonts/NotoSansOlChiki.ttf
+    - family: NotoSansMeeteiMayek
+      fonts:
+        - asset: assets/fonts/NotoSansMeeteiMayek.ttf
+
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
 

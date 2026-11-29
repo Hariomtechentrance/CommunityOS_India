@@ -8,14 +8,16 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/job.dart';
 import 'jobs_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _applicationStatuses = ['PENDING', 'SHORTLISTED', 'HIRED', 'REJECTED'];
 
 Color _appStatusColor(String s) => switch (s) {
-      'SHORTLISTED' => Colors.blue,
-      'HIRED' => Colors.green,
-      'REJECTED' => Colors.red,
-      _ => Colors.orange,
-    };
+  'SHORTLISTED' => Colors.blue,
+  'HIRED' => Colors.green,
+  'REJECTED' => Colors.red,
+  _ => Colors.orange,
+};
 
 class JobDetailScreen extends ConsumerStatefulWidget {
   const JobDetailScreen({super.key, required this.jobId});
@@ -68,17 +70,20 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
       builder: (context) {
         final controller = TextEditingController();
         return AlertDialog(
-          title: const Text('Apply to this job'),
+          title: Text(context.l10n.applyToThisJob),
           content: TextField(
             controller: controller,
             maxLines: 3,
-            decoration: const InputDecoration(hintText: 'Add a short message (optional)'),
+            decoration: InputDecoration(hintText: context.l10n.addAShortMessageOptional),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text(context.l10n.actionCancel),
+            ),
             FilledButton(
               onPressed: () => Navigator.pop(context, controller.text.trim()),
-              child: const Text('Apply'),
+              child: Text(context.l10n.apply),
             ),
           ],
         );
@@ -90,9 +95,9 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
     try {
       await ref.read(jobsRepositoryProvider).apply(widget.jobId, message: message);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Application sent!')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.applicationSent)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
@@ -122,141 +127,149 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
     final isPoster = _job?.poster?.id == userId;
 
     return Scaffold(
-      appBar: AppBar(title: Text(_job?.title ?? 'Job')),
+      appBar: AppBar(title: Text(_job?.title ?? context.l10n.job)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        Chip(label: Text(jobTypeLabel(_job!.jobType))),
-                        const SizedBox(height: 12),
-                        Text(_job!.title, style: Theme.of(context).textTheme.headlineSmall),
-                        if (_job!.companyName != null) ...[
-                          const SizedBox(height: 4),
-                          Text(_job!.companyName!, style: Theme.of(context).textTheme.titleMedium),
-                        ],
-                        const SizedBox(height: 12),
-                        Text(_job!.description),
-                        if (_job!.salaryMin != null || _job!.salaryMax != null) ...[
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              const Icon(Icons.payments_outlined, size: 18),
-                              const SizedBox(width: 4),
-                              Text(
-                                '₹${_job!.salaryMin ?? ''}${_job!.salaryMax != null ? '–₹${_job!.salaryMax}' : ''}'
-                                '${_job!.salaryPeriod != null ? ' / ${_job!.salaryPeriod}' : ''}',
-                              ),
-                            ],
-                          ),
-                        ],
-                        if (_job!.location != null) ...[
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              const Icon(Icons.location_on_outlined, size: 18),
-                              const SizedBox(width: 4),
-                              Expanded(child: Text(_job!.location!)),
-                            ],
-                          ),
-                        ],
-                        const SizedBox(height: 20),
-                        if (!isPoster)
-                          FilledButton.icon(
-                            onPressed: _job!.status != 'OPEN' || _applying ? null : _apply,
-                            icon: const Icon(Icons.send_outlined),
-                            label: Text(_job!.status != 'OPEN' ? 'Closed' : 'Apply'),
-                          ),
-                        if (!isPoster && _job!.contactPhone != null) ...[
-                          const SizedBox(height: 8),
-                          OutlinedButton.icon(
-                            onPressed: () => _call(_job!.contactPhone!),
-                            icon: const Icon(Icons.call_outlined),
-                            label: const Text('Call poster'),
-                          ),
-                        ],
-                        if (isPoster) ...[
-                          const SizedBox(height: 8),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: OutlinedButton(
-                                  onPressed: () async {
-                                    await ref.read(jobsRepositoryProvider).setStatus(
-                                          widget.jobId,
-                                          _job!.status == 'OPEN' ? 'CLOSED' : 'OPEN',
-                                        );
-                                    _load();
-                                  },
-                                  child: Text(_job!.status == 'OPEN' ? 'Close job' : 'Reopen job'),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 24),
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Chip(label: Text(jobTypeLabel(_job!.jobType))),
+                    const SizedBox(height: 12),
+                    Text(_job!.title, style: Theme.of(context).textTheme.headlineSmall),
+                    if (_job!.companyName != null) ...[
+                      const SizedBox(height: 4),
+                      Text(_job!.companyName!, style: Theme.of(context).textTheme.titleMedium),
+                    ],
+                    const SizedBox(height: 12),
+                    Text(_job!.description),
+                    if (_job!.salaryMin != null || _job!.salaryMax != null) ...[
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          const Icon(Icons.payments_outlined, size: 18),
+                          const SizedBox(width: 4),
                           Text(
-                            'Applicants (${_applications.length})',
-                            style: Theme.of(context).textTheme.titleMedium,
+                            '₹${_job!.salaryMin ?? ''}${_job!.salaryMax != null ? '–₹${_job!.salaryMax}' : ''}'
+                            '${_job!.salaryPeriod != null ? ' / ${_job!.salaryPeriod}' : ''}',
                           ),
-                          const SizedBox(height: 8),
-                          if (_applications.isEmpty)
-                            const Text('No applications yet.')
-                          else
-                            ..._applications.map(
-                              (app) => Card(
-                                margin: const EdgeInsets.only(bottom: 8),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(12),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                        ],
+                      ),
+                    ],
+                    if (_job!.location != null) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          const Icon(Icons.location_on_outlined, size: 18),
+                          const SizedBox(width: 4),
+                          Expanded(child: Text(_job!.location!)),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: 20),
+                    if (!isPoster)
+                      FilledButton.icon(
+                        onPressed: _job!.status != 'OPEN' || _applying ? null : _apply,
+                        icon: const Icon(Icons.send_outlined),
+                        label: Text(
+                          _job!.status != 'OPEN' ? context.l10n.closed : context.l10n.apply,
+                        ),
+                      ),
+                    if (!isPoster && _job!.contactPhone != null) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: () => _call(_job!.contactPhone!),
+                        icon: const Icon(Icons.call_outlined),
+                        label: Text(context.l10n.callPoster),
+                      ),
+                    ],
+                    if (isPoster) ...[
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton(
+                              onPressed: () async {
+                                await ref
+                                    .read(jobsRepositoryProvider)
+                                    .setStatus(
+                                      widget.jobId,
+                                      _job!.status == 'OPEN' ? 'CLOSED' : 'OPEN',
+                                    );
+                                _load();
+                              },
+                              child: Text(
+                                _job!.status == 'OPEN'
+                                    ? context.l10n.closeJob
+                                    : context.l10n.reopenJob,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      Text(
+                        context.l10n.applicants(_applications.length),
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 8),
+                      if (_applications.isEmpty)
+                        Text(context.l10n.noApplicationsYet)
+                      else
+                        ..._applications.map(
+                          (app) => Card(
+                            margin: const EdgeInsets.only(bottom: 8),
+                            child: Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
                                     children: [
-                                      Row(
-                                        children: [
-                                          UserAvatar(avatarUrl: app.applicant?.avatarUrl, radius: 16),
-                                          const SizedBox(width: 8),
-                                          Expanded(
-                                            child: Text(app.applicant?.name ?? 'Applicant'),
-                                          ),
-                                          Text(
-                                            app.status,
-                                            style: TextStyle(
-                                              color: _appStatusColor(app.status),
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ],
+                                      UserAvatar(avatarUrl: app.applicant?.avatarUrl, radius: 16),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(app.applicant?.name ?? context.l10n.applicant),
                                       ),
-                                      if (app.message != null && app.message!.isNotEmpty) ...[
-                                        const SizedBox(height: 6),
-                                        Text(app.message!),
-                                      ],
-                                      const SizedBox(height: 8),
-                                      Wrap(
-                                        spacing: 8,
-                                        children: [
-                                          for (final s in _applicationStatuses)
-                                            if (s != app.status)
-                                              OutlinedButton(
-                                                onPressed: () => _updateApplicationStatus(app, s),
-                                                child: Text('Mark $s'),
-                                              ),
-                                        ],
+                                      Text(
+                                        app.status,
+                                        style: TextStyle(
+                                          color: _appStatusColor(app.status),
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 12,
+                                        ),
                                       ),
                                     ],
                                   ),
-                                ),
+                                  if (app.message != null && app.message!.isNotEmpty) ...[
+                                    const SizedBox(height: 6),
+                                    Text(app.message!),
+                                  ],
+                                  const SizedBox(height: 8),
+                                  Wrap(
+                                    spacing: 8,
+                                    children: [
+                                      for (final s in _applicationStatuses)
+                                        if (s != app.status)
+                                          OutlinedButton(
+                                            onPressed: () => _updateApplicationStatus(app, s),
+                                            child: Text(context.l10n.mark(s)),
+                                          ),
+                                    ],
+                                  ),
+                                ],
                               ),
                             ),
-                        ],
-                      ],
-                    ),
-                  ),
+                          ),
+                        ),
+                    ],
+                  ],
+                ),
+              ),
       ),
     );
   }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'call_service.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// App-wide overlay (mounted via MaterialApp.router's `builder`) that shows
 /// an incoming-call prompt or an in-call banner regardless of which screen
 /// is currently active - calling only makes sense within "My Area", but the
@@ -99,14 +101,14 @@ class _IncomingCallCard extends StatelessWidget {
                     FilledButton.icon(
                       onPressed: callService.accept,
                       icon: const Icon(Icons.call),
-                      label: const Text('Accept'),
+                      label: Text(context.l10n.accept),
                     ),
                     const SizedBox(width: 12),
                     FilledButton.icon(
                       onPressed: callService.reject,
                       style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700),
                       icon: const Icon(Icons.call_end),
-                      label: const Text('Reject'),
+                      label: Text(context.l10n.reject),
                     ),
                   ],
                 ),
@@ -157,14 +159,10 @@ class _InCallBar extends StatelessWidget {
                   child: Text(_label, style: const TextStyle(color: Colors.white)),
                 ),
                 // Kept in the tree (0x0) so the remote audio track actually plays.
-                SizedBox(
-                  width: 0,
-                  height: 0,
-                  child: RTCVideoView(callService.remoteRenderer),
-                ),
+                SizedBox(width: 0, height: 0, child: RTCVideoView(callService.remoteRenderer)),
                 IconButton.filled(
                   onPressed: callService.hangup,
-                  tooltip: 'Hang up',
+                  tooltip: context.l10n.hangUp,
                   style: IconButton.styleFrom(backgroundColor: Colors.red.shade700),
                   icon: const Icon(Icons.call_end, color: Colors.white),
                 ),

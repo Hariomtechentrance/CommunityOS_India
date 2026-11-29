@@ -6,6 +6,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/membership.dart';
 import 'membership_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ManageMembersScreen extends ConsumerStatefulWidget {
   const ManageMembersScreen({super.key});
 
@@ -47,73 +49,68 @@ class _ManageMembersScreenState extends ConsumerState<ManageMembersScreen> {
     final societyId = ref.read(sessionControllerProvider).value?.society?.id;
     if (societyId == null) return;
     try {
-      await ref
-          .read(membershipRepositoryProvider)
-          .updateStatus(societyId, membership.id, status);
+      await ref.read(membershipRepositoryProvider).updateStatus(societyId, membership.id, status);
       await _load();
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Manage members')),
+      appBar: AppBar(title: Text(context.l10n.manageMembers)),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _pending.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No pending join requests.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _pending.length,
-                        itemBuilder: (context, index) {
-                          final membership = _pending[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            child: ListTile(
-                              title: Text(membership.user?.phone ?? membership.userId),
-                              subtitle: Text(
-                                membership.collegeEmail != null
-                                    ? 'Claimed college email: ${membership.collegeEmail}'
-                                    : membership.unitNumber != null
-                                        ? 'Unit ${membership.unitNumber}'
-                                        : 'No unit specified',
-                              ),
-                              trailing: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  IconButton(
-                                    icon: const Icon(Icons.check_circle, color: Colors.green),
-                                    tooltip: 'Approve',
-                                    onPressed: () =>
-                                        _decide(membership, MembershipStatus.approved),
-                                  ),
-                                  IconButton(
-                                    icon: const Icon(Icons.cancel, color: Colors.red),
-                                    tooltip: 'Reject',
-                                    onPressed: () =>
-                                        _decide(membership, MembershipStatus.rejected),
-                                  ),
-                                ],
-                              ),
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _pending.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.noPendingJoinRequests),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _pending.length,
+                  itemBuilder: (context, index) {
+                    final membership = _pending[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: ListTile(
+                        title: Text(membership.user?.phone ?? membership.userId),
+                        subtitle: Text(
+                          membership.collegeEmail != null
+                              ? context.l10n.claimedCollegeEmail('${membership.collegeEmail}')
+                              : membership.unitNumber != null
+                              ? context.l10n.unit('${membership.unitNumber}')
+                              : context.l10n.noUnitSpecified,
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.check_circle, color: Colors.green),
+                              tooltip: context.l10n.approve,
+                              onPressed: () => _decide(membership, MembershipStatus.approved),
                             ),
-                          );
-                        },
+                            IconButton(
+                              icon: const Icon(Icons.cancel, color: Colors.red),
+                              tooltip: context.l10n.reject,
+                              onPressed: () => _decide(membership, MembershipStatus.rejected),
+                            ),
+                          ],
+                        ),
                       ),
+                    );
+                  },
+                ),
         ),
       ),
     );

@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../core/api_client.dart';
-import '../../core/locale/locale_controller.dart';
+import '../../core/locale/language_picker.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/settings/data_saver_controller.dart';
 import '../../core/settings/text_scale_controller.dart';
 import '../../core/widgets/max_width_box.dart';
-import '../../l10n/generated/app_localizations.dart';
 import '../users/user_repository.dart';
+
+import 'package:frontend/l10n/l10n.dart';
 
 // Placeholder support inbox until a dedicated niikat.app address exists -
 // swap this one constant when that's ready, nothing else needs to change.
@@ -27,9 +28,9 @@ class SettingsScreen extends ConsumerWidget {
     if (await canLaunchUrl(uri)) {
       await launchUrl(uri);
     } else if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Email us at $supportEmail')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.emailUsAt(supportEmail))));
     }
   }
 
@@ -61,9 +62,9 @@ class SettingsScreen extends ConsumerWidget {
 
   Future<void> _toggleAllowMessages(BuildContext context, WidgetRef ref, bool allowEveryone) async {
     try {
-      await ref.read(userRepositoryProvider).updateNotificationSettings(
-            allowMessagesFrom: allowEveryone ? 'EVERYONE' : 'NO_ONE',
-          );
+      await ref
+          .read(userRepositoryProvider)
+          .updateNotificationSettings(allowMessagesFrom: allowEveryone ? 'EVERYONE' : 'NO_ONE');
       await ref.read(sessionControllerProvider.notifier).refreshUser();
     } catch (e) {
       if (!context.mounted) return;
@@ -77,61 +78,59 @@ class SettingsScreen extends ConsumerWidget {
     final dataSaverOn = ref.watch(dataSaverControllerProvider).value ?? false;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(context.l10n.settings)),
       body: MaxWidthBox(
         child: ListView(
           children: [
             const _SectionHeader('Account'),
             ListTile(
               leading: const Icon(Icons.person_outline),
-              title: const Text('Edit profile'),
+              title: Text(context.l10n.editProfile),
               onTap: () => context.push('/home/profile'),
             ),
             ListTile(
               leading: const Icon(Icons.language),
-              title: const Text('Language'),
-              onTap: () => _showLanguagePicker(context, ref),
+              title: Text(context.l10n.language),
+              subtitle: Text(currentLanguageName(context)),
+              onTap: () => showLanguagePicker(context, ref),
             ),
             ListTile(
               leading: const Icon(Icons.location_on_outlined),
-              title: const Text('Change location'),
-              subtitle: const Text('Updates automatically when location is on'),
+              title: Text(context.l10n.changeLocation),
+              subtitle: Text(context.l10n.updatesAutomaticallyWhenLocationIsOn),
               onTap: () => context.push('/home/profile/edit-location'),
             ),
             // Phone is optional since Google sign-in became the main login.
             if ((user?.phone ?? '').isEmpty)
               ListTile(
                 leading: const Icon(Icons.phone_outlined),
-                title: const Text('Add mobile number'),
-                subtitle: const Text('Optional'),
+                title: Text(context.l10n.addMobileNumber),
+                subtitle: Text(context.l10n.optional),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => context.push('/home/settings/add-phone'),
               )
             else
               ListTile(
                 leading: const Icon(Icons.phone_outlined),
-                title: const Text('Mobile number'),
+                title: Text(context.l10n.mobileNumber),
                 subtitle: Text(user!.phone),
               ),
             const Divider(height: 1),
             const _SectionHeader('Privacy & safety'),
             ListTile(
               leading: const Icon(Icons.block_outlined),
-              title: const Text('Blocked accounts'),
+              title: Text(context.l10n.blockedAccounts),
               onTap: () => context.push('/home/settings/blocked'),
             ),
             ListTile(
               leading: const Icon(Icons.volume_off_outlined),
-              title: const Text('Muted accounts'),
+              title: Text(context.l10n.mutedAccounts),
               onTap: () => context.push('/home/settings/muted'),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.mail_outline),
-              title: const Text('Allow messages from anyone'),
-              subtitle: const Text(
-                "Turn this off to stop new people from DMing you. Existing chats still work, "
-                'and blocked users can never reach you either way.',
-              ),
+              title: Text(context.l10n.allowMessagesFromAnyone),
+              subtitle: Text(context.l10n.turnThisOffToStopNew),
               value: (user?.allowMessagesFrom ?? 'EVERYONE') == 'EVERYONE',
               onChanged: (v) => _toggleAllowMessages(context, ref, v),
             ),
@@ -139,8 +138,8 @@ class SettingsScreen extends ConsumerWidget {
             const _SectionHeader('Notifications'),
             SwitchListTile(
               secondary: const Icon(Icons.notifications_outlined),
-              title: const Text('Activity notifications'),
-              subtitle: const Text("Updates from people you follow"),
+              title: Text(context.l10n.activityNotifications),
+              subtitle: Text(context.l10n.updatesFromPeopleYouFollow),
               value: user?.activityNotificationsEnabled ?? true,
               onChanged: (v) => _toggleActivityNotifications(context, ref, v),
             ),
@@ -148,8 +147,8 @@ class SettingsScreen extends ConsumerWidget {
             const _SectionHeader('Data usage'),
             SwitchListTile(
               secondary: const Icon(Icons.data_saver_on_outlined),
-              title: const Text('Data saver'),
-              subtitle: const Text("Don't auto-play reels while scrolling"),
+              title: Text(context.l10n.dataSaver),
+              subtitle: Text(context.l10n.donTAutoPlayReelsWhile),
               value: dataSaverOn,
               onChanged: (v) => ref.read(dataSaverControllerProvider.notifier).setEnabled(v),
             ),
@@ -157,61 +156,58 @@ class SettingsScreen extends ConsumerWidget {
             const _SectionHeader('Accessibility'),
             ListTile(
               leading: const Icon(Icons.text_fields),
-              title: const Text('Text size'),
+              title: Text(context.l10n.textSize),
               onTap: () => _showTextSizePicker(context, ref),
             ),
             const Divider(height: 1),
             const _SectionHeader('Content'),
             ListTile(
               leading: const Icon(Icons.bookmark_border),
-              title: const Text('Saved posts'),
+              title: Text(context.l10n.savedPosts),
               onTap: () => context.push('/home/saved'),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.visibility_off_outlined),
-              title: const Text('Hide like counts on my posts'),
-              subtitle: const Text(
-                'Others see "liked by a few people" instead of a number. '
-                "You can still see the real count yourself.",
-              ),
+              title: Text(context.l10n.hideLikeCountsOnMyPosts),
+              subtitle: Text(context.l10n.othersSeeLikedByAFew),
               value: user?.hideLikeCounts ?? false,
               onChanged: (v) => _toggleHideLikeCounts(context, ref, v),
             ),
             ListTile(
               leading: const Text('🪙', style: TextStyle(fontSize: 20)),
-              title: const Text('Niikat Coins'),
+              title: Text(context.l10n.niikatCoins),
               onTap: () => context.push('/home/wallet'),
             ),
             const Divider(height: 1),
             const _SectionHeader('Support'),
             ListTile(
               leading: const Icon(Icons.feedback_outlined),
-              title: const Text('Send feedback'),
-              subtitle: const Text('Report a bug, suggest a feature, or leave a review'),
+              title: Text(context.l10n.sendFeedback),
+              subtitle: Text(context.l10n.reportABugSuggestAFeature),
               onTap: () => context.push('/home/feedback'),
             ),
             ListTile(
               leading: const Icon(Icons.email_outlined),
-              title: const Text('Contact support'),
+              title: Text(context.l10n.contactSupport),
               subtitle: const Text(supportEmail),
               onTap: () => _contactSupport(context),
             ),
             const Divider(height: 1),
             const _SectionHeader('About'),
-            const ListTile(
+            ListTile(
               leading: Icon(Icons.info_outline),
-              title: Text('App version'),
+              title: Text(context.l10n.appVersion),
               subtitle: Text('1.0.0'),
             ),
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.red),
-              title: const Text('Log out', style: TextStyle(color: Colors.red)),
+              title: Text(context.l10n.logOut, style: TextStyle(color: Colors.red)),
               onTap: () => ref.read(sessionControllerProvider.notifier).logout(),
             ),
             ListTile(
               leading: const Icon(Icons.delete_forever_outlined, color: Colors.red),
-              title: const Text('Delete account', style: TextStyle(color: Colors.red)),
-              subtitle: const Text('Permanently removes your profile, posts, and data'),
+              title: Text(context.l10n.deleteAccount, style: TextStyle(color: Colors.red)),
+              subtitle: Text(context.l10n.permanentlyRemovesYourProfilePostsAnd),
               onTap: () => _confirmDeleteAccount(context, ref),
             ),
           ],
@@ -226,17 +222,14 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
-          title: const Text('Delete your account?'),
+          title: Text(context.l10n.deleteYourAccount),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'This permanently deletes your profile, posts, messages, wallet, and everything '
-                "else tied to your account. This can't be undone.",
-              ),
+              Text(context.l10n.thisPermanentlyDeletesYourProfilePosts),
               const SizedBox(height: 16),
-              Text('Type DELETE to confirm', style: Theme.of(context).textTheme.bodySmall),
+              Text(context.l10n.typeDeleteToConfirm, style: Theme.of(context).textTheme.bodySmall),
               const SizedBox(height: 4),
               TextField(
                 controller: confirmController,
@@ -246,13 +239,16 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(context.l10n.actionCancel),
+            ),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: Colors.red),
               onPressed: confirmController.text.trim() == 'DELETE'
                   ? () => Navigator.pop(context, true)
                   : null,
-              child: const Text('Delete forever'),
+              child: Text(context.l10n.deleteForever),
             ),
           ],
         ),
@@ -282,54 +278,22 @@ class _SectionHeader extends StatelessWidget {
       child: Text(
         title,
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
-              color: Theme.of(context).colorScheme.primary,
-              fontWeight: FontWeight.w700,
-            ),
+          color: Theme.of(context).colorScheme.primary,
+          fontWeight: FontWeight.w700,
+        ),
       ),
     );
   }
 }
 
-Future<void> _showLanguagePicker(BuildContext context, WidgetRef ref) async {
-  final l10n = AppLocalizations.of(context)!;
-  final current = ref.read(localeControllerProvider).value;
-  final choice = await showDialog<Locale?>(
-    context: context,
-    builder: (context) => SimpleDialog(
-      title: Text(l10n.chooseLanguage),
-      children: [
-        RadioListTile<Locale?>(
-          value: const Locale('en'),
-          groupValue: current,
-          title: Text(l10n.languageEnglish),
-          onChanged: (v) => Navigator.of(context).pop(v),
-        ),
-        RadioListTile<Locale?>(
-          value: const Locale('hi'),
-          groupValue: current,
-          title: Text(l10n.languageHindi),
-          onChanged: (v) => Navigator.of(context).pop(v),
-        ),
-      ],
-    ),
-  );
-  if (choice == current) return;
-  await ref.read(localeControllerProvider.notifier).setLocale(choice);
-}
-
-const _textSizePresets = {
-  'Small': 0.85,
-  'Default': 1.0,
-  'Large': 1.15,
-  'Extra large': 1.3,
-};
+const _textSizePresets = {'Small': 0.85, 'Default': 1.0, 'Large': 1.15, 'Extra large': 1.3};
 
 Future<void> _showTextSizePicker(BuildContext context, WidgetRef ref) async {
   final current = ref.read(textScaleControllerProvider).value ?? TextScaleController.defaultScale;
   final choice = await showDialog<double>(
     context: context,
     builder: (context) => SimpleDialog(
-      title: const Text('Text size'),
+      title: Text(context.l10n.textSize),
       children: [
         for (final entry in _textSizePresets.entries)
           RadioListTile<double>(

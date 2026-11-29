@@ -11,6 +11,8 @@ import '../../models/user.dart';
 import 'story_repository.dart';
 import 'story_viewers_sheet.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _imageStoryDuration = Duration(seconds: 5);
 
 /// Full-screen tap-through viewer for one author's stories - progress-bar
@@ -151,17 +153,21 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
             Center(
               child: _current.mediaType == StoryMediaType.video
                   ? (_videoController != null && _videoController!.value.isInitialized
-                      ? AspectRatio(
-                          aspectRatio: _videoController!.value.aspectRatio,
-                          child: VideoPlayer(_videoController!),
-                        )
-                      : const CircularProgressIndicator())
+                        ? AspectRatio(
+                            aspectRatio: _videoController!.value.aspectRatio,
+                            child: VideoPlayer(_videoController!),
+                          )
+                        : const CircularProgressIndicator())
                   : CachedNetworkImage(imageUrl: _current.mediaUrl, fit: BoxFit.contain),
             ),
             Row(
               children: [
-                Expanded(child: GestureDetector(onTap: _back, behavior: HitTestBehavior.translucent)),
-                Expanded(child: GestureDetector(onTap: _advance, behavior: HitTestBehavior.translucent)),
+                Expanded(
+                  child: GestureDetector(onTap: _back, behavior: HitTestBehavior.translucent),
+                ),
+                Expanded(
+                  child: GestureDetector(onTap: _advance, behavior: HitTestBehavior.translucent),
+                ),
               ],
             ),
             Positioned(
@@ -201,7 +207,10 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                 children: [
                   UserAvatar(avatarUrl: widget.author.avatarUrl, radius: 14),
                   const SizedBox(width: 8),
-                  Text(widget.author.name ?? 'Someone', style: const TextStyle(color: Colors.white)),
+                  Text(
+                    widget.author.name ?? context.l10n.someone,
+                    style: const TextStyle(color: Colors.white),
+                  ),
                   const Spacer(),
                   if (isMyStory)
                     InkWell(

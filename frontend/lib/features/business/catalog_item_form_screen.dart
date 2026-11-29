@@ -7,6 +7,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/business.dart';
 import 'business_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CatalogItemFormScreen extends ConsumerStatefulWidget {
   final BusinessCatalogItem? item;
 
@@ -44,9 +46,9 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
 
   Future<void> _submit() async {
     if (_nameController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Item name is required.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.itemNameIsRequired)));
       return;
     }
     setState(() => _submitting = true);
@@ -92,7 +94,7 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_isEditing ? 'Edit item' : 'Add catalog item')),
+      appBar: AppBar(title: Text(_isEditing ? context.l10n.editItem : context.l10n.addCatalogItem)),
       body: MaxWidthBox(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -115,7 +117,9 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
                             top: 0,
                             right: 0,
                             child: InkWell(
-                              onTap: () => setState(() => _imageUrls = _imageUrls.where((u) => u != url).toList()),
+                              onTap: () => setState(
+                                () => _imageUrls = _imageUrls.where((u) => u != url).toList(),
+                              ),
                               child: const CircleAvatar(
                                 radius: 12,
                                 backgroundColor: Colors.black54,
@@ -147,9 +151,9 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
             const SizedBox(height: 16),
             TextField(
               controller: _nameController,
-              decoration: const InputDecoration(
-                labelText: 'Name',
-                hintText: 'Alphonso Mango (1kg)',
+              decoration: InputDecoration(
+                labelText: context.l10n.name,
+                hintText: context.l10n.alphonsoMango1kg,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -157,8 +161,8 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
             TextField(
               controller: _descriptionController,
               maxLines: 3,
-              decoration: const InputDecoration(
-                labelText: 'Description (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.descriptionOptional,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -166,15 +170,15 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
             TextField(
               controller: _priceController,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              decoration: const InputDecoration(
-                labelText: 'Price (₹, optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.priceOptional,
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 8),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: const Text('In stock'),
+              title: Text(context.l10n.inStock),
               value: _inStock,
               onChanged: (v) => setState(() => _inStock = v),
             ),
@@ -182,8 +186,12 @@ class _CatalogItemFormScreenState extends ConsumerState<CatalogItemFormScreen> {
             FilledButton(
               onPressed: _submitting ? null : _submit,
               child: _submitting
-                  ? const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                  : Text(_isEditing ? 'Save changes' : 'Add item'),
+                  ? const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(_isEditing ? context.l10n.saveChanges : context.l10n.addItem),
             ),
           ],
         ),

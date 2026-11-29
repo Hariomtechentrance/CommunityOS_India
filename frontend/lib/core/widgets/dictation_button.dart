@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Android/iOS only ever run ONE speech recognition session at a time -
 /// starting a second one while the first is still listening fails silently.
 /// A single app-wide coordinator makes that explicit: starting a new
@@ -97,8 +99,9 @@ class _DictationButtonState extends State<DictationButton> {
       onResult: (text) {
         final separator = _baseText.isEmpty ? '' : ' ';
         widget.controller.text = '$_baseText$separator$text';
-        widget.controller.selection =
-            TextSelection.collapsed(offset: widget.controller.text.length);
+        widget.controller.selection = TextSelection.collapsed(
+          offset: widget.controller.text.length,
+        );
       },
     );
   }
@@ -114,7 +117,7 @@ class _DictationButtonState extends State<DictationButton> {
   Widget build(BuildContext context) {
     return IconButton(
       icon: Icon(_listening ? Icons.mic : Icons.mic_none, color: _listening ? Colors.red : null),
-      tooltip: _available ? 'Speak to type' : 'Speech recognition unavailable',
+      tooltip: _available ? context.l10n.speakToType : context.l10n.speechRecognitionUnavailable,
       onPressed: _available ? _toggle : null,
     );
   }

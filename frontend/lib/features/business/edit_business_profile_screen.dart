@@ -6,6 +6,8 @@ import '../../core/media_upload_service.dart';
 import '../../core/widgets/max_width_box.dart';
 import 'business_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class EditBusinessProfileScreen extends ConsumerStatefulWidget {
   const EditBusinessProfileScreen({super.key});
 
@@ -61,14 +63,16 @@ class _EditBusinessProfileScreenState extends ConsumerState<EditBusinessProfileS
 
   Future<void> _submit() async {
     if (_nameController.text.trim().isEmpty || _categoryController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Business name and category are required.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.businessNameAndCategoryAreRequired)));
       return;
     }
     setState(() => _submitting = true);
     try {
-      await ref.read(businessRepositoryProvider).upsertProfile(
+      await ref
+          .read(businessRepositoryProvider)
+          .upsertProfile(
             businessName: _nameController.text.trim(),
             category: _categoryController.text.trim(),
             description: _descriptionController.text.trim(),
@@ -97,7 +101,7 @@ class _EditBusinessProfileScreenState extends ConsumerState<EditBusinessProfileS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Business profile')),
+      appBar: AppBar(title: Text(context.l10n.businessProfile)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : MaxWidthBox(
@@ -114,26 +118,26 @@ class _EditBusinessProfileScreenState extends ConsumerState<EditBusinessProfileS
                         child: _uploadingLogo
                             ? const CircularProgressIndicator()
                             : _logoUrl == null
-                                ? const Icon(Icons.add_a_photo_outlined, size: 32)
-                                : null,
+                            ? const Icon(Icons.add_a_photo_outlined, size: 32)
+                            : null,
                       ),
                     ),
                   ),
                   const SizedBox(height: 20),
                   TextField(
                     controller: _nameController,
-                    decoration: const InputDecoration(
-                      labelText: 'Business name',
-                      hintText: 'Satpur Fresh Mart',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.businessName,
+                      hintText: context.l10n.satpurFreshMart,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _categoryController,
-                    decoration: const InputDecoration(
-                      labelText: 'Category',
-                      hintText: 'Grocery, Salon, Tuition classes...',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.category,
+                      hintText: context.l10n.grocerySalonTuitionClasses,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -141,16 +145,16 @@ class _EditBusinessProfileScreenState extends ConsumerState<EditBusinessProfileS
                   TextField(
                     controller: _descriptionController,
                     maxLines: 4,
-                    decoration: const InputDecoration(
-                      labelText: 'Description (optional)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.descriptionOptional,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _websiteController,
-                    decoration: const InputDecoration(
-                      labelText: 'Website / social link (optional)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.websiteSocialLinkOptional,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -163,7 +167,7 @@ class _EditBusinessProfileScreenState extends ConsumerState<EditBusinessProfileS
                             width: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Save'),
+                        : Text(context.l10n.actionSave),
                   ),
                 ],
               ),

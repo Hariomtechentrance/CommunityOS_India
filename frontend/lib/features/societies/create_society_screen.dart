@@ -6,6 +6,8 @@ import '../../models/society.dart';
 import '../membership/membership_repository.dart';
 import 'society_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateSocietyScreen extends ConsumerStatefulWidget {
   const CreateSocietyScreen({super.key});
 
@@ -30,21 +32,19 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
       _error = null;
     });
     try {
-      final society = await ref.read(societyRepositoryProvider).create(
+      final society = await ref
+          .read(societyRepositoryProvider)
+          .create(
             name: _nameController.text.trim(),
             addressLine: _addressController.text.trim(),
             city: _cityController.text.trim(),
             state: _stateController.text.trim(),
             pincode: _pincodeController.text.trim(),
             type: _type,
-            emailDomain:
-                _type == SocietyType.college ? _emailDomainController.text.trim() : null,
+            emailDomain: _type == SocietyType.college ? _emailDomainController.text.trim() : null,
           );
-      final membership =
-          await ref.read(membershipRepositoryProvider).findMine(society.id);
-      await ref
-          .read(sessionControllerProvider.notifier)
-          .selectSociety(society, membership);
+      final membership = await ref.read(membershipRepositoryProvider).findMine(society.id);
+      await ref.read(sessionControllerProvider.notifier).selectSociety(society, membership);
       // Router redirect logic takes it from here.
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -67,7 +67,7 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Create a society')),
+      appBar: AppBar(title: Text(context.l10n.createASociety)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -76,25 +76,23 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                const Text(
-                  'You will become this society\'s Committee Admin automatically.',
-                ),
+                Text(context.l10n.youWillBecomeThisSocietyS),
                 const SizedBox(height: 16),
                 SegmentedButton<SocietyType>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: SocietyType.apartment,
-                      label: Text('Apartment / Society'),
+                      label: Text(context.l10n.apartmentSociety),
                       icon: Icon(Icons.apartment),
                     ),
                     ButtonSegment(
                       value: SocietyType.college,
-                      label: Text('College'),
+                      label: Text(context.l10n.college),
                       icon: Icon(Icons.school),
                     ),
                     ButtonSegment(
                       value: SocietyType.business,
-                      label: Text('Local community'),
+                      label: Text(context.l10n.localCommunity),
                       icon: Icon(Icons.storefront),
                     ),
                   ],
@@ -122,12 +120,10 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _emailDomainController,
-                    decoration: const InputDecoration(
-                      labelText: 'College email domain (optional)',
-                      hintText: 'sandipuniversity.edu.in',
-                      helperText:
-                          'Shown to joiners as what their college email should end with. '
-                          'Not independently verified - you still approve each request.',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.collegeEmailDomainOptional,
+                      hintText: context.l10n.sandipuniversityEduIn,
+                      helperText: context.l10n.shownToJoinersAsWhatTheir,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -135,24 +131,24 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
                 const SizedBox(height: 12),
                 TextField(
                   controller: _addressController,
-                  decoration: const InputDecoration(
-                    labelText: 'Address',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.address,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _cityController,
-                  decoration: const InputDecoration(
-                    labelText: 'City',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.city,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _stateController,
-                  decoration: const InputDecoration(
-                    labelText: 'State',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.state,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -160,8 +156,8 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
                 TextField(
                   controller: _pincodeController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Pincode',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pincode,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -178,7 +174,7 @@ class _CreateSocietyScreenState extends ConsumerState<CreateSocietyScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Create society'),
+                      : Text(context.l10n.createSociety),
                 ),
               ],
             ),

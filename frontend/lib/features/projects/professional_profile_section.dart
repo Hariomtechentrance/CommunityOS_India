@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../../models/user.dart';
 import 'projects_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// "Look at what I can do" - headline/skills/availableFor chips plus a
 /// Projects ("Build in Public") list, shown on both your own profile and
 /// anyone else's. Silently renders nothing when there's no professional
@@ -46,10 +48,12 @@ class ProfessionalProfileSection extends ConsumerWidget {
                 spacing: 6,
                 runSpacing: 6,
                 children: user.availableFor
-                    .map((a) => Chip(
-                          label: Text('Available for $a'),
-                          backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                        ))
+                    .map(
+                      (a) => Chip(
+                        label: Text(context.l10n.availableFor(a)),
+                        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                      ),
+                    )
                     .toList(),
               ),
             ],
@@ -58,11 +62,11 @@ class ProfessionalProfileSection extends ConsumerWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text('Projects', style: Theme.of(context).textTheme.titleSmall),
+                  Text(context.l10n.projects, style: Theme.of(context).textTheme.titleSmall),
                   if (isSelf)
                     TextButton(
                       onPressed: () => context.push('/home/projects/new'),
-                      child: const Text('Start a project'),
+                      child: Text(context.l10n.startAProject),
                     ),
                 ],
               ),
@@ -70,7 +74,7 @@ class ProfessionalProfileSection extends ConsumerWidget {
                 (p) => Card(
                   child: ListTile(
                     title: Text(p.name),
-                    subtitle: Text('${p.updateCount} updates'),
+                    subtitle: Text(context.l10n.updates(p.updateCount)),
                     onTap: () => context.push('/home/projects/${p.id}'),
                   ),
                 ),

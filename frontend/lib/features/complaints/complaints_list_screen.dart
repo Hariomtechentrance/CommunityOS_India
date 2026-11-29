@@ -8,6 +8,8 @@ import '../../models/membership.dart';
 import 'complaint_repository.dart';
 import 'create_complaint_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ComplaintsListScreen extends ConsumerStatefulWidget {
   const ComplaintsListScreen({super.key});
 
@@ -49,7 +51,7 @@ class _ComplaintsListScreenState extends ConsumerState<ComplaintsListScreen> {
     final status = await showDialog<ComplaintStatus>(
       context: context,
       builder: (context) => SimpleDialog(
-        title: const Text('Update status'),
+        title: Text(context.l10n.updateStatus),
         children: ComplaintStatus.values
             .map(
               (s) => SimpleDialogOption(
@@ -77,52 +79,49 @@ class _ComplaintsListScreenState extends ConsumerState<ComplaintsListScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Complaints')),
+      appBar: AppBar(title: Text(context.l10n.complaints)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final posted = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreateComplaintScreen()),
-          );
+          final posted = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreateComplaintScreen()));
           if (posted == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('Raise complaint'),
+        label: Text(context.l10n.raiseComplaint),
       ),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _complaints.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No complaints yet.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _complaints.length,
-                        itemBuilder: (context, index) {
-                          final complaint = _complaints[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            child: ListTile(
-                              title: Text(complaint.category),
-                              subtitle: Text(complaint.description),
-                              trailing: isStaff
-                                  ? TextButton(
-                                      onPressed: () => _changeStatus(complaint),
-                                      child: Text(complaintStatusLabel(complaint.status)),
-                                    )
-                                  : Chip(label: Text(complaintStatusLabel(complaint.status))),
-                            ),
-                          );
-                        },
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _complaints.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.noComplaintsYet)),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _complaints.length,
+                  itemBuilder: (context, index) {
+                    final complaint = _complaints[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: ListTile(
+                        title: Text(complaint.category),
+                        subtitle: Text(complaint.description),
+                        trailing: isStaff
+                            ? TextButton(
+                                onPressed: () => _changeStatus(complaint),
+                                child: Text(complaintStatusLabel(complaint.status)),
+                              )
+                            : Chip(label: Text(complaintStatusLabel(complaint.status))),
                       ),
+                    );
+                  },
+                ),
         ),
       ),
     );

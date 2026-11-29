@@ -4,8 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
 import '../../core/theme.dart';
-import '../../l10n/generated/app_localizations.dart';
 import 'phone_verification.dart';
+
+import 'package:frontend/l10n/l10n.dart';
 
 class OtpVerifyScreen extends ConsumerStatefulWidget {
   final PhoneVerificationPending pending;
@@ -99,10 +100,10 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                     Text(
                       AppLocalizations.of(context)!.verifyOtp,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context)
-                          .textTheme
-                          .headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
+                      style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: nikatNavy,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -117,17 +118,14 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
                       maxLength: 6,
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontSize: 20, letterSpacing: 8),
-                      decoration: const InputDecoration(
-                        labelText: '6-digit code',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.text6DigitCode,
                         counterText: '',
                       ),
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
-                      Text(
-                        _error!,
-                        style: TextStyle(color: Theme.of(context).colorScheme.error),
-                      ),
+                      Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                     ],
                     const SizedBox(height: 16),
                     FilledButton(

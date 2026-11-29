@@ -7,6 +7,8 @@ import '../../core/session/session_controller.dart';
 import '../../models/area_post.dart';
 import '../area/area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// "Events around you" map - reuses AreaPost's existing nearby-radius query
 /// scoped to SOCIAL_EVENT, same pattern as ExploreMapScreen (shops). A
 /// dedicated screen rather than another category filter on that one, since
@@ -40,11 +42,9 @@ class _EventsMapScreenState extends ConsumerState<EventsMapScreen> {
       _error = null;
     });
     try {
-      final events = await ref.read(areaRepositoryProvider).listNearby(
-            lat: user!.latitude!,
-            lng: user.longitude!,
-            kind: AreaPostKind.socialEvent,
-          );
+      final events = await ref
+          .read(areaRepositoryProvider)
+          .listNearby(lat: user!.latitude!, lng: user.longitude!, kind: AreaPostKind.socialEvent);
       setState(() => _events = events);
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -74,32 +74,28 @@ class _EventsMapScreenState extends ConsumerState<EventsMapScreen> {
         .toSet();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Events around you')),
+      appBar: AppBar(title: Text(context.l10n.eventsAroundYou)),
       body: user?.latitude == null || user?.longitude == null
-          ? const Center(
+          ? Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
-                child: Text(
-                  'We don\'t have exact coordinates for your area yet. '
-                  'Use "Use my current location" from your profile setup.',
-                  textAlign: TextAlign.center,
-                ),
+                child: Text(context.l10n.weDonTHaveExactCoordinates, textAlign: TextAlign.center),
               ),
             )
           : _loading
-              ? const Center(child: CircularProgressIndicator())
-              : _error != null
-                  ? Center(child: Text(_error!))
-                  : _events.isEmpty
-                      ? const Center(child: Text('No events nearby right now.'))
-                      : GoogleMap(
-                          initialCameraPosition: CameraPosition(
-                            target: LatLng(user!.latitude!, user.longitude!),
-                            zoom: 13,
-                          ),
-                          myLocationButtonEnabled: false,
-                          markers: markers,
-                        ),
+          ? const Center(child: CircularProgressIndicator())
+          : _error != null
+          ? Center(child: Text(_error!))
+          : _events.isEmpty
+          ? Center(child: Text(context.l10n.noEventsNearbyRightNow))
+          : GoogleMap(
+              initialCameraPosition: CameraPosition(
+                target: LatLng(user!.latitude!, user.longitude!),
+                zoom: 13,
+              ),
+              myLocationButtonEnabled: false,
+              markers: markers,
+            ),
     );
   }
 }

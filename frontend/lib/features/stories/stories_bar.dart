@@ -7,6 +7,8 @@ import 'create_story_screen.dart';
 import 'story_repository.dart';
 import 'story_viewer_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Horizontal circle-avatar row at the top of the feed - "Your story" first,
 /// then everyone else's, with a colored ring for unseen vs grey once
 /// you've viewed all of that person's stories.
@@ -43,19 +45,16 @@ class _StoriesBarState extends ConsumerState<StoriesBar> {
   Future<void> _openViewer(StoryGroup group) async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => StoryViewerScreen(
-          author: group.author,
-          stories: group.stories,
-        ),
+        builder: (_) => StoryViewerScreen(author: group.author, stories: group.stories),
       ),
     );
     _load();
   }
 
   Future<void> _openCreate() async {
-    final posted = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const CreateStoryScreen()),
-    );
+    final posted = await Navigator.of(
+      context,
+    ).push<bool>(MaterialPageRoute(builder: (_) => const CreateStoryScreen()));
     if (posted == true) _load();
   }
 
@@ -80,7 +79,7 @@ class _StoriesBarState extends ConsumerState<StoriesBar> {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         children: [
           _StoryCircle(
-            label: 'Your story',
+            label: context.l10n.yourStory,
             avatarUrl: myGroup?.author.avatarUrl,
             hasUnseen: false,
             showAddBadge: myGroup == null,
@@ -88,7 +87,7 @@ class _StoriesBarState extends ConsumerState<StoriesBar> {
           ),
           ...otherGroups.map(
             (group) => _StoryCircle(
-              label: group.author.name ?? 'Someone',
+              label: group.author.name ?? context.l10n.someone,
               avatarUrl: group.author.avatarUrl,
               hasUnseen: group.hasUnseen,
               onTap: () => _openViewer(group),

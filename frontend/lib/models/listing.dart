@@ -1,5 +1,7 @@
 import 'user.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum ListingCategory { itemSale, itemFree, itemRent, propertySale, propertyRent }
 
 enum ListingStatus { active, closed }
@@ -37,15 +39,15 @@ String listingCategoryToJson(ListingCategory category) {
 String listingCategoryLabel(ListingCategory category) {
   switch (category) {
     case ListingCategory.itemFree:
-      return 'Free';
+      return l10n.free;
     case ListingCategory.itemRent:
-      return 'For Rent';
+      return l10n.forRent;
     case ListingCategory.propertySale:
-      return 'Property - Sale';
+      return l10n.propertySale;
     case ListingCategory.propertyRent:
-      return 'Property - Rent';
+      return l10n.propertyRent;
     case ListingCategory.itemSale:
-      return 'For Sale';
+      return l10n.forSale;
   }
 }
 
@@ -79,16 +81,16 @@ class Listing {
   });
 
   factory Listing.fromJson(Map<String, dynamic> json) => Listing(
-        id: json['id'] as String,
-        category: listingCategoryFromJson(json['category'] as String),
-        title: json['title'] as String,
-        description: json['description'] as String,
-        price: (json['price'] as num?)?.toDouble(),
-        imageUrls: (json['imageUrls'] as List?)?.cast<String>() ?? [],
-        status: listingStatusFromJson(json['status'] as String),
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        seller: json['seller'] != null
-            ? AppUser.fromJson(json['seller'] as Map<String, dynamic>)
-            : null,
-      );
+    id: json['id'] as String,
+    category: listingCategoryFromJson(json['category'] as String),
+    title: json['title'] as String,
+    description: json['description'] as String,
+    price: (json['price'] as num?)?.toDouble(),
+    imageUrls: (json['imageUrls'] as List?)?.cast<String>() ?? [],
+    status: listingStatusFromJson(json['status'] as String),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    seller: json['seller'] != null
+        ? AppUser.fromJson(json['seller'] as Map<String, dynamic>)
+        : null,
+  );
 }

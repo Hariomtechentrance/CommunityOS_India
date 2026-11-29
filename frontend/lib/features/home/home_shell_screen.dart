@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../core/locale/language_picker.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../area/area_profile_screen.dart';
@@ -14,15 +16,21 @@ import 'home_feed_screen.dart';
 /// HomeFeedScreen/ChatListScreen/AreaProfileScreen keep their own AppBar,
 /// FAB, and drawer untouched. All existing pushed routes (post detail, map,
 /// emergency, society, chat threads) keep working on top of this shell.
-class HomeShellScreen extends StatefulWidget {
+class HomeShellScreen extends ConsumerStatefulWidget {
   const HomeShellScreen({super.key});
 
   @override
-  State<HomeShellScreen> createState() => _HomeShellScreenState();
+  ConsumerState<HomeShellScreen> createState() => _HomeShellScreenState();
 }
 
-class _HomeShellScreenState extends State<HomeShellScreen> {
+class _HomeShellScreenState extends ConsumerState<HomeShellScreen> {
   int _index = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => askLanguageOnce(context, ref));
+  }
 
   static const _tabs = [
     HomeFeedScreen(),

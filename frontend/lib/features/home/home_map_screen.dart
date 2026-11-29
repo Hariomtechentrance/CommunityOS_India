@@ -8,6 +8,8 @@ import '../../models/area_post.dart';
 import '../area/area_post_kind_ui.dart';
 import '../area/area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Secondary, opt-in view of the area feed as a map - reached via a button
 /// from [HomeFeedScreen], which is the primary post-login screen. Kept
 /// separate since a real map full of Google's own place icons makes it easy
@@ -42,11 +44,9 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
       _error = null;
     });
     try {
-      final posts = await ref.read(areaRepositoryProvider).listNearby(
-            lat: user!.latitude!,
-            lng: user.longitude!,
-            kind: _filter,
-          );
+      final posts = await ref
+          .read(areaRepositoryProvider)
+          .listNearby(lat: user!.latitude!, lng: user.longitude!, kind: _filter);
       setState(() => _posts = posts);
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -60,7 +60,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
     final user = ref.watch(sessionControllerProvider).value?.user;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Nearby on map')),
+      appBar: AppBar(title: Text(context.l10n.nearbyOnMap)),
       body: Column(
         children: [
           Padding(
@@ -70,7 +70,7 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
               child: Row(
                 children: [
                   ChoiceChip(
-                    label: const Text('All'),
+                    label: Text(context.l10n.all),
                     selected: _filter == null,
                     onSelected: (_) {
                       setState(() => _filter = null);
@@ -98,43 +98,40 @@ class _HomeMapScreenState extends ConsumerState<HomeMapScreen> {
           ),
           Expanded(
             child: user?.latitude == null || user?.longitude == null
-                ? const Center(
+                ? Center(
                     child: Padding(
                       padding: EdgeInsets.all(24),
                       child: Text(
-                        'We don\'t have exact coordinates for your area yet. '
-                        'Use "Use my current location" from your profile setup, '
-                        'or just keep browsing - posts are still visible by area name '
-                        'from the feed.',
+                        context.l10n.weDonTHaveExactCoordinates2,
                         textAlign: TextAlign.center,
                       ),
                     ),
                   )
                 : _loading
-                    ? const Center(child: CircularProgressIndicator())
-                    : _error != null
-                        ? Center(child: Text(_error!))
-                        : GoogleMap(
-                            initialCameraPosition: CameraPosition(
-                              target: LatLng(user!.latitude!, user.longitude!),
-                              zoom: 14,
+                ? const Center(child: CircularProgressIndicator())
+                : _error != null
+                ? Center(child: Text(_error!))
+                : GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: LatLng(user!.latitude!, user.longitude!),
+                      zoom: 14,
+                    ),
+                    myLocationButtonEnabled: false,
+                    markers: _posts
+                        .where((post) => post.latitude != null && post.longitude != null)
+                        .map(
+                          (post) => Marker(
+                            markerId: MarkerId(post.id),
+                            position: LatLng(post.latitude!, post.longitude!),
+                            infoWindow: InfoWindow(
+                              title: post.title,
+                              snippet: areaPostKindLabel(post.kind),
+                              onTap: () => context.push('/home/posts/${post.id}'),
                             ),
-                            myLocationButtonEnabled: false,
-                            markers: _posts
-                                .where((post) => post.latitude != null && post.longitude != null)
-                                .map(
-                                  (post) => Marker(
-                                    markerId: MarkerId(post.id),
-                                    position: LatLng(post.latitude!, post.longitude!),
-                                    infoWindow: InfoWindow(
-                                      title: post.title,
-                                      snippet: areaPostKindLabel(post.kind),
-                                      onTap: () => context.push('/home/posts/${post.id}'),
-                                    ),
-                                  ),
-                                )
-                                .toSet(),
                           ),
+                        )
+                        .toSet(),
+                  ),
           ),
         ],
       ),

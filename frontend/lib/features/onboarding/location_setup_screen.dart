@@ -7,6 +7,8 @@ import '../../core/device_location.dart';
 import '../../core/session/session_controller.dart';
 import '../users/user_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Shown right after a successful login (real or demo) if the user hasn't
 /// completed their location profile yet - after this, every screen in the
 /// app (map, posts, neighbours, notices, etc.) knows where this person is.
@@ -64,20 +66,22 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
       _error = null;
     });
     try {
-      final location = await getDeviceLocation(accuracy: LocationAccuracy.high, timeLimit: const Duration(seconds: 15));
+      final location = await getDeviceLocation(
+        accuracy: LocationAccuracy.high,
+        timeLimit: const Duration(seconds: 15),
+      );
       final position = location.position;
       if (position == null) {
         if (!silent) setState(() => _error = _locationErrorText(location.reason));
         return;
       }
-      final place = await ref.read(userRepositoryProvider).detectPlace(
-            lat: position.latitude,
-            lng: position.longitude,
-          );
+      final place = await ref
+          .read(userRepositoryProvider)
+          .detectPlace(lat: position.latitude, lng: position.longitude);
       if (!mounted) return;
       if (place.area == null) {
         if (!silent) {
-          setState(() => _error = 'Could not detect your area automatically yet - please type it in below.');
+          setState(() => _error = l10n.couldNotDetectYourAreaAutomatically);
         }
         return;
       }
@@ -100,12 +104,12 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
   String _locationErrorText(LocationUnavailable? reason) {
     switch (reason) {
       case LocationUnavailable.servicesOff:
-        return 'Location is turned off on this phone - turn it on, or type your area below.';
+        return l10n.locationIsTurnedOffOnThis;
       case LocationUnavailable.denied:
       case LocationUnavailable.deniedForever:
-        return 'Location permission is off for NIKAT - allow it in Settings, or type your area below.';
+        return l10n.locationPermissionIsOffForNikat;
       default:
-        return 'Getting your location is taking too long - check GPS/location is on, or type your area in below.';
+        return l10n.gettingYourLocationIsTakingToo;
     }
   }
 
@@ -115,7 +119,9 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
       _error = null;
     });
     try {
-      await ref.read(userRepositoryProvider).updateLocation(
+      await ref
+          .read(userRepositoryProvider)
+          .updateLocation(
             name: _nameController.text.trim(),
             addressLine: _addressController.text.trim(),
             city: _cityController.text.trim(),
@@ -160,26 +166,27 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text('Complete your profile', style: Theme.of(context).textTheme.headlineMedium),
-                const SizedBox(height: 8),
-                const Text(
-                  'Just once - this lets you see updates, shops, and neighbours near you.',
+                Text(
+                  context.l10n.completeYourProfile,
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
+                const SizedBox(height: 8),
+                Text(context.l10n.justOnceThisLetsYouSee),
                 const SizedBox(height: 24),
                 TextField(
                   controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Your name',
-                    hintText: 'Amit K.',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.yourName,
+                    hintText: context.l10n.amitK,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _addressController,
-                  decoration: const InputDecoration(
-                    labelText: 'Address',
-                    hintText: 'Flat / house / street',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.address,
+                    hintText: context.l10n.flatHouseStreet,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -189,8 +196,8 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                     Expanded(
                       child: TextField(
                         controller: _cityController,
-                        decoration: const InputDecoration(
-                          labelText: 'City',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.city,
                           border: OutlineInputBorder(),
                         ),
                       ),
@@ -199,8 +206,8 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                     Expanded(
                       child: TextField(
                         controller: _stateController,
-                        decoration: const InputDecoration(
-                          labelText: 'State',
+                        decoration: InputDecoration(
+                          labelText: context.l10n.state,
                           border: OutlineInputBorder(),
                         ),
                       ),
@@ -211,17 +218,17 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                 TextField(
                   controller: _pincodeController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Pincode',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pincode,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _areaController,
-                  decoration: const InputDecoration(
-                    labelText: 'Locality / area name',
-                    hintText: 'Nashik Satpur',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.localityAreaName,
+                    hintText: context.l10n.nashikSatpur,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -237,7 +244,7 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
                         : const Icon(Icons.my_location),
-                    label: const Text('Use my current location'),
+                    label: Text(context.l10n.useMyCurrentLocation),
                   ),
                 ),
                 if (_error != null) ...[
@@ -253,7 +260,7 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Continue'),
+                      : Text(context.l10n.actionContinue),
                 ),
               ],
             ),

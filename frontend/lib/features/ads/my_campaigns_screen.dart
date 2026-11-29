@@ -7,6 +7,8 @@ import '../../models/campaign.dart';
 import 'campaigns_repository.dart';
 import 'create_campaign_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class MyCampaignsScreen extends ConsumerStatefulWidget {
   const MyCampaignsScreen({super.key});
 
@@ -56,43 +58,37 @@ class _MyCampaignsScreenState extends ConsumerState<MyCampaignsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My ad campaigns')),
+      appBar: AppBar(title: Text(context.l10n.myAdCampaigns)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final created = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreateCampaignScreen()),
-          );
+          final created = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreateCampaignScreen()));
           if (created == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('New campaign'),
+        label: Text(context.l10n.newCampaign),
       ),
       body: RefreshIndicator(
         onRefresh: _load,
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : _campaigns.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text(
-                              "You haven't run any ad campaigns yet. Tap \"New campaign\" to reach nearby "
-                              'customers, your pincode, chosen states, or all of India.',
-                            ),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
-                        itemCount: _campaigns.length,
-                        itemBuilder: (context, index) => _CampaignCard(
-                          campaign: _campaigns[index],
-                          onResumeCheckout: () => _resumeCheckout(_campaigns[index]),
-                        ),
-                      ),
+            ? Center(child: Text(_error!))
+            : _campaigns.isEmpty
+            ? ListView(
+                children: [
+                  Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.youHavenTRunAnyAd)),
+                ],
+              )
+            : ListView.builder(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                itemCount: _campaigns.length,
+                itemBuilder: (context, index) => _CampaignCard(
+                  campaign: _campaigns[index],
+                  onResumeCheckout: () => _resumeCheckout(_campaigns[index]),
+                ),
+              ),
       ),
     );
   }
@@ -186,7 +182,10 @@ class _CampaignCard extends StatelessWidget {
                   Text(campaign.description, maxLines: 2, overflow: TextOverflow.ellipsis),
                   const SizedBox(height: 6),
                   Text(
-                    '${_targetSummary()} · ₹${campaign.budgetInRupees.toStringAsFixed(0)} budget',
+                    context.l10n.budget2(
+                      _targetSummary(),
+                      campaign.budgetInRupees.toStringAsFixed(0),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   if (campaign.status == CampaignStatus.draft ||
@@ -194,7 +193,7 @@ class _CampaignCard extends StatelessWidget {
                     const SizedBox(height: 8),
                     OutlinedButton(
                       onPressed: onResumeCheckout,
-                      child: const Text('Complete payment'),
+                      child: Text(context.l10n.completePayment),
                     ),
                   ],
                 ],

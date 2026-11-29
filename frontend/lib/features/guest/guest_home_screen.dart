@@ -6,37 +6,50 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api_client.dart';
 import '../../core/device_location.dart';
+import '../../core/locale/language_picker.dart';
 import '../../core/media_urls.dart';
 import '../../core/relative_time.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/max_width_box.dart';
 import '../../core/widgets/user_avatar.dart';
-import '../../l10n/generated/app_localizations.dart';
 import '../../models/area_post.dart';
 import '../area/area_post_kind_ui.dart';
 import '../area/area_repository.dart';
 import '../reels/reels_feed_screen.dart';
 import 'sign_in_prompt.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// What a logged-out visitor sees when they open the installed app: the
 /// real app - posts from around them and reels - read-only, with "Log in"
 /// always in the top bar. Anything that needs an account (posting,
 /// reacting, commenting, chats, profile) opens a one-tap sign-in sheet.
-class GuestHomeScreen extends StatefulWidget {
+class GuestHomeScreen extends ConsumerStatefulWidget {
   const GuestHomeScreen({super.key});
 
   @override
-  State<GuestHomeScreen> createState() => _GuestHomeScreenState();
+  ConsumerState<GuestHomeScreen> createState() => _GuestHomeScreenState();
 }
 
-class _GuestHomeScreenState extends State<GuestHomeScreen> {
+class _GuestHomeScreenState extends ConsumerState<GuestHomeScreen> {
   int _index = 0;
 
-  static const _signInReasons = {
-    2: 'Sign in to share posts and reels with people around you.',
-    3: 'Sign in to chat with neighbours, shops and friends.',
-    4: 'Sign in to set up your profile.',
-  };
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => askLanguageOnce(context, ref));
+  }
+
+  String _signInReasonText(int tab) {
+    switch (tab) {
+      case 2:
+        return l10n.signInToSharePostsAnd;
+      case 3:
+        return l10n.signInToChatWithNeighbours;
+      default:
+        return l10n.signInToSetUpYour;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,6 +70,7 @@ class _GuestHomeScreenState extends State<GuestHomeScreen> {
                 ],
               ),
               actions: [
+                const LanguageButton(),
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
                   child: FilledButton(
@@ -83,7 +97,7 @@ class _GuestHomeScreenState extends State<GuestHomeScreen> {
           if (i <= 1) {
             setState(() => _index = i);
           } else {
-            showSignInPrompt(context, reason: _signInReasons[i]!);
+            showSignInPrompt(context, reason: _signInReasonText(i));
           }
         },
         destinations: [
@@ -97,7 +111,7 @@ class _GuestHomeScreenState extends State<GuestHomeScreen> {
             selectedIcon: const Icon(Icons.play_circle),
             label: l10n.navReels,
           ),
-          const NavigationDestination(icon: Icon(Icons.add_box_outlined), label: 'Post'),
+          NavigationDestination(icon: Icon(Icons.add_box_outlined), label: context.l10n.post),
           NavigationDestination(icon: const Icon(Icons.chat_bubble_outline), label: l10n.navChats),
           NavigationDestination(icon: const Icon(Icons.person_outline), label: l10n.navProfile),
         ],
@@ -132,10 +146,9 @@ class _GuestFeedState extends ConsumerState<_GuestFeed> {
     });
     try {
       final location = await getDeviceLocation(requestPermission: askPermission);
-      final feed = await ref.read(areaRepositoryProvider).publicFeed(
-            lat: location.position?.latitude,
-            lng: location.position?.longitude,
-          );
+      final feed = await ref
+          .read(areaRepositoryProvider)
+          .publicFeed(lat: location.position?.latitude, lng: location.position?.longitude);
       if (!mounted) return;
       setState(() {
         _location = location;
@@ -187,21 +200,20 @@ class _GuestFeedState extends ConsumerState<_GuestFeed> {
                   children: [
                     Text(_error!, textAlign: TextAlign.center),
                     const SizedBox(height: 12),
-                    OutlinedButton(onPressed: _load, child: const Text('Try again')),
+                    OutlinedButton(onPressed: _load, child: Text(context.l10n.tryAgain)),
                   ],
                 ),
               )
             else if (posts.isEmpty)
-              const Padding(
+              Padding(
                 padding: EdgeInsets.all(32),
-                child: Text(
-                  'No posts here yet. Sign in and be the first to post in your area!',
-                  textAlign: TextAlign.center,
-                ),
+                child: Text(context.l10n.noPostsHereYetSignIn, textAlign: TextAlign.center),
               )
             else
               ...posts.map((post) => _GuestPostCard(post: post, onSignInNeeded: _prompt)),
-            _JoinCard(onJoin: () => _prompt('Sign in to post, react and chat with people near you.')),
+            _JoinCard(
+              onJoin: () => _prompt('Sign in to post, react and chat with people near you.'),
+            ),
           ],
         ),
       ),
@@ -220,12 +232,12 @@ class _FeedHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final noLocation = location != null && !location!.available;
-    final title = nearby ? 'Happening near you' : 'Popular across India';
+    final title = nearby ? l10n.happeningNearYou : l10n.popularAcrossIndia;
     final subtitle = nearby
-        ? 'Posts from within 25 km'
+        ? l10n.postsFromWithin25Km
         : noLocation
-            ? 'Turn on location to see posts from your area'
-            : 'Nothing posted near you yet - here\'s what\'s happening elsewhere';
+        ? l10n.turnOnLocationToSeePosts
+        : l10n.nothingPostedNearYouYetHere;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -237,7 +249,10 @@ class _FeedHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                ),
                 Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: Colors.black54)),
               ],
             ),
@@ -246,7 +261,9 @@ class _FeedHeader extends StatelessWidget {
             TextButton(
               onPressed: onFixLocation,
               child: Text(
-                location!.reason == LocationUnavailable.servicesOff ? 'Turn on' : 'Allow',
+                location!.reason == LocationUnavailable.servicesOff
+                    ? context.l10n.turnOn
+                    : context.l10n.allow,
               ),
             ),
         ],
@@ -268,8 +285,8 @@ class _GuestPostCard extends StatelessWidget {
     final mediaUrl = post.imageUrls.isNotEmpty
         ? post.imageUrls.first
         : post.videoUrl != null
-            ? videoThumbnailUrl(post.videoUrl!)
-            : null;
+        ? videoThumbnailUrl(post.videoUrl!)
+        : null;
 
     return Card(
       margin: const EdgeInsets.fromLTRB(12, 6, 12, 6),
@@ -293,7 +310,7 @@ class _GuestPostCard extends StatelessWidget {
                           children: [
                             Flexible(
                               child: Text(
-                                user?.name ?? 'Someone',
+                                user?.name ?? context.l10n.someone,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(fontWeight: FontWeight.w700),
                               ),
@@ -322,7 +339,10 @@ class _GuestPostCard extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: Text(post.title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              child: Text(
+                post.title,
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
             ),
             if (post.description.isNotEmpty)
               Padding(
@@ -339,7 +359,8 @@ class _GuestPostCard extends StatelessWidget {
                     CachedNetworkImage(
                       imageUrl: mediaUrl,
                       fit: BoxFit.cover,
-                      placeholder: (_, _) => ColoredBox(color: theme.colorScheme.surfaceContainerHighest),
+                      placeholder: (_, _) =>
+                          ColoredBox(color: theme.colorScheme.surfaceContainerHighest),
                       errorWidget: (_, _, _) => ColoredBox(
                         color: theme.colorScheme.surfaceContainerHighest,
                         child: const Icon(Icons.image, size: 40),
@@ -361,19 +382,21 @@ class _GuestPostCard extends StatelessWidget {
                   TextButton.icon(
                     onPressed: () => onSignInNeeded('Sign in to react to posts.'),
                     icon: const Icon(Icons.favorite_border, size: 20),
-                    label: Text(post.reactionCount > 0 ? '${post.reactionCount}' : 'React'),
+                    label: Text(
+                      post.reactionCount > 0 ? '${post.reactionCount}' : context.l10n.react,
+                    ),
                   ),
                   TextButton.icon(
                     onPressed: () => onSignInNeeded('Sign in to comment and reply.'),
                     icon: const Icon(Icons.chat_bubble_outline, size: 20),
-                    label: const Text('Comment'),
+                    label: Text(context.l10n.actionComment),
                   ),
                   const Spacer(),
                   if (post.interestCount > 0)
                     Padding(
                       padding: const EdgeInsets.only(right: 12),
                       child: Text(
-                        '${post.interestCount} interested',
+                        context.l10n.interested2(post.interestCount),
                         style: theme.textTheme.bodySmall?.copyWith(color: Colors.black54),
                       ),
                     ),
@@ -401,14 +424,14 @@ class _JoinCard extends StatelessWidget {
         padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            const Text(
-              'Your locality, in one app',
+            Text(
+              context.l10n.yourLocalityInOneApp,
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
-            const Text(
-              'Post updates, find shops and services, chat with neighbours and get emergency alerts.',
+            Text(
+              context.l10n.postUpdatesFindShopsAndServices,
               textAlign: TextAlign.center,
               style: TextStyle(color: Colors.white70),
             ),
@@ -416,7 +439,7 @@ class _JoinCard extends StatelessWidget {
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: nikatOrange),
               onPressed: onJoin,
-              child: const Text('Join NIKAT - it\'s free'),
+              child: Text(context.l10n.joinNikatItSFree),
             ),
           ],
         ),

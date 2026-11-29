@@ -7,6 +7,8 @@ import 'package:google_sign_in/google_sign_in.dart';
 import '../../core/google_signin_config.dart';
 import 'phone_verification.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// "Continue with Google" - the primary way into the app. No OTP and no
 /// phone number needed: Google has already verified the account, and a
 /// phone can be added later from Settings if the user wants.
@@ -70,10 +72,10 @@ class GoogleAuth {
 /// the guest sign-in sheet.
 String googleSignInErrorMessage(Object e) {
   if (e is GoogleSignInException) {
-    return e.description ?? 'Google sign-in failed. Please try again.';
+    return e.description ?? l10n.googleSignInFailedPleaseTry;
   }
   if (e is FirebaseAuthException) {
-    return e.message ?? 'Google sign-in failed. Please try again.';
+    return e.message ?? l10n.googleSignInFailedPleaseTry;
   }
   return e.toString();
 }
@@ -90,7 +92,7 @@ class GoogleMark extends StatelessWidget {
       alignment: Alignment.center,
       decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
       child: const Text(
-        'G',
+        'G', // l10n-ignore - Google logo letter
         style: TextStyle(color: Color(0xFF4285F4), fontWeight: FontWeight.w800, fontSize: 16),
       ),
     );

@@ -5,6 +5,8 @@ import '../../core/api_client.dart';
 import '../../models/society.dart';
 import 'society_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class SocietySearchScreen extends ConsumerStatefulWidget {
   const SocietySearchScreen({super.key});
 
@@ -26,7 +28,9 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
       _error = null;
     });
     try {
-      final results = await ref.read(societyRepositoryProvider).search(
+      final results = await ref
+          .read(societyRepositoryProvider)
+          .search(
             query: _queryController.text.trim(),
             pincode: _pincodeController.text.trim(),
             type: _type,
@@ -49,7 +53,7 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Find your society')),
+      appBar: AppBar(title: Text(context.l10n.findYourSociety)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -59,11 +63,14 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 SegmentedButton<SocietyType?>(
-                  segments: const [
-                    ButtonSegment(value: null, label: Text('All')),
-                    ButtonSegment(value: SocietyType.apartment, label: Text('Apartments')),
-                    ButtonSegment(value: SocietyType.college, label: Text('Colleges')),
-                    ButtonSegment(value: SocietyType.business, label: Text('Local')),
+                  segments: [
+                    ButtonSegment(value: null, label: Text(context.l10n.all)),
+                    ButtonSegment(
+                      value: SocietyType.apartment,
+                      label: Text(context.l10n.apartments),
+                    ),
+                    ButtonSegment(value: SocietyType.college, label: Text(context.l10n.colleges)),
+                    ButtonSegment(value: SocietyType.business, label: Text(context.l10n.local)),
                   ],
                   selected: {_type},
                   onSelectionChanged: (s) => setState(() => _type = s.first),
@@ -72,7 +79,9 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                 TextField(
                   controller: _queryController,
                   decoration: InputDecoration(
-                    labelText: _type == SocietyType.college ? 'College name' : 'Society name',
+                    labelText: _type == SocietyType.college
+                        ? context.l10n.collegeName
+                        : context.l10n.societyName,
                     border: const OutlineInputBorder(),
                   ),
                 ),
@@ -80,8 +89,8 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                 TextField(
                   controller: _pincodeController,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Pincode',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.pincode,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -94,7 +103,7 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Search'),
+                      : Text(context.l10n.search),
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 12),
@@ -103,15 +112,13 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                 const SizedBox(height: 16),
                 if (_results != null)
                   if (_results!.isEmpty)
-                    const Text('No societies found. Try creating one.')
+                    Text(context.l10n.noSocietiesFoundTryCreatingOne)
                   else
                     ..._results!.map(
                       (society) => Card(
                         child: ListTile(
                           leading: Icon(
-                            society.type == SocietyType.college
-                                ? Icons.school
-                                : Icons.apartment,
+                            society.type == SocietyType.college ? Icons.school : Icons.apartment,
                           ),
                           title: Text(society.name),
                           subtitle: Text(
@@ -119,7 +126,7 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                           ),
                           trailing: FilledButton(
                             onPressed: () => context.push('/societies/join', extra: society),
-                            child: const Text('Join'),
+                            child: Text(context.l10n.join),
                           ),
                         ),
                       ),
@@ -127,7 +134,7 @@ class _SocietySearchScreenState extends ConsumerState<SocietySearchScreen> {
                 const SizedBox(height: 24),
                 OutlinedButton(
                   onPressed: () => context.push('/societies/create'),
-                  child: const Text('Create a new society'),
+                  child: Text(context.l10n.createANewSociety),
                 ),
               ],
             ),

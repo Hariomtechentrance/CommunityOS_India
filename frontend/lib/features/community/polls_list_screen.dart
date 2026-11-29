@@ -7,6 +7,8 @@ import '../../models/poll.dart';
 import 'create_poll_screen.dart';
 import 'poll_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class PollsListScreen extends ConsumerStatefulWidget {
   const PollsListScreen({super.key});
 
@@ -59,86 +61,80 @@ class _PollsListScreenState extends ConsumerState<PollsListScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final created = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreatePollScreen()),
-          );
+          final created = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreatePollScreen()));
           if (created == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('New poll'),
+        label: Text(context.l10n.newPoll),
       ),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _polls.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No polls yet.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _polls.length,
-                        itemBuilder: (context, index) {
-                          final poll = _polls[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            child: Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(poll.question,
-                                      style: Theme.of(context).textTheme.titleMedium),
-                                  const SizedBox(height: 8),
-                                  ...poll.options.map((option) {
-                                    final voted = poll.myVoteOptionId == option.id;
-                                    final total = poll.totalVotes;
-                                    final pct = total == 0
-                                        ? 0.0
-                                        : option.voteCount / total;
-                                    return Padding(
-                                      padding: const EdgeInsets.only(bottom: 8),
-                                      child: InkWell(
-                                        onTap: () => _vote(poll, option.id),
-                                        child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Row(
-                                              children: [
-                                                Icon(
-                                                  voted
-                                                      ? Icons.radio_button_checked
-                                                      : Icons.radio_button_unchecked,
-                                                  size: 18,
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Expanded(child: Text(option.label)),
-                                                Text('${option.voteCount}'),
-                                              ],
-                                            ),
-                                            const SizedBox(height: 4),
-                                            ClipRRect(
-                                              borderRadius: BorderRadius.circular(4),
-                                              child: LinearProgressIndicator(value: pct),
-                                            ),
-                                          ],
-                                        ),
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _polls.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.noPollsYet)),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _polls.length,
+                  itemBuilder: (context, index) {
+                    final poll = _polls[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(poll.question, style: Theme.of(context).textTheme.titleMedium),
+                            const SizedBox(height: 8),
+                            ...poll.options.map((option) {
+                              final voted = poll.myVoteOptionId == option.id;
+                              final total = poll.totalVotes;
+                              final pct = total == 0 ? 0.0 : option.voteCount / total;
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 8),
+                                child: InkWell(
+                                  onTap: () => _vote(poll, option.id),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          Icon(
+                                            voted
+                                                ? Icons.radio_button_checked
+                                                : Icons.radio_button_unchecked,
+                                            size: 18,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(child: Text(option.label)),
+                                          Text('${option.voteCount}'),
+                                        ],
                                       ),
-                                    );
-                                  }),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
+                                      const SizedBox(height: 4),
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(4),
+                                        child: LinearProgressIndicator(value: pct),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            }),
+                          ],
+                        ),
                       ),
+                    );
+                  },
+                ),
         ),
       ),
     );

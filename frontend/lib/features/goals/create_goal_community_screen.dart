@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'goal_communities_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateGoalCommunityScreen extends ConsumerStatefulWidget {
   const CreateGoalCommunityScreen({super.key});
 
@@ -30,7 +32,7 @@ class _CreateGoalCommunityScreenState extends ConsumerState<CreateGoalCommunityS
 
   Future<void> _create() async {
     if (_titleController.text.trim().isEmpty || _descriptionController.text.trim().isEmpty) {
-      setState(() => _error = 'Title and description are required.');
+      setState(() => _error = l10n.titleAndDescriptionAreRequired);
       return;
     }
     setState(() {
@@ -38,7 +40,9 @@ class _CreateGoalCommunityScreenState extends ConsumerState<CreateGoalCommunityS
       _error = null;
     });
     try {
-      await ref.read(goalCommunitiesRepositoryProvider).create(
+      await ref
+          .read(goalCommunitiesRepositoryProvider)
+          .create(
             title: _titleController.text.trim(),
             description: _descriptionController.text.trim(),
             durationDays: _durationDays,
@@ -56,52 +60,55 @@ class _CreateGoalCommunityScreenState extends ConsumerState<CreateGoalCommunityS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Start a goal community')),
+      appBar: AppBar(title: Text(context.l10n.startAGoalCommunity)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           TextField(
             controller: _titleController,
-            decoration: const InputDecoration(
-              labelText: 'Title',
-              hintText: '100 Days Coding Challenge',
+            decoration: InputDecoration(
+              labelText: context.l10n.title,
+              hintText: context.l10n.text100DaysCodingChallenge,
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _descriptionController,
             maxLines: 3,
-            decoration: const InputDecoration(
-              labelText: 'Description',
-              hintText: 'What counts as a check-in?',
+            decoration: InputDecoration(
+              labelText: context.l10n.description,
+              hintText: context.l10n.whatCountsAsACheckIn,
             ),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _categoryController,
-            decoration: const InputDecoration(
-              labelText: 'Category (optional)',
-              hintText: 'Coding, Fitness, Reading...',
+            decoration: InputDecoration(
+              labelText: context.l10n.categoryOptional,
+              hintText: context.l10n.codingFitnessReading,
             ),
           ),
           const SizedBox(height: 16),
-          Text('Duration: $_durationDays days', style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            context.l10n.durationDays(_durationDays),
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           Slider(
             value: _durationDays.toDouble(),
             min: 7,
             max: 365,
             divisions: 358,
-            label: '$_durationDays days',
+            label: context.l10n.days(_durationDays),
             onChanged: (v) => setState(() => _durationDays = v.round()),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _joinCostController,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(
-              labelText: 'Join cost (🪙 coins, optional)',
-              hintText: '0 = free to join',
-              helperText: 'Paid once when someone joins, goes to your Niikat Coins wallet.',
+            decoration: InputDecoration(
+              labelText: context.l10n.joinCostCoinsOptional,
+              hintText: context.l10n.text0FreeToJoin,
+              helperText: context.l10n.paidOnceWhenSomeoneJoinsGoes,
             ),
           ),
           if (_error != null) ...[
@@ -117,7 +124,7 @@ class _CreateGoalCommunityScreenState extends ConsumerState<CreateGoalCommunityS
                     height: 20,
                     child: CircularProgressIndicator(strokeWidth: 2),
                   )
-                : const Text('Start'),
+                : Text(context.l10n.start),
           ),
         ],
       ),

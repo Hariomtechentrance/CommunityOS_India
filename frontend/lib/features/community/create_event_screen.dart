@@ -4,6 +4,8 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import 'event_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateEventScreen extends ConsumerStatefulWidget {
   const CreateEventScreen({super.key});
 
@@ -45,7 +47,9 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
       _error = null;
     });
     try {
-      await ref.read(eventRepositoryProvider).create(
+      await ref
+          .read(eventRepositoryProvider)
+          .create(
             societyId,
             title: _titleController.text.trim(),
             description: _descriptionController.text.trim(),
@@ -71,7 +75,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New event')),
+      appBar: AppBar(title: Text(context.l10n.newEvent)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -82,9 +86,9 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
               children: [
                 TextField(
                   controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Title',
-                    hintText: 'Sunday Morning Cricket',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.title,
+                    hintText: context.l10n.sundayMorningCricket,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -92,23 +96,23 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                 TextField(
                   controller: _descriptionController,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.description,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: _locationController,
-                  decoration: const InputDecoration(
-                    labelText: 'Location',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.location,
                     border: OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 12),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('Date & time'),
+                  title: Text(context.l10n.dateTime),
                   subtitle: Text(_startAt.toLocal().toString()),
                   trailing: const Icon(Icons.edit_calendar),
                   onTap: _pickDateTime,
@@ -126,7 +130,7 @@ class _CreateEventScreenState extends ConsumerState<CreateEventScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Create event'),
+                      : Text(context.l10n.createEvent),
                 ),
               ],
             ),

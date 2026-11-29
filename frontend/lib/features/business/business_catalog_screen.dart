@@ -7,6 +7,8 @@ import '../../models/business.dart';
 import 'business_repository.dart';
 import 'catalog_item_form_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Owner's own catalog management (add/edit/delete). The read-only, public
 /// version customers browse lives in PublicBusinessProfileScreen.
 class BusinessCatalogScreen extends ConsumerStatefulWidget {
@@ -45,9 +47,9 @@ class _BusinessCatalogScreenState extends ConsumerState<BusinessCatalogScreen> {
   }
 
   Future<void> _openForm({BusinessCatalogItem? item}) async {
-    final saved = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => CatalogItemFormScreen(item: item)),
-    );
+    final saved = await Navigator.of(
+      context,
+    ).push<bool>(MaterialPageRoute(builder: (_) => CatalogItemFormScreen(item: item)));
     if (saved == true) _load();
   }
 
@@ -55,11 +57,17 @@ class _BusinessCatalogScreenState extends ConsumerState<BusinessCatalogScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Remove item?'),
-        content: Text('Delete "${item.name}" from your catalog?'),
+        title: Text(context.l10n.removeItem),
+        content: Text(context.l10n.deleteFromYourCatalog(item.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.of(context).pop(true), child: const Text('Delete')),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(context.l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(context.l10n.actionDelete),
+          ),
         ],
       ),
     );
@@ -76,52 +84,54 @@ class _BusinessCatalogScreenState extends ConsumerState<BusinessCatalogScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My catalog')),
+      appBar: AppBar(title: Text(context.l10n.myCatalog)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _openForm(),
         icon: const Icon(Icons.add),
-        label: const Text('Add item'),
+        label: Text(context.l10n.addItem),
       ),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : _items.isEmpty
-                    ? const Center(child: Text('No catalog items yet. Add your first product or service.'))
-                    : RefreshIndicator(
-                        onRefresh: _load,
-                        child: ListView.builder(
-                          padding: const EdgeInsets.all(12),
-                          itemCount: _items.length,
-                          itemBuilder: (context, index) {
-                            final item = _items[index];
-                            return Card(
-                              child: ListTile(
-                                leading: item.imageUrls.isNotEmpty
-                                    ? CircleAvatar(backgroundImage: NetworkImage(item.imageUrls.first))
-                                    : const CircleAvatar(child: Icon(Icons.inventory_2_outlined)),
-                                title: Text(item.name),
-                                subtitle: Text([
-                                  if (item.price != null) '₹${item.price}',
-                                  item.inStock ? 'In stock' : 'Out of stock',
-                                  '${item.viewCount} views',
-                                ].join(' · ')),
-                                trailing: PopupMenuButton<String>(
-                                  onSelected: (value) {
-                                    if (value == 'edit') _openForm(item: item);
-                                    if (value == 'delete') _delete(item);
-                                  },
-                                  itemBuilder: (context) => const [
-                                    PopupMenuItem(value: 'edit', child: Text('Edit')),
-                                    PopupMenuItem(value: 'delete', child: Text('Delete')),
-                                  ],
-                                ),
-                              ),
-                            );
+            ? Center(child: Text(_error!))
+            : _items.isEmpty
+            ? Center(child: Text(context.l10n.noCatalogItemsYetAddYour))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView.builder(
+                  padding: const EdgeInsets.all(12),
+                  itemCount: _items.length,
+                  itemBuilder: (context, index) {
+                    final item = _items[index];
+                    return Card(
+                      child: ListTile(
+                        leading: item.imageUrls.isNotEmpty
+                            ? CircleAvatar(backgroundImage: NetworkImage(item.imageUrls.first))
+                            : const CircleAvatar(child: Icon(Icons.inventory_2_outlined)),
+                        title: Text(item.name),
+                        subtitle: Text(
+                          [
+                            if (item.price != null) '₹${item.price}',
+                            item.inStock ? 'In stock' : 'Out of stock',
+                            '${item.viewCount} views',
+                          ].join(' · '),
+                        ),
+                        trailing: PopupMenuButton<String>(
+                          onSelected: (value) {
+                            if (value == 'edit') _openForm(item: item);
+                            if (value == 'delete') _delete(item);
                           },
+                          itemBuilder: (context) => [
+                            PopupMenuItem(value: 'edit', child: Text(context.l10n.actionEdit)),
+                            PopupMenuItem(value: 'delete', child: Text(context.l10n.actionDelete)),
+                          ],
                         ),
                       ),
+                    );
+                  },
+                ),
+              ),
       ),
     );
   }

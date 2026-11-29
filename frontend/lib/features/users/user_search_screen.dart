@@ -9,6 +9,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/user.dart';
 import 'user_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Find people by their shareable @username or display name - the
 /// counterpart to sharing your own @username (see AreaProfileScreen).
 class UserSearchScreen extends ConsumerStatefulWidget {
@@ -69,8 +71,8 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
           controller: _controller,
           autofocus: true,
           onChanged: _onChanged,
-          decoration: const InputDecoration(
-            hintText: 'Search by @username or name',
+          decoration: InputDecoration(
+            hintText: context.l10n.searchByUsernameOrName,
             border: InputBorder.none,
           ),
         ),
@@ -79,31 +81,31 @@ class _UserSearchScreenState extends ConsumerState<UserSearchScreen> {
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : _results.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            _controller.text.trim().isEmpty
-                                ? 'Search for people by their @username or name.'
-                                : 'No one found.',
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      )
-                    : ListView.builder(
-                        itemCount: _results.length,
-                        itemBuilder: (context, index) {
-                          final user = _results[index];
-                          return ListTile(
-                            leading: UserAvatar(avatarUrl: user.avatarUrl),
-                            title: Text(user.name ?? 'Someone'),
-                            subtitle: user.username != null ? Text('@${user.username}') : null,
-                            onTap: () => context.push('/home/users/${user.id}'),
-                          );
-                        },
-                      ),
+            ? Center(child: Text(_error!))
+            : _results.isEmpty
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    _controller.text.trim().isEmpty
+                        ? context.l10n.searchForPeopleByTheirUsername
+                        : context.l10n.noOneFound,
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              )
+            : ListView.builder(
+                itemCount: _results.length,
+                itemBuilder: (context, index) {
+                  final user = _results[index];
+                  return ListTile(
+                    leading: UserAvatar(avatarUrl: user.avatarUrl),
+                    title: Text(user.name ?? context.l10n.someone),
+                    subtitle: user.username != null ? Text('@${user.username}') : null,
+                    onTap: () => context.push('/home/users/${user.id}'),
+                  );
+                },
+              ),
       ),
     );
   }

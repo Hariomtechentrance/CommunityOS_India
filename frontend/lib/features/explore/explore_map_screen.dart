@@ -9,6 +9,8 @@ import '../../models/nearby_place.dart';
 import '../area/area_repository.dart';
 import 'places_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _categories = ['All', 'Cafes', 'Stores', 'Medical', 'Salons'];
 
 /// Business-discovery map for the Explore tab - blends two pin sources:
@@ -48,16 +50,12 @@ class _ExploreMapScreenState extends ConsumerState<ExploreMapScreen> {
     });
     try {
       final results = await Future.wait([
-        ref.read(placesRepositoryProvider).nearby(
-              lat: user!.latitude!,
-              lng: user.longitude!,
-              category: _category,
-            ),
-        ref.read(areaRepositoryProvider).listNearby(
-              lat: user.latitude!,
-              lng: user.longitude!,
-              kind: AreaPostKind.shop,
-            ),
+        ref
+            .read(placesRepositoryProvider)
+            .nearby(lat: user!.latitude!, lng: user.longitude!, category: _category),
+        ref
+            .read(areaRepositoryProvider)
+            .listNearby(lat: user.latitude!, lng: user.longitude!, kind: AreaPostKind.shop),
       ]);
       setState(() {
         _places = results[0] as List<NearbyPlace>;
@@ -104,7 +102,7 @@ class _ExploreMapScreenState extends ConsumerState<ExploreMapScreen> {
         );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Nearby businesses on map')),
+      appBar: AppBar(title: Text(context.l10n.nearbyBusinessesOnMap)),
       body: Column(
         children: [
           Padding(
@@ -132,28 +130,27 @@ class _ExploreMapScreenState extends ConsumerState<ExploreMapScreen> {
           ),
           Expanded(
             child: user?.latitude == null || user?.longitude == null
-                ? const Center(
+                ? Center(
                     child: Padding(
                       padding: EdgeInsets.all(24),
                       child: Text(
-                        'We don\'t have exact coordinates for your area yet. '
-                        'Use "Use my current location" from your profile setup.',
+                        context.l10n.weDonTHaveExactCoordinates,
                         textAlign: TextAlign.center,
                       ),
                     ),
                   )
                 : _loading
-                    ? const Center(child: CircularProgressIndicator())
-                    : _error != null
-                        ? Center(child: Text(_error!))
-                        : GoogleMap(
-                            initialCameraPosition: CameraPosition(
-                              target: LatLng(user!.latitude!, user.longitude!),
-                              zoom: 15,
-                            ),
-                            myLocationButtonEnabled: false,
-                            markers: {...placeMarkers, ...shopMarkers},
-                          ),
+                ? const Center(child: CircularProgressIndicator())
+                : _error != null
+                ? Center(child: Text(_error!))
+                : GoogleMap(
+                    initialCameraPosition: CameraPosition(
+                      target: LatLng(user!.latitude!, user.longitude!),
+                      zoom: 15,
+                    ),
+                    myLocationButtonEnabled: false,
+                    markers: {...placeMarkers, ...shopMarkers},
+                  ),
           ),
         ],
       ),

@@ -18,6 +18,8 @@ import 'area_post_kind_ui.dart';
 import 'area_post_reactors_sheet.dart';
 import 'area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class AreaPostDetailScreen extends ConsumerStatefulWidget {
   final String postId;
 
@@ -194,27 +196,24 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Post'),
+        title: Text(context.l10n.post),
         actions: [
           if (_post != null) ...[
             IconButton(
               icon: const Icon(Icons.share_outlined),
-              tooltip: 'Share',
+              tooltip: context.l10n.actionShare,
               onPressed: () => shareAreaPost(_post!),
             ),
             IconButton(
               icon: Icon(_post!.mySaved ? Icons.bookmark : Icons.bookmark_border),
-              tooltip: _post!.mySaved ? 'Saved' : 'Save',
+              tooltip: _post!.mySaved ? context.l10n.saved : context.l10n.actionSave,
               onPressed: _toggleSave,
             ),
             IconButton(
               icon: const Icon(Icons.translate),
-              tooltip: 'Translate',
-              onPressed: () => showTranslateSheet(
-                context,
-                ref,
-                '${_post!.title}\n\n${_post!.description}',
-              ),
+              tooltip: context.l10n.translate,
+              onPressed: () =>
+                  showTranslateSheet(context, ref, '${_post!.title}\n\n${_post!.description}'),
             ),
             if (!_isOwner)
               PopupMenuButton<String>(
@@ -223,8 +222,8 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
                     showReportSheet(context, ref, postId: widget.postId);
                   }
                 },
-                itemBuilder: (context) => const [
-                  PopupMenuItem(value: 'report', child: Text('Report')),
+                itemBuilder: (context) => [
+                  PopupMenuItem(value: 'report', child: Text(context.l10n.report)),
                 ],
               ),
           ],
@@ -233,305 +232,301 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : _error != null
-              ? Center(child: Text(_error!))
-              : _post == null
-                  ? const SizedBox.shrink()
-                  : MaxWidthBox(
-                      child: Column(
-                        children: [
-                          Expanded(
-                            child: ListView(
-                              padding: const EdgeInsets.all(16),
-                              children: [
-                                if (_post!.imageUrls.isNotEmpty)
-                                  SizedBox(
-                                    height: 220,
-                                    child: PageView(
-                                      children: _post!.imageUrls
-                                          .map(
-                                            (url) => ClipRRect(
-                                              borderRadius: BorderRadius.circular(8),
-                                              child: CachedNetworkImage(
-                                                imageUrl: url,
-                                                fit: BoxFit.cover,
-                                                errorWidget: (_, _, _) => const ColoredBox(
-                                                  color: Color(0xFFEEEEEE),
-                                                  child: Icon(Icons.image_not_supported),
-                                                ),
-                                              ),
-                                            ),
-                                          )
-                                          .toList(),
-                                    ),
-                                  ),
-                                if (_post!.videoUrl != null) ...[
-                                  const SizedBox(height: 16),
-                                  _VideoAttachment(
-                                    url: _post!.videoUrl!,
-                                    trimStart: _post!.videoTrimStart,
-                                    trimEnd: _post!.videoTrimEnd,
-                                  ),
-                                ],
-                                if (_post!.audioUrl != null) ...[
-                                  const SizedBox(height: 16),
-                                  _AudioAttachment(url: _post!.audioUrl!),
-                                ],
-                                const SizedBox(height: 16),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: [
-                                    Chip(label: Text(areaPostKindLabel(_post!.kind))),
-                                    if (_post!.aiGenerated == true)
-                                      AiGeneratedBadge(confidence: _post!.aiGeneratedConfidence),
-                                  ],
-                                ),
-                                const SizedBox(height: 8),
-                                Text(_post!.title, style: Theme.of(context).textTheme.headlineSmall),
-                                const SizedBox(height: 8),
-                                Text(_post!.description),
-                                if (_post!.location != null) ...[
-                                  const SizedBox(height: 12),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.location_on, size: 18),
-                                      const SizedBox(width: 4),
-                                      Expanded(child: Text(_post!.location!)),
-                                    ],
-                                  ),
-                                ],
-                                if (_post!.kind == AreaPostKind.sportsInvite) ...[
-                                  const SizedBox(height: 12),
-                                  Card(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(12),
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          if (_post!.sportName != null)
-                                            _InfoRow(
-                                              icon: Icons.sports,
-                                              label: 'Activity',
-                                              value: _post!.sportName!,
-                                            ),
-                                          if (_post!.activityTime != null)
-                                            _InfoRow(
-                                              icon: Icons.schedule,
-                                              label: 'Time',
-                                              value: _post!.activityTime!,
-                                            ),
-                                          if (_post!.partnersNeeded != null)
-                                            _InfoRow(
-                                              icon: Icons.people,
-                                              label: 'Looking for',
-                                              value:
-                                                  '${_post!.partnersNeeded} partner${_post!.partnersNeeded == 1 ? '' : 's'}',
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                                if (_post!.kind == AreaPostKind.shop &&
-                                    _post!.businessHours != null) ...[
-                                  const SizedBox(height: 12),
-                                  Row(
-                                    children: [
-                                      const Icon(Icons.access_time, size: 18),
-                                      const SizedBox(width: 4),
-                                      Expanded(child: Text(_post!.businessHours!)),
-                                    ],
-                                  ),
-                                ],
-                                const SizedBox(height: 16),
-                                Row(
-                                  children: [
-                                    const Icon(Icons.person, size: 18),
-                                    const SizedBox(width: 6),
-                                    Expanded(
-                                      child: InkWell(
-                                        onTap: _post!.user == null
-                                            ? null
-                                            : () => context
-                                                .push('/home/users/${_post!.user!.id}'),
-                                        child: Row(
-                                          children: [
-                                            Flexible(
-                                              child: Text(
-                                                _post!.user?.name ?? 'Someone',
-                                                overflow: TextOverflow.ellipsis,
-                                              ),
-                                            ),
-                                            if (_post!.user?.verified == true) ...[
-                                              const SizedBox(width: 4),
-                                              Icon(
-                                                Icons.verified,
-                                                size: 16,
-                                                color: Theme.of(context).colorScheme.primary,
-                                              ),
-                                            ],
-                                          ],
+          ? Center(child: Text(_error!))
+          : _post == null
+          ? const SizedBox.shrink()
+          : MaxWidthBox(
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        if (_post!.imageUrls.isNotEmpty)
+                          SizedBox(
+                            height: 220,
+                            child: PageView(
+                              children: _post!.imageUrls
+                                  .map(
+                                    (url) => ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: CachedNetworkImage(
+                                        imageUrl: url,
+                                        fit: BoxFit.cover,
+                                        errorWidget: (_, _, _) => const ColoredBox(
+                                          color: Color(0xFFEEEEEE),
+                                          child: Icon(Icons.image_not_supported),
                                         ),
                                       ),
                                     ),
-                                    if (_canCall) ...[
-                                      IconButton(
-                                        icon: const Icon(Icons.chat_bubble_outline),
-                                        tooltip: 'Message ${_post!.user?.name ?? ''}',
-                                        onPressed: () => context.push(
-                                          '/home/messages/${_post!.user!.id}',
-                                          extra: _post!.user?.name,
-                                        ),
-                                      ),
-                                      _CallButton(post: _post!),
-                                    ],
-                                  ],
-                                ),
-                                const SizedBox(height: 16),
-                                Row(
-                                  children: [
-                                    ActionChip(
-                                      avatar: Text(
-                                        _post!.myReaction ?? '🙂',
-                                        style: const TextStyle(fontSize: 16),
-                                      ),
-                                      label: Text(_post!.myReaction != null ? 'Reacted' : 'React'),
-                                      onPressed: _showReactionPicker,
-                                    ),
-                                    if (_post!.reactionCount > 0) ...[
-                                      const SizedBox(width: 8),
-                                      InkWell(
-                                        onTap: () => showModalBottomSheet(
-                                          context: context,
-                                          isScrollControlled: true,
-                                          builder: (_) =>
-                                              AreaPostReactorsSheet(areaPostId: widget.postId),
-                                        ),
-                                        child: Text(
-                                          (_isOwner || !(_post!.user?.hideLikeCounts ?? false))
-                                              ? _post!.reactionCounts.entries
-                                                  .map((e) => '${e.key} ${e.value}')
-                                                  .join('  ')
-                                              : 'See who reacted',
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                                const SizedBox(height: 16),
-                                if (_isOwner) ...[
-                                  Text(
-                                    _post!.kind == AreaPostKind.emergencySos
-                                        ? 'People who can help (${_post!.interestCount})'
-                                        : 'Interested (${_post!.interestCount})',
-                                    style: Theme.of(context).textTheme.titleMedium,
-                                  ),
-                                  const SizedBox(height: 8),
-                                  if ((_post!.interestedUsers ?? []).isEmpty)
-                                    Text(
-                                      _post!.kind == AreaPostKind.emergencySos
-                                          ? 'No one has offered to help yet.'
-                                          : 'No one yet - check back soon.',
-                                    )
-                                  else
-                                    ...(_post!.interestedUsers ?? []).map(
-                                      (person) => Card(
-                                        child: ListTile(
-                                          leading: UserAvatar(avatarUrl: person.avatarUrl),
-                                          title: Text(person.name ?? 'Someone'),
-                                          onTap: () =>
-                                              context.push('/home/users/${person.id}'),
-                                          trailing: IconButton.filled(
-                                            icon: const Icon(Icons.call),
-                                            tooltip:
-                                                'Call ${person.name ?? 'them'} (no number shared)',
-                                            onPressed: () {
-                                              final callService = ref.read(callServiceProvider);
-                                              final myName = ref
-                                                      .read(sessionControllerProvider)
-                                                      .value
-                                                      ?.user
-                                                      ?.name ??
-                                                  'Someone';
-                                              callService?.call(person.id, myName);
-                                            },
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                ] else
-                                  Row(
-                                    children: [
-                                      OutlinedButton.icon(
-                                        onPressed: _toggleInterest,
-                                        icon: _post!.myInterest
-                                            ? ClipOval(
-                                                child: Image.asset(
-                                                  'assets/images/nikat_logo.jpg',
-                                                  height: 18,
-                                                  width: 18,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                              )
-                                            : const Icon(Icons.favorite_border),
-                                        label: Text(_interestLabel),
-                                      ),
-                                    ],
-                                  ),
-                                const Divider(height: 32),
-                                Text(
-                                  'Comments (${_comments.length})',
-                                  style: Theme.of(context).textTheme.titleMedium,
-                                ),
-                                const SizedBox(height: 8),
-                                if (_comments.isEmpty)
-                                  const Text('No comments yet.')
-                                else
-                                  ..._comments.map(
-                                    (comment) => Card(
-                                      child: ListTile(
-                                        title: Text(comment.body),
-                                        subtitle: Text(comment.author?.name ?? 'Someone'),
-                                      ),
-                                    ),
-                                  ),
-                              ],
+                                  )
+                                  .toList(),
                             ),
                           ),
-                          SafeArea(
+                        if (_post!.videoUrl != null) ...[
+                          const SizedBox(height: 16),
+                          _VideoAttachment(
+                            url: _post!.videoUrl!,
+                            trimStart: _post!.videoTrimStart,
+                            trimEnd: _post!.videoTrimEnd,
+                          ),
+                        ],
+                        if (_post!.audioUrl != null) ...[
+                          const SizedBox(height: 16),
+                          _AudioAttachment(url: _post!.audioUrl!),
+                        ],
+                        const SizedBox(height: 16),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Chip(label: Text(areaPostKindLabel(_post!.kind))),
+                            if (_post!.aiGenerated == true)
+                              AiGeneratedBadge(confidence: _post!.aiGeneratedConfidence),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Text(_post!.title, style: Theme.of(context).textTheme.headlineSmall),
+                        const SizedBox(height: 8),
+                        Text(_post!.description),
+                        if (_post!.location != null) ...[
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              const Icon(Icons.location_on, size: 18),
+                              const SizedBox(width: 4),
+                              Expanded(child: Text(_post!.location!)),
+                            ],
+                          ),
+                        ],
+                        if (_post!.kind == AreaPostKind.sportsInvite) ...[
+                          const SizedBox(height: 12),
+                          Card(
                             child: Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Row(
+                              padding: const EdgeInsets.all(12),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Expanded(
-                                    child: TextField(
-                                      controller: _commentController,
-                                      decoration: const InputDecoration(
-                                        hintText: 'Add a comment...',
-                                        border: OutlineInputBorder(),
-                                        isDense: true,
-                                      ),
+                                  if (_post!.sportName != null)
+                                    _InfoRow(
+                                      icon: Icons.sports,
+                                      label: context.l10n.activity,
+                                      value: _post!.sportName!,
                                     ),
-                                  ),
-                                  const SizedBox(width: 8),
-                                  IconButton(
-                                    icon: _postingComment
-                                        ? const SizedBox(
-                                            height: 20,
-                                            width: 20,
-                                            child: CircularProgressIndicator(strokeWidth: 2),
-                                          )
-                                        : const Icon(Icons.send),
-                                    onPressed: _postingComment ? null : _addComment,
-                                  ),
+                                  if (_post!.activityTime != null)
+                                    _InfoRow(
+                                      icon: Icons.schedule,
+                                      label: context.l10n.time,
+                                      value: _post!.activityTime!,
+                                    ),
+                                  if (_post!.partnersNeeded != null)
+                                    _InfoRow(
+                                      icon: Icons.people,
+                                      label: context.l10n.lookingFor,
+                                      value:
+                                          '${_post!.partnersNeeded} partner${_post!.partnersNeeded == 1 ? '' : 's'}',
+                                    ),
                                 ],
                               ),
                             ),
                           ),
                         ],
+                        if (_post!.kind == AreaPostKind.shop && _post!.businessHours != null) ...[
+                          const SizedBox(height: 12),
+                          Row(
+                            children: [
+                              const Icon(Icons.access_time, size: 18),
+                              const SizedBox(width: 4),
+                              Expanded(child: Text(_post!.businessHours!)),
+                            ],
+                          ),
+                        ],
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            const Icon(Icons.person, size: 18),
+                            const SizedBox(width: 6),
+                            Expanded(
+                              child: InkWell(
+                                onTap: _post!.user == null
+                                    ? null
+                                    : () => context.push('/home/users/${_post!.user!.id}'),
+                                child: Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        _post!.user?.name ?? context.l10n.someone,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    if (_post!.user?.verified == true) ...[
+                                      const SizedBox(width: 4),
+                                      Icon(
+                                        Icons.verified,
+                                        size: 16,
+                                        color: Theme.of(context).colorScheme.primary,
+                                      ),
+                                    ],
+                                  ],
+                                ),
+                              ),
+                            ),
+                            if (_canCall) ...[
+                              IconButton(
+                                icon: const Icon(Icons.chat_bubble_outline),
+                                tooltip: 'Message ${_post!.user?.name ?? ''}',
+                                onPressed: () => context.push(
+                                  '/home/messages/${_post!.user!.id}',
+                                  extra: _post!.user?.name,
+                                ),
+                              ),
+                              _CallButton(post: _post!),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        Row(
+                          children: [
+                            ActionChip(
+                              avatar: Text(
+                                _post!.myReaction ?? '🙂',
+                                style: const TextStyle(fontSize: 16),
+                              ),
+                              label: Text(
+                                _post!.myReaction != null
+                                    ? context.l10n.reacted
+                                    : context.l10n.react,
+                              ),
+                              onPressed: _showReactionPicker,
+                            ),
+                            if (_post!.reactionCount > 0) ...[
+                              const SizedBox(width: 8),
+                              InkWell(
+                                onTap: () => showModalBottomSheet(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  builder: (_) => AreaPostReactorsSheet(areaPostId: widget.postId),
+                                ),
+                                child: Text(
+                                  (_isOwner || !(_post!.user?.hideLikeCounts ?? false))
+                                      ? _post!.reactionCounts.entries
+                                            .map((e) => '${e.key} ${e.value}')
+                                            .join('  ')
+                                      : context.l10n.seeWhoReacted,
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        if (_isOwner) ...[
+                          Text(
+                            _post!.kind == AreaPostKind.emergencySos
+                                ? context.l10n.peopleWhoCanHelp(_post!.interestCount)
+                                : context.l10n.interested(_post!.interestCount),
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 8),
+                          if ((_post!.interestedUsers ?? []).isEmpty)
+                            Text(
+                              _post!.kind == AreaPostKind.emergencySos
+                                  ? context.l10n.noOneHasOfferedToHelp
+                                  : context.l10n.noOneYetCheckBackSoon,
+                            )
+                          else
+                            ...(_post!.interestedUsers ?? []).map(
+                              (person) => Card(
+                                child: ListTile(
+                                  leading: UserAvatar(avatarUrl: person.avatarUrl),
+                                  title: Text(person.name ?? context.l10n.someone),
+                                  onTap: () => context.push('/home/users/${person.id}'),
+                                  trailing: IconButton.filled(
+                                    icon: const Icon(Icons.call),
+                                    tooltip: 'Call ${person.name ?? 'them'} (no number shared)',
+                                    onPressed: () {
+                                      final callService = ref.read(callServiceProvider);
+                                      final myName =
+                                          ref.read(sessionControllerProvider).value?.user?.name ??
+                                          'Someone';
+                                      callService?.call(person.id, myName);
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ] else
+                          Row(
+                            children: [
+                              OutlinedButton.icon(
+                                onPressed: _toggleInterest,
+                                icon: _post!.myInterest
+                                    ? ClipOval(
+                                        child: Image.asset(
+                                          'assets/images/nikat_logo.jpg',
+                                          height: 18,
+                                          width: 18,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      )
+                                    : const Icon(Icons.favorite_border),
+                                label: Text(_interestLabel),
+                              ),
+                            ],
+                          ),
+                        const Divider(height: 32),
+                        Text(
+                          context.l10n.comments(_comments.length),
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        if (_comments.isEmpty)
+                          Text(context.l10n.noCommentsYet)
+                        else
+                          ..._comments.map(
+                            (comment) => Card(
+                              child: ListTile(
+                                title: Text(comment.body),
+                                subtitle: Text(comment.author?.name ?? context.l10n.someone),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  SafeArea(
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              controller: _commentController,
+                              decoration: InputDecoration(
+                                hintText: context.l10n.addAComment,
+                                border: OutlineInputBorder(),
+                                isDense: true,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton(
+                            icon: _postingComment
+                                ? const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(strokeWidth: 2),
+                                  )
+                                : const Icon(Icons.send),
+                            onPressed: _postingComment ? null : _addComment,
+                          ),
+                        ],
                       ),
                     ),
+                  ),
+                ],
+              ),
+            ),
     );
   }
 
@@ -541,10 +536,10 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
       AreaPostKind.emergencySos => "I'm nearby, I can help",
       _ => "I'm interested",
     };
-    final selectedLabel =
-        _post!.kind == AreaPostKind.emergencySos ? 'Offered to help' : 'Interested';
-    final countText =
-        (_post!.user?.hideLikeCounts ?? false) ? '' : ' (${_post!.interestCount})';
+    final selectedLabel = _post!.kind == AreaPostKind.emergencySos
+        ? 'Offered to help'
+        : 'Interested';
+    final countText = (_post!.user?.hideLikeCounts ?? false) ? '' : ' (${_post!.interestCount})';
     return _post!.myInterest ? '$selectedLabel$countText' : '$label$countText';
   }
 }
@@ -707,7 +702,7 @@ class _AudioAttachmentState extends State<_AudioAttachment> with WidgetsBindingO
             }
           },
         ),
-        title: const Text('Voice note'),
+        title: Text(context.l10n.voiceNote),
       ),
     );
   }

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'feedback_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class SendFeedbackScreen extends ConsumerStatefulWidget {
   const SendFeedbackScreen({super.key});
 
@@ -25,22 +27,24 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
   Future<void> _submit() async {
     final message = _messageController.text.trim();
     if (message.length < 2) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please write a bit more detail.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.pleaseWriteABitMoreDetail)));
       return;
     }
     setState(() => _submitting = true);
     try {
-      await ref.read(feedbackRepositoryProvider).submit(
+      await ref
+          .read(feedbackRepositoryProvider)
+          .submit(
             _category,
             message,
             rating: _category == FeedbackCategory.review ? _rating : null,
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Thanks! Your feedback has been sent to our team.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.thanksYourFeedbackHasBeenSent)));
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
@@ -53,12 +57,12 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Send feedback')),
+      appBar: AppBar(title: Text(context.l10n.sendFeedback)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Text('What is this about?', style: Theme.of(context).textTheme.titleMedium),
+            Text(context.l10n.whatIsThisAbout, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -73,7 +77,7 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
             ),
             if (_category == FeedbackCategory.review) ...[
               const SizedBox(height: 20),
-              Text('Your rating', style: Theme.of(context).textTheme.titleMedium),
+              Text(context.l10n.yourRating, style: Theme.of(context).textTheme.titleMedium),
               const SizedBox(height: 8),
               Row(
                 children: [
@@ -89,14 +93,14 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
               ),
             ],
             const SizedBox(height: 20),
-            Text('Details', style: Theme.of(context).textTheme.titleMedium),
+            Text(context.l10n.details, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 8),
             TextField(
               controller: _messageController,
               maxLines: 6,
               maxLength: 2000,
-              decoration: const InputDecoration(
-                hintText: 'Tell us what happened, or what you\'d like to see...',
+              decoration: InputDecoration(
+                hintText: context.l10n.tellUsWhatHappenedOrWhat,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -109,7 +113,7 @@ class _SendFeedbackScreenState extends ConsumerState<SendFeedbackScreen> {
                       width: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Submit'),
+                  : Text(context.l10n.actionSubmit),
             ),
           ],
         ),

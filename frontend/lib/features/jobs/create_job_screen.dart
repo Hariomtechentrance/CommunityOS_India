@@ -6,6 +6,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/job.dart';
 import 'jobs_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateJobScreen extends ConsumerStatefulWidget {
   const CreateJobScreen({super.key});
 
@@ -41,15 +43,17 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
     final area = ref.read(sessionControllerProvider).value?.user?.area;
     if (area == null) return;
     if (_titleController.text.trim().isEmpty || _descriptionController.text.trim().isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Title and description are required.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.titleAndDescriptionAreRequired)));
       return;
     }
 
     setState(() => _submitting = true);
     try {
-      await ref.read(jobsRepositoryProvider).create(
+      await ref
+          .read(jobsRepositoryProvider)
+          .create(
             area: area,
             title: _titleController.text.trim(),
             description: _descriptionController.text.trim(),
@@ -62,9 +66,7 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
             contactPhone: _phoneController.text.trim(),
           );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Job posted!')),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.jobPosted)));
       Navigator.of(context).pop(true);
     } catch (e) {
       if (!mounted) return;
@@ -77,7 +79,7 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Post a job')),
+      appBar: AppBar(title: Text(context.l10n.postAJob)),
       body: MaxWidthBox(
         child: ListView(
           padding: const EdgeInsets.all(16),
@@ -97,9 +99,9 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
             const SizedBox(height: 16),
             TextField(
               controller: _titleController,
-              decoration: const InputDecoration(
-                labelText: 'Title',
-                hintText: 'Delivery staff needed',
+              decoration: InputDecoration(
+                labelText: context.l10n.title,
+                hintText: context.l10n.deliveryStaffNeeded,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -107,16 +109,16 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
             TextField(
               controller: _descriptionController,
               maxLines: 4,
-              decoration: const InputDecoration(
-                labelText: 'Description',
+              decoration: InputDecoration(
+                labelText: context.l10n.description,
                 border: OutlineInputBorder(),
               ),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _companyController,
-              decoration: const InputDecoration(
-                labelText: 'Company / business name (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.companyBusinessNameOptional,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -127,8 +129,8 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
                   child: TextField(
                     controller: _salaryMinController,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Salary min (₹, optional)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.salaryMinOptional,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -138,8 +140,8 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
                   child: TextField(
                     controller: _salaryMaxController,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Salary max (₹, optional)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.salaryMaxOptional,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -149,20 +151,23 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
               initialValue: _salaryPeriod,
-              decoration: const InputDecoration(labelText: 'Salary period', border: OutlineInputBorder()),
-              items: const [
-                DropdownMenuItem(value: 'monthly', child: Text('Monthly')),
-                DropdownMenuItem(value: 'daily', child: Text('Daily')),
-                DropdownMenuItem(value: 'project', child: Text('Per project')),
+              decoration: InputDecoration(
+                labelText: context.l10n.salaryPeriod,
+                border: OutlineInputBorder(),
+              ),
+              items: [
+                DropdownMenuItem(value: 'monthly', child: Text(context.l10n.monthly)),
+                DropdownMenuItem(value: 'daily', child: Text(context.l10n.daily)),
+                DropdownMenuItem(value: 'project', child: Text(context.l10n.perProject)),
               ],
               onChanged: (v) => setState(() => _salaryPeriod = v ?? 'monthly'),
             ),
             const SizedBox(height: 12),
             TextField(
               controller: _locationController,
-              decoration: const InputDecoration(
-                labelText: 'Location (optional)',
-                hintText: 'Near Satpur MIDC signal',
+              decoration: InputDecoration(
+                labelText: context.l10n.locationOptional,
+                hintText: context.l10n.nearSatpurMidcSignal,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -170,8 +175,8 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
             TextField(
               controller: _phoneController,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'Contact phone (optional)',
+              decoration: InputDecoration(
+                labelText: context.l10n.contactPhoneOptional,
                 border: OutlineInputBorder(),
               ),
             ),
@@ -184,7 +189,7 @@ class _CreateJobScreenState extends ConsumerState<CreateJobScreen> {
                       width: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Text('Post job'),
+                  : Text(context.l10n.postJob),
             ),
           ],
         ),

@@ -20,6 +20,8 @@ import '../reputation/reputation_badges.dart';
 import '../users/user_repository.dart';
 import '../wallet/wallet_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Another user's profile - reachable from anywhere their name/avatar is
 /// tappable (post authors, neighbours, followers/following lists). Shows
 /// follow state + counts; editing your own profile still lives at
@@ -42,8 +44,7 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
   FollowStats? _stats;
   BusinessProfile? _business;
 
-  bool get _isSelf =>
-      widget.userId == ref.read(sessionControllerProvider).value?.user?.id;
+  bool get _isSelf => widget.userId == ref.read(sessionControllerProvider).value?.user?.id;
 
   @override
   void initState() {
@@ -100,18 +101,16 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Block this account?'),
-        content: Text(
-          "$name won't be able to message you or see your posts, and you won't see theirs.",
-        ),
+        title: Text(context.l10n.blockThisAccount),
+        content: Text(context.l10n.wonTBeAbleToMessage(name)),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.actionCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(true),
-            child: const Text('Block'),
+            child: Text(context.l10n.block),
           ),
         ],
       ),
@@ -122,7 +121,9 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     try {
       await ref.read(blocksRepositoryProvider).block(widget.userId);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Blocked $name.')));
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.blocked(name))));
       Navigator.of(context).pop();
     } catch (e) {
       if (!mounted) return;
@@ -137,9 +138,9 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     try {
       await ref.read(mutesRepositoryProvider).mute(widget.userId);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Muted $name. You won't see their posts in your feed.")),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.mutedYouWonTSeeTheir(name))));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
@@ -162,13 +163,15 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('Gift coins to ${toUserName ?? 'this person'}',
-                style: Theme.of(context).textTheme.titleMedium),
+            Text(
+              'Gift coins to ${toUserName ?? 'this person'}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
             const SizedBox(height: 12),
             TextField(
               controller: amountController,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Amount (🪙)'),
+              decoration: InputDecoration(labelText: context.l10n.amount),
             ),
             const SizedBox(height: 12),
             FilledButton(
@@ -176,7 +179,7 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
                 final value = int.tryParse(amountController.text.trim());
                 Navigator.of(context).pop(value);
               },
-              child: const Text('Send'),
+              child: Text(context.l10n.send),
             ),
           ],
         ),
@@ -187,9 +190,9 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
     try {
       await ref.read(walletRepositoryProvider).gift(toUserId, amount);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Sent $amount coins to ${toUserName ?? 'them'}.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Sent $amount coins to ${toUserName ?? 'them'}.')));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
@@ -200,7 +203,7 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(_user?.name ?? 'Profile'),
+        title: Text(_user?.name ?? context.l10n.navProfile),
         actions: [
           if (!_loading && !_isSelf)
             PopupMenuButton<String>(
@@ -214,10 +217,10 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
                     _confirmBlock();
                 }
               },
-              itemBuilder: (context) => const [
-                PopupMenuItem(value: 'mute', child: Text('Mute')),
-                PopupMenuItem(value: 'report', child: Text('Report')),
-                PopupMenuItem(value: 'block', child: Text('Block')),
+              itemBuilder: (context) => [
+                PopupMenuItem(value: 'mute', child: Text(context.l10n.mute)),
+                PopupMenuItem(value: 'report', child: Text(context.l10n.report)),
+                PopupMenuItem(value: 'block', child: Text(context.l10n.block)),
               ],
             ),
         ],
@@ -226,8 +229,8 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : _buildBody(context),
+            ? Center(child: Text(_error!))
+            : _buildBody(context),
       ),
     );
   }
@@ -246,7 +249,10 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
             children: [
               UserAvatar(avatarUrl: user.avatarUrl, radius: 44),
               const SizedBox(height: 12),
-              Text(user.name ?? 'Someone', style: Theme.of(context).textTheme.headlineSmall),
+              Text(
+                user.name ?? context.l10n.someone,
+                style: Theme.of(context).textTheme.headlineSmall,
+              ),
               if (user.username != null) ...[
                 const SizedBox(height: 2),
                 Text('@${user.username}', style: const TextStyle(color: Colors.black54)),
@@ -264,13 +270,13 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
           children: [
             _StatColumn(
               value: stats.followerCount,
-              label: 'Followers',
+              label: context.l10n.followers,
               onTap: () => context.push('/home/users/${widget.userId}/followers'),
             ),
             const SizedBox(width: 40),
             _StatColumn(
               value: stats.followingCount,
-              label: 'Following',
+              label: context.l10n.following,
               onTap: () => context.push('/home/users/${widget.userId}/following'),
             ),
           ],
@@ -297,34 +303,30 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
                 child: stats.isFollowing == true
                     ? OutlinedButton(
                         onPressed: _acting ? null : _toggleFollow,
-                        child: const Text('Following'),
+                        child: Text(context.l10n.following),
                       )
                     : FilledButton(
                         onPressed: _acting ? null : _toggleFollow,
-                        child: const Text('Follow'),
+                        child: Text(context.l10n.follow),
                       ),
               ),
               const SizedBox(width: 12),
               IconButton.filled(
                 icon: const Icon(Icons.chat_bubble_outline),
-                tooltip: 'Message',
-                onPressed: () => context.push(
-                  '/home/messages/${user.id}',
-                  extra: user.name,
-                ),
+                tooltip: context.l10n.message,
+                onPressed: () => context.push('/home/messages/${user.id}', extra: user.name),
               ),
               const SizedBox(width: 8),
               IconButton.filled(
                 icon: const Icon(Icons.call),
-                tooltip: 'Call (no number shared)',
+                tooltip: context.l10n.callNoNumberShared,
                 style: IconButton.styleFrom(backgroundColor: nikatOrange),
-                onPressed:
-                    callService == null ? null : () => callService.call(user.id, myName),
+                onPressed: callService == null ? null : () => callService.call(user.id, myName),
               ),
               const SizedBox(width: 8),
               IconButton.filled(
                 icon: const Text('🪙'),
-                tooltip: 'Gift coins',
+                tooltip: context.l10n.giftCoins,
                 onPressed: () => _showGiftSheet(user.id, user.name),
               ),
             ],
@@ -353,10 +355,9 @@ class _StatColumn extends StatelessWidget {
           children: [
             Text(
               '$value',
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.w700, color: nikatNavy),
+              style: Theme.of(
+                context,
+              ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: nikatNavy),
             ),
             Text(label, style: const TextStyle(color: Colors.black54)),
           ],

@@ -8,6 +8,8 @@ import '../../models/notice.dart';
 import 'create_notice_screen.dart';
 import 'notice_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class NoticesListScreen extends ConsumerStatefulWidget {
   const NoticesListScreen({super.key});
 
@@ -50,51 +52,48 @@ class _NoticesListScreenState extends ConsumerState<NoticesListScreen> {
     );
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Notices')),
+      appBar: AppBar(title: Text(context.l10n.notices)),
       floatingActionButton: canPost
           ? FloatingActionButton.extended(
               onPressed: () async {
-                final posted = await Navigator.of(context).push<bool>(
-                  MaterialPageRoute(builder: (_) => const CreateNoticeScreen()),
-                );
+                final posted = await Navigator.of(
+                  context,
+                ).push<bool>(MaterialPageRoute(builder: (_) => const CreateNoticeScreen()));
                 if (posted == true) _load();
               },
               icon: const Icon(Icons.add),
-              label: const Text('New notice'),
+              label: Text(context.l10n.newNotice),
             )
           : null,
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _notices.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No notices yet.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _notices.length,
-                        itemBuilder: (context, index) {
-                          final notice = _notices[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            child: ListTile(
-                              leading: notice.pinned
-                                  ? const Icon(Icons.push_pin, color: Colors.orange)
-                                  : const Icon(Icons.notifications_none),
-                              title: Text(notice.title),
-                              subtitle: Text(notice.body),
-                            ),
-                          );
-                        },
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _notices.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.noNoticesYet)),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _notices.length,
+                  itemBuilder: (context, index) {
+                    final notice = _notices[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: ListTile(
+                        leading: notice.pinned
+                            ? const Icon(Icons.push_pin, color: Colors.orange)
+                            : const Icon(Icons.notifications_none),
+                        title: Text(notice.title),
+                        subtitle: Text(notice.body),
                       ),
+                    );
+                  },
+                ),
         ),
       ),
     );

@@ -14,6 +14,8 @@ import '../../models/area_post.dart';
 import 'area_post_kind_ui.dart';
 import 'area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateAreaPostScreen extends ConsumerStatefulWidget {
   final AreaPostKind initialKind;
 
@@ -112,7 +114,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
       return;
     }
     if (!await _recorder.hasPermission()) {
-      setState(() => _error = 'Microphone permission is needed to record a voice note.');
+      setState(() => _error = l10n.microphonePermissionIsNeededToRecord);
       return;
     }
     await _recorder.start(voiceNoteRecordConfig, path: 'voice-note.m4a');
@@ -148,7 +150,9 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
         final bytes = await XFile(_audioPath!).readAsBytes();
         audioUrl = await upload.uploadAudio(bytes, 'voice-note.m4a');
       }
-      await ref.read(areaRepositoryProvider).create(
+      await ref
+          .read(areaRepositoryProvider)
+          .create(
             area: user!.area!,
             kind: _kind,
             title: _titleController.text.trim(),
@@ -207,7 +211,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
     final hasPincode = (ref.watch(sessionControllerProvider).value?.user?.pincode ?? '').isNotEmpty;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('New post')),
+      appBar: AppBar(title: Text(context.l10n.newPost)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -234,7 +238,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                 TextField(
                   controller: _titleController,
                   decoration: InputDecoration(
-                    labelText: 'Title',
+                    labelText: context.l10n.title,
                     border: const OutlineInputBorder(),
                     suffixIcon: DictationButton(controller: _titleController),
                   ),
@@ -244,7 +248,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   controller: _descriptionController,
                   maxLines: 4,
                   decoration: InputDecoration(
-                    labelText: 'Details',
+                    labelText: context.l10n.details,
                     border: const OutlineInputBorder(),
                     suffixIcon: DictationButton(controller: _descriptionController),
                   ),
@@ -252,9 +256,9 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                 const SizedBox(height: 12),
                 TextField(
                   controller: _locationController,
-                  decoration: const InputDecoration(
-                    labelText: 'Location (optional)',
-                    hintText: 'Near Satpur MIDC signal',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.locationOptional,
+                    hintText: context.l10n.nearSatpurMidcSignal,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -262,18 +266,18 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _sportController,
-                    decoration: const InputDecoration(
-                      labelText: 'Activity',
-                      hintText: 'Badminton',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.activity,
+                      hintText: context.l10n.badminton,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _activityTimeController,
-                    decoration: const InputDecoration(
-                      labelText: 'Time (optional)',
-                      hintText: '6:00 PM - 7:00 PM',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.timeOptional,
+                      hintText: context.l10n.text600Pm700Pm,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -281,8 +285,8 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   TextField(
                     controller: _partnersNeededController,
                     keyboardType: TextInputType.number,
-                    decoration: const InputDecoration(
-                      labelText: 'Partners needed',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.partnersNeeded,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -291,9 +295,9 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _serviceController,
-                    decoration: const InputDecoration(
-                      labelText: 'Service needed',
-                      hintText: 'Maid / Driver / Housekeeping',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.serviceNeeded,
+                      hintText: context.l10n.maidDriverHousekeeping,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -302,60 +306,59 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   const SizedBox(height: 12),
                   TextField(
                     controller: _businessCategoryController,
-                    decoration: const InputDecoration(
-                      labelText: 'Business category (optional)',
-                      hintText: 'Restaurant / Clinic / Grocery',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.businessCategoryOptional,
+                      hintText: context.l10n.restaurantClinicGrocery,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _offerController,
-                    decoration: const InputDecoration(
-                      labelText: 'Ongoing offer (optional)',
-                      hintText: '20% off this week',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.ongoingOfferOptional,
+                      hintText: context.l10n.text20OffThisWeek,
                       border: OutlineInputBorder(),
                     ),
                   ),
                   const SizedBox(height: 12),
                   TextField(
                     controller: _businessHoursController,
-                    decoration: const InputDecoration(
-                      labelText: 'Business hours (optional)',
-                      hintText: '8 AM - 10 PM',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.businessHoursOptional,
+                      hintText: context.l10n.text8Am10Pm,
                       border: OutlineInputBorder(),
                     ),
                   ),
                 ],
                 const SizedBox(height: 16),
-                Text('Visible to', style: Theme.of(context).textTheme.labelLarge),
+                Text(context.l10n.visibleTo, style: Theme.of(context).textTheme.labelLarge),
                 const SizedBox(height: 8),
                 SegmentedButton<AreaPostVisibility>(
-                  segments: const [
+                  segments: [
                     ButtonSegment(
                       value: AreaPostVisibility.nearby,
-                      label: Text('Nearby'),
+                      label: Text(context.l10n.nearby),
                       icon: Icon(Icons.travel_explore, size: 18),
                     ),
                     ButtonSegment(
                       value: AreaPostVisibility.pincodeOnly,
-                      label: Text('My pincode only'),
+                      label: Text(context.l10n.myPincodeOnly),
                       icon: Icon(Icons.local_post_office, size: 18),
                     ),
                     ButtonSegment(
                       value: AreaPostVisibility.allIndia,
-                      label: Text('All over India'),
+                      label: Text(context.l10n.allOverIndia),
                       icon: Icon(Icons.public, size: 18),
                     ),
                   ],
                   selected: {_visibility},
-                  onSelectionChanged: (selection) =>
-                      setState(() => _visibility = selection.first),
+                  onSelectionChanged: (selection) => setState(() => _visibility = selection.first),
                 ),
                 if (_visibility == AreaPostVisibility.nearby) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Visible to anyone within ${_radiusKm.round()} km',
+                    context.l10n.visibleToAnyoneWithinKm(_radiusKm.round()),
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   Slider(
@@ -363,27 +366,29 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                     min: 1,
                     max: 25,
                     divisions: 24,
-                    label: '${_radiusKm.round()} km',
+                    label: context.l10n.km(_radiusKm.round()),
                     onChanged: (value) => setState(() => _radiusKm = value),
                   ),
                 ],
                 if (_visibility == AreaPostVisibility.pincodeOnly && !hasPincode) ...[
                   const SizedBox(height: 4),
                   Text(
-                    'You haven\'t saved a pincode yet, so this will behave like '
-                    '"Nearby" until you add one in My Profile.',
+                    context.l10n.youHavenTSavedAPincode,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
                 if (_visibility == AreaPostVisibility.allIndia) ...[
                   const SizedBox(height: 8),
                   Text(
-                    'Visible to every user across India, not just your area.',
+                    context.l10n.visibleToEveryUserAcrossIndia,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
                 const SizedBox(height: 16),
-                Text('Attach media (optional)', style: Theme.of(context).textTheme.labelLarge),
+                Text(
+                  context.l10n.attachMediaOptional,
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
                 const SizedBox(height: 8),
                 Wrap(
                   spacing: 8,
@@ -393,18 +398,24 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                       onPressed: _pickImages,
                       icon: const Icon(Icons.add_a_photo),
                       label: Text(
-                        _images.isEmpty ? 'Add photos' : '${_images.length} photo(s) selected',
+                        _images.isEmpty
+                            ? context.l10n.addPhotos
+                            : context.l10n.photoSSelected(_images.length),
                       ),
                     ),
                     OutlinedButton.icon(
                       onPressed: _video == null ? _pickVideo : _removeVideo,
                       icon: Icon(_video == null ? Icons.videocam : Icons.close),
-                      label: Text(_video == null ? 'Add video' : 'Remove video'),
+                      label: Text(
+                        _video == null ? context.l10n.addVideo : context.l10n.removeVideo,
+                      ),
                     ),
                     OutlinedButton.icon(
                       onPressed: _toggleRecording,
                       icon: Icon(_recording ? Icons.stop_circle : Icons.mic),
-                      label: Text(_recording ? 'Stop recording' : 'Record voice note'),
+                      label: Text(
+                        _recording ? context.l10n.stopRecording : context.l10n.recordVoiceNote,
+                      ),
                     ),
                   ],
                 ),
@@ -416,8 +427,10 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Trim: ${_trimRange.start.toStringAsFixed(1)}s - '
-                    '${_trimRange.end.toStringAsFixed(1)}s',
+                    context.l10n.trimSS(
+                      _trimRange.start.toStringAsFixed(1),
+                      _trimRange.end.toStringAsFixed(1),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   RangeSlider(
@@ -435,7 +448,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                         icon: const Icon(Icons.play_arrow),
                         onPressed: () => _audioPlayer.play(ap.UrlSource(_audioPath!)),
                       ),
-                      const Expanded(child: Text('Voice note recorded')),
+                      Expanded(child: Text(context.l10n.voiceNoteRecorded)),
                       IconButton(icon: const Icon(Icons.delete_outline), onPressed: _removeAudio),
                     ],
                   ),
@@ -449,7 +462,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                   onPressed: _loading ? null : _submit,
                   child: _loading
                       ? UploadProgressLabel(stage: _uploadStage, fraction: _uploadFraction)
-                      : const Text('Post'),
+                      : Text(context.l10n.post),
                 ),
               ],
             ),

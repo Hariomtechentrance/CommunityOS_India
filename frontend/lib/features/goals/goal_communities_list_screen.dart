@@ -7,6 +7,8 @@ import '../../models/goal_community.dart';
 import 'create_goal_community_screen.dart';
 import 'goal_communities_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class GoalCommunitiesListScreen extends ConsumerStatefulWidget {
   const GoalCommunitiesListScreen({super.key});
 
@@ -43,16 +45,16 @@ class _GoalCommunitiesListScreenState extends ConsumerState<GoalCommunitiesListS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Goal communities')),
+      appBar: AppBar(title: Text(context.l10n.goalCommunities)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final created = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreateGoalCommunityScreen()),
-          );
+          final created = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreateGoalCommunityScreen()));
           if (created == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('Start a goal'),
+        label: Text(context.l10n.startAGoal),
       ),
       body: MaxWidthBox(
         child: RefreshIndicator(
@@ -60,44 +62,40 @@ class _GoalCommunitiesListScreenState extends ConsumerState<GoalCommunitiesListS
           child: _loading
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(child: Text(_error!))
-                  : _communities.isEmpty
-                      ? ListView(
-                          children: const [
-                            Padding(
-                              padding: EdgeInsets.all(24),
-                              child: Text(
-                                'No goal communities yet. Start one - a 100-day coding '
-                                'challenge, a 30-day fitness streak, anything with a daily '
-                                'check-in.',
-                              ),
-                            ),
-                          ],
-                        )
-                      : ListView.builder(
-                          itemCount: _communities.length,
-                          itemBuilder: (context, index) {
-                            final c = _communities[index];
-                            return Card(
-                              margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                              child: ListTile(
-                                title: Text(c.title),
-                                subtitle: Text(
-                                  '${c.durationDays} days · ${c.memberCount} members'
-                                  '${c.joinCostCoins > 0 ? ' · 🪙 ${c.joinCostCoins} to join' : ''}'
-                                  '${c.joined ? ' · your streak: ${c.myStreak ?? 0} 🔥' : ''}',
-                                ),
-                                trailing: c.joined
-                                    ? const Icon(Icons.check_circle, color: Colors.green)
-                                    : null,
-                                onTap: () async {
-                                  await context.push('/home/goals/${c.id}');
-                                  _load();
-                                },
-                              ),
-                            );
-                          },
+              ? Center(child: Text(_error!))
+              : _communities.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Text(context.l10n.noGoalCommunitiesYetStartOne),
+                    ),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _communities.length,
+                  itemBuilder: (context, index) {
+                    final c = _communities[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      child: ListTile(
+                        title: Text(c.title),
+                        subtitle: Text(
+                          '${c.durationDays} days · ${c.memberCount} members'
+                          '${c.joinCostCoins > 0 ? ' · 🪙 ${c.joinCostCoins} to join' : ''}'
+                          '${c.joined ? ' · your streak: ${c.myStreak ?? 0} 🔥' : ''}',
                         ),
+                        trailing: c.joined
+                            ? const Icon(Icons.check_circle, color: Colors.green)
+                            : null,
+                        onTap: () async {
+                          await context.push('/home/goals/${c.id}');
+                          _load();
+                        },
+                      ),
+                    );
+                  },
+                ),
         ),
       ),
     );

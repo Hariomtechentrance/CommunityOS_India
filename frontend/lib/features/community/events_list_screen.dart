@@ -8,6 +8,8 @@ import '../../models/event.dart';
 import 'create_event_screen.dart';
 import 'event_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class EventsListScreen extends ConsumerStatefulWidget {
   const EventsListScreen({super.key});
 
@@ -48,49 +50,43 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen> {
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
-          final created = await Navigator.of(context).push<bool>(
-            MaterialPageRoute(builder: (_) => const CreateEventScreen()),
-          );
+          final created = await Navigator.of(
+            context,
+          ).push<bool>(MaterialPageRoute(builder: (_) => const CreateEventScreen()));
           if (created == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('New event'),
+        label: Text(context.l10n.newEvent),
       ),
       body: MaxWidthBox(
         child: RefreshIndicator(
-        onRefresh: _load,
-        child: _loading
-            ? const Center(child: CircularProgressIndicator())
-            : _error != null
-                ? Center(child: Text(_error!))
-                : _events.isEmpty
-                    ? ListView(
-                        children: const [
-                          Padding(
-                            padding: EdgeInsets.all(24),
-                            child: Text('No events yet.'),
-                          ),
-                        ],
-                      )
-                    : ListView.builder(
-                        itemCount: _events.length,
-                        itemBuilder: (context, index) {
-                          final event = _events[index];
-                          return Card(
-                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            child: ListTile(
-                              onTap: () =>
-                                  context.push('/home/society/community/events/${event.id}'),
-                              title: Text(event.title),
-                              subtitle: Text(
-                                '${event.startAt.toLocal()}\n${event.location}',
-                              ),
-                              isThreeLine: true,
-                              trailing: Text('${event.countFor(RsvpStatus.going)} going'),
-                            ),
-                          );
-                        },
+          onRefresh: _load,
+          child: _loading
+              ? const Center(child: CircularProgressIndicator())
+              : _error != null
+              ? Center(child: Text(_error!))
+              : _events.isEmpty
+              ? ListView(
+                  children: [
+                    Padding(padding: EdgeInsets.all(24), child: Text(context.l10n.noEventsYet)),
+                  ],
+                )
+              : ListView.builder(
+                  itemCount: _events.length,
+                  itemBuilder: (context, index) {
+                    final event = _events[index];
+                    return Card(
+                      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                      child: ListTile(
+                        onTap: () => context.push('/home/society/community/events/${event.id}'),
+                        title: Text(event.title),
+                        subtitle: Text('${event.startAt.toLocal()}\n${event.location}'),
+                        isThreeLine: true,
+                        trailing: Text(context.l10n.going(event.countFor(RsvpStatus.going))),
                       ),
+                    );
+                  },
+                ),
         ),
       ),
     );

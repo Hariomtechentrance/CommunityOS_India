@@ -7,14 +7,9 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../users/user_repository.dart';
 
-const _diceBearStyles = [
-  'adventurer',
-  'avataaars',
-  'bottts',
-  'fun-emoji',
-  'lorelei',
-  'micah',
-];
+import 'package:frontend/l10n/l10n.dart';
+
+const _diceBearStyles = ['adventurer', 'avataaars', 'bottts', 'fun-emoji', 'lorelei', 'micah'];
 
 String _avatarUrlFor(String style, String seed) =>
     'https://api.dicebear.com/9.x/$style/png?seed=${Uri.encodeComponent(seed)}';
@@ -64,25 +59,22 @@ class _AvatarPickerScreenState extends ConsumerState<AvatarPickerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Generate an avatar')),
+      appBar: AppBar(title: Text(context.l10n.generateAnAvatar)),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            CircleAvatar(
-              radius: 64,
-              backgroundImage: NetworkImage(_avatarUrlFor(_style, _seed)),
-            ),
+            CircleAvatar(radius: 64, backgroundImage: NetworkImage(_avatarUrlFor(_style, _seed))),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: _shuffle,
               icon: const Icon(Icons.shuffle),
-              label: const Text('Shuffle'),
+              label: Text(context.l10n.shuffle),
             ),
             const SizedBox(height: 24),
             Align(
               alignment: Alignment.centerLeft,
-              child: Text('Style', style: Theme.of(context).textTheme.titleMedium),
+              child: Text(context.l10n.style, style: Theme.of(context).textTheme.titleMedium),
             ),
             const SizedBox(height: 8),
             Expanded(
@@ -137,7 +129,7 @@ class _AvatarPickerScreenState extends ConsumerState<AvatarPickerScreen> {
                         width: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : const Text('Use this avatar'),
+                    : Text(context.l10n.useThisAvatar),
               ),
             ),
           ],

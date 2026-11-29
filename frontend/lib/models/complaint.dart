@@ -1,5 +1,7 @@
 import 'user.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 enum ComplaintStatus { open, inProgress, resolved, closed }
 
 ComplaintStatus complaintStatusFromJson(String value) {
@@ -31,13 +33,13 @@ String complaintStatusToJson(ComplaintStatus status) {
 String complaintStatusLabel(ComplaintStatus status) {
   switch (status) {
     case ComplaintStatus.inProgress:
-      return 'In Progress';
+      return l10n.inProgress;
     case ComplaintStatus.resolved:
-      return 'Resolved';
+      return l10n.resolved;
     case ComplaintStatus.closed:
-      return 'Closed';
+      return l10n.closed;
     case ComplaintStatus.open:
-      return 'Open';
+      return l10n.open;
   }
 }
 
@@ -59,13 +61,13 @@ class Complaint {
   });
 
   factory Complaint.fromJson(Map<String, dynamic> json) => Complaint(
-        id: json['id'] as String,
-        category: json['category'] as String,
-        description: json['description'] as String,
-        status: complaintStatusFromJson(json['status'] as String),
-        createdAt: DateTime.parse(json['createdAt'] as String),
-        raisedBy: json['raisedBy'] != null
-            ? AppUser.fromJson(json['raisedBy'] as Map<String, dynamic>)
-            : null,
-      );
+    id: json['id'] as String,
+    category: json['category'] as String,
+    description: json['description'] as String,
+    status: complaintStatusFromJson(json['status'] as String),
+    createdAt: DateTime.parse(json['createdAt'] as String),
+    raisedBy: json['raisedBy'] != null
+        ? AppUser.fromJson(json['raisedBy'] as Map<String, dynamic>)
+        : null,
+  );
 }

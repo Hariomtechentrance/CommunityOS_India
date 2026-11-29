@@ -10,6 +10,8 @@ import '../../models/area_post.dart';
 import '../../models/emergency_alert.dart';
 import 'emergency_service.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// App-wide overlay (mounted via MaterialApp.router's `builder`, alongside
 /// CallOverlay) that shows a full-screen siren banner the instant an
 /// emergency SOS alert arrives for this user's pincode.
@@ -91,11 +93,11 @@ class _EmergencyAlertOverlayState extends ConsumerState<EmergencyAlertOverlay> {
                       const Icon(Icons.emergency, color: Colors.white, size: 72),
                       const SizedBox(height: 16),
                       Text(
-                        'EMERGENCY NEAR YOU',
-                        style: Theme.of(context)
-                            .textTheme
-                            .headlineMedium
-                            ?.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                        context.l10n.emergencyNearYou,
+                        style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 8),
@@ -104,10 +106,9 @@ class _EmergencyAlertOverlayState extends ConsumerState<EmergencyAlertOverlay> {
                           emergencyCategoryFromJson(alert.emergencyCategory) ??
                               EmergencyCategory.other,
                         ),
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleLarge
-                            ?.copyWith(color: Colors.white),
+                        style: Theme.of(
+                          context,
+                        ).textTheme.titleLarge?.copyWith(color: Colors.white),
                       ),
                       const SizedBox(height: 12),
                       Text(
@@ -116,10 +117,7 @@ class _EmergencyAlertOverlayState extends ConsumerState<EmergencyAlertOverlay> {
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 4),
-                      Text(
-                        alert.area,
-                        style: const TextStyle(color: Colors.white70),
-                      ),
+                      Text(alert.area, style: const TextStyle(color: Colors.white70)),
                       const SizedBox(height: 32),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -134,13 +132,13 @@ class _EmergencyAlertOverlayState extends ConsumerState<EmergencyAlertOverlay> {
                               _dismiss();
                               context.push('/home/posts/$postId');
                             },
-                            child: const Text('View'),
+                            child: Text(context.l10n.view),
                           ),
                           const SizedBox(width: 16),
                           OutlinedButton(
                             style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
                             onPressed: _dismiss,
-                            child: const Text('Dismiss'),
+                            child: Text(context.l10n.dismiss),
                           ),
                         ],
                       ),

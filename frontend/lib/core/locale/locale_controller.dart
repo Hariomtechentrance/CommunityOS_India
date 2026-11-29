@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Languages with a translated ARB file - see lib/l10n/. Adding a new
-/// regional language is just a new app_<code>.arb file + an entry here,
-/// no other code changes needed.
-const supportedAppLocales = [Locale('en'), Locale('hi')];
+import '../../l10n/l10n.dart';
+
+/// Every language with an ARB file in lib/l10n/ (generated) - see
+/// app_languages.dart for names and lib/l10n/README.md for adding one.
+const supportedAppLocales = AppLocalizations.supportedLocales;
 
 /// Persists the user's chosen language (SharedPreferences, same mechanism as
 /// session_storage.dart). Null means "follow the device's language" -

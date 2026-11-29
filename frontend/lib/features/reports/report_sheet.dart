@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import 'reports_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Reason-picker bottom sheet shared by both "report a user" and "report a
 /// post" flows - exactly one of [userId]/[postId] is passed by the caller.
 /// Shows its own success/error snackbar, so callers just fire-and-forget.
@@ -19,15 +21,15 @@ Future<void> showReportSheet(
     builder: (context) => SafeArea(
       child: Wrap(
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: Text('Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: Text(
+              context.l10n.report,
+              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            ),
           ),
           for (final r in ReportReason.values)
-            ListTile(
-              title: Text(r.label),
-              onTap: () => Navigator.of(context).pop(r),
-            ),
+            ListTile(title: Text(r.label), onTap: () => Navigator.of(context).pop(r)),
         ],
       ),
     ),
@@ -42,9 +44,9 @@ Future<void> showReportSheet(
       await repo.reportPost(postId!, reason);
     }
     if (!context.mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Thanks for letting us know. We\'ll review this.')),
-    );
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(context.l10n.thanksForLettingUsKnowWe)));
   } catch (e) {
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));

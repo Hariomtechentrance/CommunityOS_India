@@ -7,12 +7,14 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/wallet.dart';
 import 'wallet_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 // ₹1 = 10 coins, matches backend/src/wallet/wallet.service.ts.
 const _coinPackages = [
-  (priceInPaise: 1000, label: '₹10 · 100 coins'),
-  (priceInPaise: 5000, label: '₹50 · 500 coins'),
-  (priceInPaise: 10000, label: '₹100 · 1,000 coins'),
-  (priceInPaise: 50000, label: '₹500 · 5,000 coins'),
+  (priceInPaise: 1000, rupees: '10', coins: '100'),
+  (priceInPaise: 5000, rupees: '50', coins: '500'),
+  (priceInPaise: 10000, rupees: '100', coins: '1,000'),
+  (priceInPaise: 50000, rupees: '500', coins: '5,000'),
 ];
 
 class WalletScreen extends ConsumerStatefulWidget {
@@ -58,11 +60,9 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
         await launchUrl(uri, mode: LaunchMode.externalApplication);
       }
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Complete the payment in your browser, then pull to refresh here.'),
-        ),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.completeThePaymentInYourBrowser)));
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
@@ -74,13 +74,13 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
   String _transactionLabel(CoinTransaction t) {
     switch (t.type) {
       case 'PURCHASE':
-        return t.description ?? 'Purchased coins';
+        return t.description ?? l10n.purchasedCoins;
       case 'GIFT_SENT':
-        return t.description ?? 'Gift sent';
+        return t.description ?? l10n.giftSent;
       case 'GIFT_RECEIVED':
-        return t.description ?? 'Gift received';
+        return t.description ?? l10n.giftReceived;
       case 'PAYOUT':
-        return t.description ?? 'Payout';
+        return t.description ?? l10n.payout;
       default:
         return t.type;
     }
@@ -89,84 +89,83 @@ class _WalletScreenState extends ConsumerState<WalletScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Niikat Coins')),
+      appBar: AppBar(title: Text(context.l10n.niikatCoins)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(20),
-                            child: Column(
-                              children: [
-                                const Text('Your balance'),
-                                const SizedBox(height: 4),
-                                Text(
-                                  '🪙 ${_balance?.balanceCoins ?? 0}',
-                                  style: Theme.of(context).textTheme.headlineMedium,
-                                ),
-                              ],
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.all(16),
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(20),
+                        child: Column(
+                          children: [
+                            Text(context.l10n.yourBalance),
+                            const SizedBox(height: 4),
+                            Text(
+                              '🪙 ${_balance?.balanceCoins ?? 0}',
+                              style: Theme.of(context).textTheme.headlineMedium,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Text(context.l10n.buyCoins, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: _coinPackages
+                          .map(
+                            (pkg) => OutlinedButton(
+                              onPressed: _purchasing ? null : () => _buy(pkg.priceInPaise),
+                              child: Text(context.l10n.coinPackLabel(pkg.rupees, pkg.coins)),
+                            ),
+                          )
+                          .toList(),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      context.l10n.purchasedCoinsAreSpentOnlyInside,
+                      style: TextStyle(fontSize: 12, color: Colors.black54),
+                    ),
+                    const SizedBox(height: 20),
+                    OutlinedButton.icon(
+                      onPressed: () => context.push('/home/wallet/payout'),
+                      icon: const Icon(Icons.account_balance_outlined),
+                      label: Text(context.l10n.requestAPayout),
+                    ),
+                    const SizedBox(height: 24),
+                    Text(context.l10n.history, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    if ((_balance?.transactions ?? []).isEmpty)
+                      Text(context.l10n.noTransactionsYet)
+                    else
+                      ...(_balance!.transactions.map(
+                        (t) => ListTile(
+                          leading: Icon(
+                            t.amount >= 0 ? Icons.add_circle_outline : Icons.remove_circle_outline,
+                            color: t.amount >= 0 ? Colors.green : Colors.red,
+                          ),
+                          title: Text(_transactionLabel(t)),
+                          trailing: Text(
+                            '${t.amount >= 0 ? '+' : ''}${t.amount}',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: t.amount >= 0 ? Colors.green : Colors.red,
                             ),
                           ),
                         ),
-                        const SizedBox(height: 20),
-                        Text('Buy coins', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 8),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: _coinPackages
-                              .map(
-                                (pkg) => OutlinedButton(
-                                  onPressed: _purchasing ? null : () => _buy(pkg.priceInPaise),
-                                  child: Text(pkg.label),
-                                ),
-                              )
-                              .toList(),
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Purchased coins are spent only inside Niikat and can\'t be withdrawn. '
-                          'Coins you earn from gifts and tips can be cashed out below.',
-                          style: TextStyle(fontSize: 12, color: Colors.black54),
-                        ),
-                        const SizedBox(height: 20),
-                        OutlinedButton.icon(
-                          onPressed: () => context.push('/home/wallet/payout'),
-                          icon: const Icon(Icons.account_balance_outlined),
-                          label: const Text('Request a payout'),
-                        ),
-                        const SizedBox(height: 24),
-                        Text('History', style: Theme.of(context).textTheme.titleMedium),
-                        const SizedBox(height: 8),
-                        if ((_balance?.transactions ?? []).isEmpty)
-                          const Text('No transactions yet.')
-                        else
-                          ...(_balance!.transactions.map(
-                            (t) => ListTile(
-                              leading: Icon(
-                                t.amount >= 0 ? Icons.add_circle_outline : Icons.remove_circle_outline,
-                                color: t.amount >= 0 ? Colors.green : Colors.red,
-                              ),
-                              title: Text(_transactionLabel(t)),
-                              trailing: Text(
-                                '${t.amount >= 0 ? '+' : ''}${t.amount}',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  color: t.amount >= 0 ? Colors.green : Colors.red,
-                                ),
-                              ),
-                            ),
-                          )),
-                      ],
-                    ),
-                  ),
+                      )),
+                  ],
+                ),
+              ),
       ),
     );
   }

@@ -8,6 +8,8 @@ import '../../core/session/session_controller.dart';
 import 'live_stream_service.dart';
 import 'watch_live_screen.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Horizontal row of who's currently live in this area, right below the
 /// stories bar. Empty (renders nothing) when no one is broadcasting, so it
 /// never adds dead space to the feed.
@@ -91,8 +93,8 @@ class _LiveNowBarState extends ConsumerState<LiveNowBar> {
                         color: Colors.red.shade700,
                         borderRadius: BorderRadius.circular(4),
                       ),
-                      child: const Text(
-                        'LIVE',
+                      child: Text(
+                        context.l10n.live,
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 10,

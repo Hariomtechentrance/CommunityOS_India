@@ -5,6 +5,8 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import '../../core/session/session_controller.dart';
 import 'live_stream_service.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Broadcaster screen: starts the camera, goes live to everyone in the same
 /// area, and shows a running viewer count. Stopping (button or back-nav)
 /// tears down every viewer's peer connection via `live:stop`.
@@ -16,7 +18,7 @@ class GoLiveScreen extends ConsumerStatefulWidget {
 }
 
 class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
-  final _titleController = TextEditingController(text: 'Live now');
+  final _titleController = TextEditingController(text: l10n.liveNow);
   bool _starting = false;
   bool _live = false;
   String? _error;
@@ -33,11 +35,13 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
       await service.startBroadcast(
         name: user!.name ?? 'Someone',
         area: user.area!,
-        title: _titleController.text.trim().isEmpty ? 'Live now' : _titleController.text.trim(),
+        title: _titleController.text.trim().isEmpty
+            ? context.l10n.liveNow
+            : _titleController.text.trim(),
       );
       if (mounted) setState(() => _live = true);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Could not start camera/mic: $e');
+      if (mounted) setState(() => _error = l10n.couldNotStartCameraMic(e));
     } finally {
       if (mounted) setState(() => _starting = false);
     }
@@ -71,7 +75,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: const Text('Go live')),
+        appBar: AppBar(title: Text(context.l10n.goLive)),
         body: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 480),
@@ -94,8 +98,8 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
                   if (!_live)
                     TextField(
                       controller: _titleController,
-                      decoration: const InputDecoration(
-                        labelText: 'What are you streaming?',
+                      decoration: InputDecoration(
+                        labelText: context.l10n.whatAreYouStreaming,
                         border: OutlineInputBorder(),
                       ),
                     ),
@@ -107,7 +111,7 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
                         children: [
                           const Icon(Icons.remove_red_eye, size: 18),
                           const SizedBox(width: 6),
-                          Text('$count watching'),
+                          Text(context.l10n.watching(count)),
                         ],
                       ),
                     ),
@@ -119,12 +123,10 @@ class _GoLiveScreenState extends ConsumerState<GoLiveScreen> {
                   const SizedBox(height: 16),
                   FilledButton.icon(
                     onPressed: _starting ? null : (_live ? _stop : _start),
-                    style: _live
-                        ? FilledButton.styleFrom(backgroundColor: Colors.red)
-                        : null,
+                    style: _live ? FilledButton.styleFrom(backgroundColor: Colors.red) : null,
                     icon: Icon(_live ? Icons.stop : Icons.videocam),
                     label: Text(
-                      _starting ? 'Starting...' : (_live ? 'End stream' : 'Go live'),
+                      _starting ? context.l10n.starting : (_live ? 'End stream' : 'Go live'),
                     ),
                   ),
                 ],

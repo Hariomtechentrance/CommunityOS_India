@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/locale/fallback_localizations.dart';
 import 'core/locale/locale_controller.dart';
 import 'core/session/session_controller.dart';
 import 'core/settings/text_scale_controller.dart';
@@ -10,7 +11,7 @@ import 'features/calls/call_overlay.dart';
 import 'features/emergency/emergency_alert_overlay.dart';
 import 'features/users/location_visit_service.dart';
 import 'features/users/user_repository.dart';
-import 'l10n/generated/app_localizations.dart';
+import 'l10n/l10n.dart';
 import 'models/user.dart';
 import 'router.dart';
 
@@ -32,7 +33,7 @@ class CommunityOsApp extends ConsumerWidget {
       onMoved: (updated) {
         ref.read(sessionControllerProvider.notifier).applyUser(updated);
         rootScaffoldMessengerKey.currentState?.showSnackBar(
-          SnackBar(content: Text('📍 Location updated to ${updated.area}')),
+          SnackBar(content: Text(l10n.locationUpdatedTo('${updated.area}'))),
         );
       },
     );
@@ -42,7 +43,8 @@ class CommunityOsApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeControllerProvider).value;
-    final textScale = ref.watch(textScaleControllerProvider).value ?? TextScaleController.defaultScale;
+    final textScale =
+        ref.watch(textScaleControllerProvider).value ?? TextScaleController.defaultScale;
 
     // Reactive on purpose, not a one-time initState read - see the identical
     // fix in emergency_alert_overlay.dart for why that distinction matters.
@@ -62,13 +64,30 @@ class CommunityOsApp extends ConsumerWidget {
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
+        // Indian languages Flutter has no built-in strings for.
+        ...fallbackLocalizationsDelegates,
       ],
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
-        child: EmergencyAlertOverlay(
-          child: CallOverlay(child: child),
-        ),
-      ),
+      builder: (context, child) {
+        // Code without a BuildContext reads text via the global `l10n`. Keep
+        // it on the active language, and when that changes, rebuild every
+        // widget so text that doesn't depend on Localizations updates too.
+        if (syncCurrentL10n(Localizations.localeOf(context))) {
+          WidgetsBinding.instance.addPostFrameCallback((_) => _rebuildEverything());
+        }
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+          child: EmergencyAlertOverlay(child: CallOverlay(child: child)),
+        );
+      },
     );
   }
+}
+
+void _rebuildEverything() {
+  void rebuild(Element element) {
+    element.markNeedsBuild();
+    element.visitChildren(rebuild);
+  }
+
+  WidgetsBinding.instance.rootElement?.visitChildren(rebuild);
 }

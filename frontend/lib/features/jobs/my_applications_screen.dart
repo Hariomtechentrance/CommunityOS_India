@@ -6,12 +6,14 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/job.dart';
 import 'jobs_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 Color _appStatusColor(String s) => switch (s) {
-      'SHORTLISTED' => Colors.blue,
-      'HIRED' => Colors.green,
-      'REJECTED' => Colors.red,
-      _ => Colors.orange,
-    };
+  'SHORTLISTED' => Colors.blue,
+  'HIRED' => Colors.green,
+  'REJECTED' => Colors.red,
+  _ => Colors.orange,
+};
 
 class MyApplicationsScreen extends ConsumerStatefulWidget {
   const MyApplicationsScreen({super.key});
@@ -49,43 +51,43 @@ class _MyApplicationsScreenState extends ConsumerState<MyApplicationsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('My applications')),
+      appBar: AppBar(title: Text(context.l10n.myApplications)),
       body: MaxWidthBox(
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
-                ? Center(child: Text(_error!))
-                : RefreshIndicator(
-                    onRefresh: _load,
-                    child: _applications.isEmpty
-                        ? ListView(
-                            children: const [
-                              Padding(
-                                padding: EdgeInsets.all(24),
-                                child: Text("You haven't applied to any jobs yet."),
-                              ),
-                            ],
-                          )
-                        : ListView.builder(
-                            itemCount: _applications.length,
-                            itemBuilder: (context, index) {
-                              final app = _applications[index];
-                              return ListTile(
-                                title: Text(app.job?.title ?? 'Job'),
-                                subtitle: Text(app.job?.companyName ?? app.job?.area ?? ''),
-                                trailing: Text(
-                                  app.status,
-                                  style: TextStyle(
-                                    color: _appStatusColor(app.status),
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                onTap: () => context.push('/home/jobs/${app.jobId}'),
-                              );
-                            },
+            ? Center(child: Text(_error!))
+            : RefreshIndicator(
+                onRefresh: _load,
+                child: _applications.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Text(context.l10n.youHavenTAppliedToAny),
                           ),
-                  ),
+                        ],
+                      )
+                    : ListView.builder(
+                        itemCount: _applications.length,
+                        itemBuilder: (context, index) {
+                          final app = _applications[index];
+                          return ListTile(
+                            title: Text(app.job?.title ?? context.l10n.job),
+                            subtitle: Text(app.job?.companyName ?? app.job?.area ?? ''),
+                            trailing: Text(
+                              app.status,
+                              style: TextStyle(
+                                color: _appStatusColor(app.status),
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                            onTap: () => context.push('/home/jobs/${app.jobId}'),
+                          );
+                        },
+                      ),
+              ),
       ),
     );
   }

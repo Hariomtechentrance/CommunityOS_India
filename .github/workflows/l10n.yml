@@ -1,0 +1,70 @@
+name: Translations
+
+# Keeps the app translated into every language without anyone having to
+# remember: whenever app code lands on main, any new hard-coded UI text is
+# moved into app_en.arb, Gemini translates whatever is new or changed into
+# all languages, and the result is committed back. See
+# frontend/lib/l10n/README.md.
+#
+# Needs the repository secret GEMINI_API_KEY (Settings -> Secrets and
+# variables -> Actions). Without it, new text is still extracted and shows
+# in English until translated.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/lib/**'
+      - 'frontend/tool/l10n/**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: l10n
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.1
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Move new hard-coded UI text into app_en.arb
+        run: python3 tool/l10n/extract_strings.py --fix
+
+      - name: Translate new or changed text into every language
+        if: env.GEMINI_API_KEY != ''
+        run: dart run tool/l10n/translate.dart
+
+      - name: Check the app still builds
+        run: |
+          flutter gen-l10n
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+          flutter test
+
+      - name: Commit translations
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib tool
+          if git diff --cached --quiet; then
+            echo "Nothing new to translate."
+            exit 0
+          fi
+          git commit -m "Translate new UI text into all app languages"
+          git push

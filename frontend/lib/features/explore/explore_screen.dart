@@ -8,6 +8,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/area_post.dart';
 import '../area/area_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const _businessSubCategories = ['All', 'Cafes', 'Stores', 'Medical', 'Salons'];
 
 /// Keywords matched (contains, case-insensitive) against the free-text
@@ -94,7 +96,7 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.map_outlined),
-            tooltip: 'View on map',
+            tooltip: context.l10n.viewOnMap,
             onPressed: () => context.push('/home/explore-map'),
           ),
         ],
@@ -129,102 +131,102 @@ class _ExploreScreenState extends ConsumerState<ExploreScreen> {
                 child: _loading
                     ? const Center(child: CircularProgressIndicator())
                     : _error != null
-                        ? Center(child: Text(_error!))
-                        : shops.isEmpty
-                            ? ListView(
-                                children: const [
-                                  Padding(
-                                    padding: EdgeInsets.all(24),
-                                    child: Text('No new businesses posted here yet.'),
+                    ? Center(child: Text(_error!))
+                    : shops.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Text(context.l10n.noNewBusinessesPostedHereYet),
+                          ),
+                        ],
+                      )
+                    : GridView.builder(
+                        padding: const EdgeInsets.all(16),
+                        gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                          maxCrossAxisExtent: 300,
+                          mainAxisExtent: 300,
+                          crossAxisSpacing: 12,
+                          mainAxisSpacing: 12,
+                        ),
+                        itemCount: shops.length,
+                        itemBuilder: (context, index) {
+                          final shop = shops[index];
+                          return Card(
+                            clipBehavior: Clip.antiAlias,
+                            child: InkWell(
+                              onTap: () => context.push('/home/posts/${shop.id}'),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AspectRatio(
+                                    aspectRatio: 1.6,
+                                    child: shop.imageUrls.isNotEmpty
+                                        ? CachedNetworkImage(
+                                            imageUrl: shop.imageUrls.first,
+                                            fit: BoxFit.cover,
+                                            errorWidget: (_, _, _) => const ColoredBox(
+                                              color: Color(0xFFEEEEEE),
+                                              child: Icon(Icons.storefront, size: 40),
+                                            ),
+                                          )
+                                        : const ColoredBox(
+                                            color: Color(0xFFEEEEEE),
+                                            child: Icon(Icons.storefront, size: 40),
+                                          ),
                                   ),
-                                ],
-                              )
-                            : GridView.builder(
-                                padding: const EdgeInsets.all(16),
-                                gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-                                  maxCrossAxisExtent: 300,
-                                  mainAxisExtent: 300,
-                                  crossAxisSpacing: 12,
-                                  mainAxisSpacing: 12,
-                                ),
-                                itemCount: shops.length,
-                                itemBuilder: (context, index) {
-                                  final shop = shops[index];
-                                  return Card(
-                                    clipBehavior: Clip.antiAlias,
-                                    child: InkWell(
-                                      onTap: () => context.push('/home/posts/${shop.id}'),
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(10),
                                       child: Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          AspectRatio(
-                                            aspectRatio: 1.6,
-                                            child: shop.imageUrls.isNotEmpty
-                                                ? CachedNetworkImage(
-                                                    imageUrl: shop.imageUrls.first,
-                                                    fit: BoxFit.cover,
-                                                    errorWidget: (_, _, _) => const ColoredBox(
-                                                      color: Color(0xFFEEEEEE),
-                                                      child: Icon(Icons.storefront, size: 40),
-                                                    ),
-                                                  )
-                                                : const ColoredBox(
-                                                    color: Color(0xFFEEEEEE),
-                                                    child: Icon(Icons.storefront, size: 40),
-                                                  ),
+                                          Text(
+                                            shop.title,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context).textTheme.titleSmall,
                                           ),
-                                          Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(10),
-                                              child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    shop.title,
-                                                    maxLines: 1,
-                                                    overflow: TextOverflow.ellipsis,
-                                                    style: Theme.of(context).textTheme.titleSmall,
-                                                  ),
-                                                  if (shop.businessCategory != null)
-                                                    Text(
-                                                      shop.businessCategory!,
-                                                      style: Theme.of(context).textTheme.bodySmall,
-                                                    ),
-                                                  if (shop.businessHours != null)
-                                                    Text(
-                                                      shop.businessHours!,
-                                                      style: Theme.of(context).textTheme.bodySmall,
-                                                    ),
-                                                  const Spacer(),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        child: OutlinedButton(
-                                                          onPressed: () =>
-                                                              context.push('/home/posts/${shop.id}'),
-                                                          child: const Text('View Details'),
-                                                        ),
-                                                      ),
-                                                      IconButton(
-                                                        icon: Icon(
-                                                          shop.mySaved
-                                                              ? Icons.bookmark
-                                                              : Icons.bookmark_border,
-                                                        ),
-                                                        onPressed: () => _toggleSave(shop),
-                                                      ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
+                                          if (shop.businessCategory != null)
+                                            Text(
+                                              shop.businessCategory!,
+                                              style: Theme.of(context).textTheme.bodySmall,
                                             ),
+                                          if (shop.businessHours != null)
+                                            Text(
+                                              shop.businessHours!,
+                                              style: Theme.of(context).textTheme.bodySmall,
+                                            ),
+                                          const Spacer(),
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: OutlinedButton(
+                                                  onPressed: () =>
+                                                      context.push('/home/posts/${shop.id}'),
+                                                  child: Text(context.l10n.viewDetails),
+                                                ),
+                                              ),
+                                              IconButton(
+                                                icon: Icon(
+                                                  shop.mySaved
+                                                      ? Icons.bookmark
+                                                      : Icons.bookmark_border,
+                                                ),
+                                                onPressed: () => _toggleSave(shop),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
                                     ),
-                                  );
-                                },
+                                  ),
+                                ],
                               ),
+                            ),
+                          );
+                        },
+                      ),
               ),
             ],
           ),

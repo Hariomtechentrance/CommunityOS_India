@@ -7,6 +7,8 @@ import '../../core/widgets/max_width_box.dart';
 import '../../models/job.dart';
 import 'jobs_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class JobsListScreen extends ConsumerStatefulWidget {
   const JobsListScreen({super.key});
 
@@ -37,7 +39,9 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
       _error = null;
     });
     try {
-      final jobs = await ref.read(jobsRepositoryProvider).listForArea(user!.area!, jobType: _filter);
+      final jobs = await ref
+          .read(jobsRepositoryProvider)
+          .listForArea(user!.area!, jobType: _filter);
       setState(() => _jobs = jobs);
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
@@ -65,7 +69,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
         actions: [
           IconButton(
             icon: const Icon(Icons.assignment_turned_in_outlined),
-            tooltip: 'My applications',
+            tooltip: context.l10n.myApplications,
             onPressed: () => context.push('/home/jobs/my-applications'),
           ),
         ],
@@ -80,7 +84,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
                 child: Row(
                   children: [
                     ChoiceChip(
-                      label: const Text('All'),
+                      label: Text(context.l10n.all),
                       selected: _filter == null,
                       onSelected: (_) {
                         setState(() => _filter = null);
@@ -111,43 +115,43 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
                 child: _loading
                     ? const Center(child: CircularProgressIndicator())
                     : _error != null
-                        ? Center(child: Text(_error!))
-                        : _jobs.isEmpty
-                            ? ListView(
-                                children: const [
-                                  Padding(
-                                    padding: EdgeInsets.all(24),
-                                    child: Text('No jobs posted here yet. Be the first to post one.'),
+                    ? Center(child: Text(_error!))
+                    : _jobs.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: EdgeInsets.all(24),
+                            child: Text(context.l10n.noJobsPostedHereYetBe),
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.only(bottom: 80),
+                        itemCount: _jobs.length,
+                        itemBuilder: (context, index) {
+                          final job = _jobs[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                            child: ListTile(
+                              title: Text(job.title),
+                              subtitle: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(job.companyName ?? job.location ?? job.area),
+                                  Text(
+                                    [
+                                      jobTypeLabel(job.jobType),
+                                      if (_salaryLabel(job).isNotEmpty) _salaryLabel(job),
+                                    ].join(' · '),
                                   ),
                                 ],
-                              )
-                            : ListView.builder(
-                                padding: const EdgeInsets.only(bottom: 80),
-                                itemCount: _jobs.length,
-                                itemBuilder: (context, index) {
-                                  final job = _jobs[index];
-                                  return Card(
-                                    margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                                    child: ListTile(
-                                      title: Text(job.title),
-                                      subtitle: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
-                                        children: [
-                                          Text(job.companyName ?? job.location ?? job.area),
-                                          Text(
-                                            [
-                                              jobTypeLabel(job.jobType),
-                                              if (_salaryLabel(job).isNotEmpty) _salaryLabel(job),
-                                            ].join(' · '),
-                                          ),
-                                        ],
-                                      ),
-                                      isThreeLine: true,
-                                      onTap: () => context.push('/home/jobs/${job.id}'),
-                                    ),
-                                  );
-                                },
                               ),
+                              isThreeLine: true,
+                              onTap: () => context.push('/home/jobs/${job.id}'),
+                            ),
+                          );
+                        },
+                      ),
               ),
             ),
           ],
@@ -159,7 +163,7 @@ class _JobsListScreenState extends ConsumerState<JobsListScreen> {
           if (posted == true) _load();
         },
         icon: const Icon(Icons.add),
-        label: const Text('Post a job'),
+        label: Text(context.l10n.postAJob),
       ),
     );
   }

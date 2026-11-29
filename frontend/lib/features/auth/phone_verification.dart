@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/session/session_controller.dart';
 import 'auth_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Carries whatever Firebase gives back from starting phone verification -
 /// a [ConfirmationResult] on web, or a raw verificationId on Android/iOS,
 /// since `signInWithPhoneNumber`/`ConfirmationResult` are web-only APIs and
@@ -16,12 +18,12 @@ class PhoneVerificationPending {
   final bool isLinking;
 
   const PhoneVerificationPending.web(ConfirmationResult confirmation, {this.isLinking = false})
-      : webConfirmation = confirmation,
-        nativeVerificationId = null;
+    : webConfirmation = confirmation,
+      nativeVerificationId = null;
 
   const PhoneVerificationPending.native(String verificationId, {required this.isLinking})
-      : webConfirmation = null,
-        nativeVerificationId = verificationId;
+    : webConfirmation = null,
+      nativeVerificationId = verificationId;
 }
 
 Future<void> completeFirebaseSignIn(WidgetRef ref, User firebaseUser) async {
@@ -36,9 +38,9 @@ Future<void> completeFirebaseSignIn(WidgetRef ref, User firebaseUser) async {
 /// After a phone number is linked from Settings: back to Settings with a
 /// confirmation, instead of leaving the user on the code screen.
 void finishPhoneLink(BuildContext context) {
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(content: Text('Mobile number added to your account')),
-  );
+  ScaffoldMessenger.of(
+    context,
+  ).showSnackBar(SnackBar(content: Text(context.l10n.mobileNumberAddedToYourAccount)));
   context.go('/home/settings');
 }
 
@@ -46,19 +48,18 @@ String phoneAuthErrorMessage(FirebaseAuthException e) {
   switch (e.code) {
     case 'credential-already-in-use':
     case 'account-exists-with-different-credential':
-      return 'This number already belongs to another NIKAT account. To use '
-          'that account, log out and sign in with this phone number instead.';
+      return l10n.thisNumberAlreadyBelongsToAnother;
     case 'provider-already-linked':
-      return 'A mobile number is already linked to this account.';
+      return l10n.aMobileNumberIsAlreadyLinked;
     case 'invalid-phone-number':
-      return 'That phone number looks wrong - include the country code, e.g. +919876543210.';
+      return l10n.thatPhoneNumberLooksWrongInclude;
     case 'invalid-verification-code':
-      return "That code isn't right. Check the SMS and try again.";
+      return l10n.thatCodeIsnTRightCheck;
     case 'session-expired':
-      return 'The code expired. Go back and request a new one.';
+      return l10n.theCodeExpiredGoBackAnd;
     case 'too-many-requests':
-      return 'Too many attempts. Please wait a while and try again.';
+      return l10n.tooManyAttemptsPleaseWaitA;
     default:
-      return e.message ?? 'Verification failed. Please try again.';
+      return e.message ?? l10n.verificationFailedPleaseTryAgain;
   }
 }

@@ -5,6 +5,8 @@ import '../../core/widgets/user_avatar.dart';
 import '../../models/reel.dart';
 import 'reels_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class ReelCommentsSheet extends ConsumerStatefulWidget {
   final String reelId;
 
@@ -74,29 +76,32 @@ class _ReelCommentsSheetState extends ConsumerState<ReelCommentsSheet> {
         padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
         child: Column(
           children: [
-            const Padding(
+            Padding(
               padding: EdgeInsets.all(16),
-              child: Text('Comments', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+              child: Text(
+                context.l10n.comments2,
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16),
+              ),
             ),
             Expanded(
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
                   : _error != null
-                      ? Center(child: Text(_error!))
-                      : _comments.isEmpty
-                          ? const Center(child: Text('No comments yet.'))
-                          : ListView.builder(
-                              controller: scrollController,
-                              itemCount: _comments.length,
-                              itemBuilder: (context, index) {
-                                final c = _comments[index];
-                                return ListTile(
-                                  leading: UserAvatar(avatarUrl: c.author?.avatarUrl),
-                                  title: Text(c.author?.name ?? 'Someone'),
-                                  subtitle: Text(c.body),
-                                );
-                              },
-                            ),
+                  ? Center(child: Text(_error!))
+                  : _comments.isEmpty
+                  ? Center(child: Text(context.l10n.noCommentsYet))
+                  : ListView.builder(
+                      controller: scrollController,
+                      itemCount: _comments.length,
+                      itemBuilder: (context, index) {
+                        final c = _comments[index];
+                        return ListTile(
+                          leading: UserAvatar(avatarUrl: c.author?.avatarUrl),
+                          title: Text(c.author?.name ?? context.l10n.someone),
+                          subtitle: Text(c.body),
+                        );
+                      },
+                    ),
             ),
             SafeArea(
               child: Padding(
@@ -106,8 +111,8 @@ class _ReelCommentsSheetState extends ConsumerState<ReelCommentsSheet> {
                     Expanded(
                       child: TextField(
                         controller: _controller,
-                        decoration: const InputDecoration(
-                          hintText: 'Add a comment...',
+                        decoration: InputDecoration(
+                          hintText: context.l10n.addAComment,
                           border: OutlineInputBorder(),
                           isDense: true,
                         ),

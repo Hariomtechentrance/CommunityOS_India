@@ -14,6 +14,8 @@ import 'reel_comments_sheet.dart';
 import 'reel_likes_sheet.dart';
 import 'reels_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 /// Full-screen vertical swipe feed of permanent short videos - a dedicated
 /// section separate from the regular area feed's video posts (those stay
 /// inline/trimmed within a normal post; these autoplay one-at-a-time,
@@ -86,12 +88,12 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
 
   Future<void> _openCreate() async {
     if (isGuest(ref)) {
-      showSignInPrompt(context, reason: 'Sign in to post your own reels.');
+      showSignInPrompt(context, reason: context.l10n.signInToPostYourOwn);
       return;
     }
-    final posted = await Navigator.of(context).push<bool>(
-      MaterialPageRoute(builder: (_) => const CreateReelScreen()),
-    );
+    final posted = await Navigator.of(
+      context,
+    ).push<bool>(MaterialPageRoute(builder: (_) => const CreateReelScreen()));
     if (posted == true) _load();
   }
 
@@ -108,9 +110,8 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
               child: Text(_error!, style: const TextStyle(color: Colors.white)),
             )
           else if (_reels.isEmpty)
-            const Center(
-              child: Text('No reels yet - be the first to post one!',
-                  style: TextStyle(color: Colors.white)),
+            Center(
+              child: Text(context.l10n.noReelsYetBeTheFirst, style: TextStyle(color: Colors.white)),
             )
           else
             PageView.builder(
@@ -135,8 +136,8 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    'Reels',
+                  Text(
+                    context.l10n.navReels,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
@@ -146,7 +147,7 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
                   if (ref.watch(sessionControllerProvider).value?.isAuthenticated ?? false)
                     IconButton.filled(
                       onPressed: _openCreate,
-                      tooltip: 'New reel',
+                      tooltip: context.l10n.newReel,
                       style: IconButton.styleFrom(backgroundColor: nikatOrange),
                       icon: const Icon(Icons.add, color: Colors.white),
                     )
@@ -154,7 +155,7 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
                     FilledButton(
                       onPressed: () => context.push('/login'),
                       style: FilledButton.styleFrom(backgroundColor: nikatOrange),
-                      child: const Text('Log in'),
+                      child: Text(context.l10n.logIn),
                     ),
                 ],
               ),
@@ -358,11 +359,8 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                       UserAvatar(avatarUrl: reel.user?.avatarUrl, radius: 16),
                       const SizedBox(width: 8),
                       Text(
-                        reel.user?.name ?? 'Someone',
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                        ),
+                        reel.user?.name ?? context.l10n.someone,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700),
                       ),
                     ],
                   ),
@@ -419,7 +417,7 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                       context.push('/home/posts/${reel.linkedPost!.id}');
                     },
                     icon: const Icon(Icons.storefront, color: Colors.white, size: 28),
-                    tooltip: 'Shop: ${reel.linkedPost!.title}',
+                    tooltip: context.l10n.shop(reel.linkedPost!.title),
                   ),
                 ],
                 if (reel.user?.id == myId) ...[
@@ -429,15 +427,15 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                       final confirmed = await showDialog<bool>(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: const Text('Delete this reel?'),
+                          title: Text(context.l10n.deleteThisReel),
                           actions: [
                             TextButton(
                               onPressed: () => Navigator.of(context).pop(false),
-                              child: const Text('Cancel'),
+                              child: Text(context.l10n.actionCancel),
                             ),
                             TextButton(
                               onPressed: () => Navigator.of(context).pop(true),
-                              child: const Text('Delete'),
+                              child: Text(context.l10n.actionDelete),
                             ),
                           ],
                         ),

@@ -7,6 +7,8 @@ import '../../core/session/session_controller.dart';
 import '../../models/listing.dart';
 import 'listing_repository.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 class CreateListingScreen extends ConsumerStatefulWidget {
   const CreateListingScreen({super.key});
 
@@ -46,7 +48,9 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
         imageUrls = await ref.read(mediaUploadServiceProvider).uploadAll(_images);
       }
       final priceText = _priceController.text.trim();
-      await ref.read(listingRepositoryProvider).create(
+      await ref
+          .read(listingRepositoryProvider)
+          .create(
             societyId,
             category: _category,
             title: _titleController.text.trim(),
@@ -75,7 +79,7 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('New listing')),
+      appBar: AppBar(title: Text(context.l10n.newListing)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 480),
@@ -99,8 +103,8 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
                 const SizedBox(height: 16),
                 TextField(
                   controller: _titleController,
-                  decoration: const InputDecoration(
-                    labelText: 'Title',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.title,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -108,8 +112,8 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
                 TextField(
                   controller: _descriptionController,
                   maxLines: 4,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: context.l10n.description,
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -118,8 +122,8 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
                   TextField(
                     controller: _priceController,
                     keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: const InputDecoration(
-                      labelText: 'Price (₹)',
+                    decoration: InputDecoration(
+                      labelText: context.l10n.price,
                       border: OutlineInputBorder(),
                     ),
                   ),
@@ -128,7 +132,11 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
                 OutlinedButton.icon(
                   onPressed: _pickImages,
                   icon: const Icon(Icons.add_a_photo),
-                  label: Text(_images.isEmpty ? 'Add photos' : '${_images.length} photo(s) selected'),
+                  label: Text(
+                    _images.isEmpty
+                        ? context.l10n.addPhotos
+                        : context.l10n.photoSSelected(_images.length),
+                  ),
                 ),
                 if (_error != null) ...[
                   const SizedBox(height: 12),
@@ -143,7 +151,7 @@ class _CreateListingScreenState extends ConsumerState<CreateListingScreen> {
                           width: 20,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Text('Post listing'),
+                      : Text(context.l10n.postListing),
                 ),
               ],
             ),
