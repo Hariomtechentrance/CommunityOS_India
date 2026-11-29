@@ -33,6 +33,14 @@
 -dontwarn okhttp3.**
 -dontwarn okio.**
 
+# On-device media compression before upload (video_compress + its Transcoder
+# engine, flutter_image_compress). No reflection today, but a stripped class
+# here would only surface when someone posts a reel from a Play build.
+-keep class com.example.video_compress.** { *; }
+-keep class com.otaliastudios.transcoder.** { *; }
+-keep class com.fluttercandies.flutter_image_compress.** { *; }
+-dontwarn com.otaliastudios.transcoder.**
+
 # Keep anything with a native method - covers geolocator, record, audioplayers,
 # video_player and any other plugin with a JNI bridge not explicitly listed
 # above, without having to enumerate every one.
