@@ -268,7 +268,17 @@ describe('emergency SOS', () => {
       user: { findUnique: jest.fn() },
     };
     const unused = {} as never;
-    const svc = new AreaService(prisma as never, unused, unused, unused, unused, unused, unused, unused, unused);
+    const svc = new AreaService(
+      prisma as never,
+      unused,
+      unused,
+      unused,
+      unused,
+      unused,
+      unused,
+      unused,
+      unused,
+    );
     const err = await svc
       .createAreaPost('u1', {
         kind: 'EMERGENCY_SOS',
@@ -284,7 +294,7 @@ describe('emergency SOS', () => {
 });
 
 describe('demo endpoints', () => {
-  it('404 in production', async () => {
+  it('404 in production', () => {
     const env = { ...process.env };
     process.env = { ...env, RENDER: 'true' };
     delete process.env.ENABLE_DEMO_LOGIN;
