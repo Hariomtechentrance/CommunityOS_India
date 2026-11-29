@@ -5,6 +5,7 @@ import 'package:video_player/video_player.dart';
 import '../../core/api_client.dart';
 import '../../core/media_upload_service.dart';
 import '../../core/session/session_controller.dart';
+import '../../core/widgets/upload_progress_label.dart';
 import '../../models/area_post.dart';
 import '../area/area_repository.dart';
 import 'reels_repository.dart';
@@ -16,8 +17,8 @@ class CreateReelScreen extends ConsumerStatefulWidget {
   ConsumerState<CreateReelScreen> createState() => _CreateReelScreenState();
 }
 
-// Matches Instagram Reels' cap - keeps upload size (and your Cloudinary
-// storage/bandwidth bill) bounded without a hard block on "normal" clips.
+// Matches Instagram Reels' cap - keeps upload size (and R2 storage) bounded
+// without a hard block on "normal" clips.
 const _maxReelDuration = Duration(seconds: 90);
 
 class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
@@ -27,6 +28,17 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
   bool _loading = false;
   String? _error;
   AreaPost? _linkedPost;
+
+  UploadStage? _uploadStage;
+  double _uploadFraction = 0;
+
+  void _onUploadProgress(UploadStage stage, double fraction) {
+    if (!mounted) return;
+    setState(() {
+      _uploadStage = stage;
+      _uploadFraction = fraction;
+    });
+  }
 
   Future<void> _pickShopPost() async {
     final area = ref.read(sessionControllerProvider).value?.user?.area;
@@ -101,7 +113,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
       _error = null;
     });
     try {
-      final videoUrl = await ref.read(mediaUploadServiceProvider).uploadVideo(_video!);
+      final videoUrl = await ref.read(mediaUploadServiceProvider).uploadVideo(_video!, onProgress: _onUploadProgress);
       await ref.read(reelsRepositoryProvider).create(
             videoUrl: videoUrl,
             caption: _captionController.text.trim(),
@@ -111,7 +123,12 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _uploadStage = null;
+        });
+      }
     }
   }
 
@@ -184,11 +201,7 @@ class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
               child: FilledButton(
                 onPressed: _loading ? null : _submit,
                 child: _loading
-                    ? const SizedBox(
-                        height: 20,
-                        width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                    ? UploadProgressLabel(stage: _uploadStage, fraction: _uploadFraction)
                     : const Text('Post reel'),
               ),
             ),

@@ -10,6 +10,8 @@ import 'package:record/record.dart';
 import 'package:video_player/video_player.dart';
 import '../../core/api_client.dart';
 import '../../core/media_upload_service.dart';
+import '../../core/voice_note_config.dart';
+import '../../core/widgets/upload_progress_label.dart';
 import '../../models/story.dart';
 import 'story_repository.dart';
 import 'story_sticker_editor.dart';
@@ -26,7 +28,7 @@ class CreateStoryScreen extends ConsumerStatefulWidget {
 }
 
 // A story is meant to be a quick update, not a short film - also keeps
-// upload size (and Cloudinary storage/bandwidth cost) bounded.
+// upload size (and R2 storage cost) bounded.
 const _maxStoryVideoDuration = Duration(seconds: 60);
 
 class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
@@ -35,6 +37,17 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
   VideoPlayerController? _videoController;
   bool _loading = false;
   String? _error;
+
+  UploadStage? _uploadStage;
+  double _uploadFraction = 0;
+
+  void _onUploadProgress(UploadStage stage, double fraction) {
+    if (!mounted) return;
+    setState(() {
+      _uploadStage = stage;
+      _uploadFraction = fraction;
+    });
+  }
 
   // Stickers (photo stories only) - baked into the image's pixels once set.
   Uint8List? _stickeredBytes;
@@ -112,7 +125,7 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       setState(() => _error = 'Microphone permission is needed to record a voice note.');
       return;
     }
-    await _recorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: 'voice-note.m4a');
+    await _recorder.start(voiceNoteRecordConfig, path: 'voice-note.m4a');
     setState(() {
       _recording = true;
       _audioPath = null;
@@ -135,17 +148,29 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
       StoryMediaType mediaType;
       if (_image != null) {
         mediaUrl = _stickeredBytes != null
-            ? await upload.uploadImageBytes(_stickeredBytes!, 'story-stickers.png')
-            : await upload.upload(_image!);
+            ? await upload.uploadImageBytes(
+                _stickeredBytes!,
+                'story-stickers.png',
+                purpose: MediaPurpose.story,
+              )
+            : await upload.upload(_image!, purpose: MediaPurpose.story);
         mediaType = StoryMediaType.image;
       } else {
-        mediaUrl = await upload.uploadVideo(_video!);
+        mediaUrl = await upload.uploadVideo(
+          _video!,
+          onProgress: _onUploadProgress,
+          purpose: MediaPurpose.story,
+        );
         mediaType = StoryMediaType.video;
       }
       String? audioUrl;
       if (_image != null && _audioPath != null) {
         final bytes = await XFile(_audioPath!).readAsBytes();
-        audioUrl = await upload.uploadAudio(bytes, 'voice-note.m4a');
+        audioUrl = await upload.uploadAudio(
+          bytes,
+          'voice-note.m4a',
+          purpose: MediaPurpose.story,
+        );
       }
       await ref.read(storyRepositoryProvider).create(
             mediaUrl: mediaUrl,
@@ -156,7 +181,12 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _uploadStage = null;
+        });
+      }
     }
   }
 
@@ -269,10 +299,10 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
                     child: FilledButton(
                       onPressed: hasMedia && !_loading ? _share : null,
                       child: _loading
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
+                          ? UploadProgressLabel(
+                              stage: _uploadStage,
+                              fraction: _uploadFraction,
+                              compact: true,
                             )
                           : const Text('Share'),
                     ),

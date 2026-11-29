@@ -31,6 +31,8 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
       final pending = widget.pending;
       final User firebaseUser;
       if (pending.webConfirmation != null) {
+        // A linking ConfirmationResult (from linkWithPhoneNumber) links on
+        // confirm, so web needs no separate branch for that.
         firebaseUser = (await pending.webConfirmation!.confirm(code)).user!;
       } else {
         final credential = PhoneAuthProvider.credential(
@@ -43,9 +45,13 @@ class _OtpVerifyScreenState extends ConsumerState<OtpVerifyScreen> {
         firebaseUser = userCredential.user!;
       }
       await completeFirebaseSignIn(ref, firebaseUser);
+      if (pending.isLinking) {
+        if (mounted) finishPhoneLink(context);
+        return;
+      }
       // Router redirect logic takes it from here based on session state.
     } on FirebaseAuthException catch (e) {
-      setState(() => _error = e.message ?? 'Invalid or expired code');
+      setState(() => _error = phoneAuthErrorMessage(e));
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
     } finally {

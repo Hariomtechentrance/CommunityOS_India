@@ -1,7 +1,9 @@
-import { Body, Controller, Get, Param, Post } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { AuthService } from './auth.service';
+import { CurrentUser } from './decorators/current-user.decorator';
+import { JwtAuthGuard } from './guards/jwt-auth.guard';
 import { VerifyFirebaseTokenDto } from './dto/verify-firebase-token.dto';
 
 @ApiTags('auth')
@@ -16,6 +18,16 @@ export class AuthController {
   @Post('firebase/verify')
   verify(@Body() dto: VerifyFirebaseTokenDto) {
     return this.auth.verifyFirebaseToken(dto.idToken);
+  }
+
+  // Called once per app launch to slide the session forward (see
+  // AuthService.refreshToken) - well under one per minute in practice.
+  @Throttle({ default: { limit: 10, ttl: 60_000 } })
+  @UseGuards(JwtAuthGuard)
+  @ApiBearerAuth()
+  @Post('refresh')
+  refresh(@CurrentUser() user: { userId: string }) {
+    return this.auth.refreshToken(user.userId);
   }
 
   // Unauthenticated by design (public "try it" flow) - throttled hard so it

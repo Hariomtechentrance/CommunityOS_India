@@ -1,9 +1,10 @@
 import { Module } from '@nestjs/common';
-import { CloudinaryService } from './cloudinary.service';
 import { MediaController } from './media.controller';
+import { R2StorageService } from './r2-storage.service';
 
 @Module({
   controllers: [MediaController],
-  providers: [CloudinaryService],
+  providers: [R2StorageService],
+  exports: [R2StorageService],
 })
 export class MediaModule {}

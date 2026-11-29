@@ -41,6 +41,21 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return EARTH_RADIUS_KM * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+/** Logged-out visitors: how far around the device's location to look. */
+const GUEST_RADIUS_KM = 25;
+const GUEST_FEED_LIMIT = 50;
+
+/** What an anonymous visitor may learn about a post's author - never their
+ * phone, email, push token or home coordinates. */
+const PUBLIC_AUTHOR_SELECT = {
+  id: true,
+  name: true,
+  username: true,
+  avatarUrl: true,
+  area: true,
+  city: true,
+} as const;
+
 @Injectable()
 export class AreaService {
   constructor(
@@ -397,6 +412,77 @@ export class AreaService {
       )
       .filter((post) => post.distanceKm <= radiusKm)
       .sort((a, b) => a.distanceKm - b.distanceKm);
+  }
+
+  /**
+   * Read-only feed for logged-out visitors, so the app shows real local
+   * content before sign-in (interacting prompts a login).
+   *
+   * Anonymous viewers get the same visibility rules as a signed-in viewer
+   * who has no home profile - ALL_INDIA posts, NEARBY posts, and radius-
+   * limited posts only when the device is actually inside that radius;
+   * never PINCODE_ONLY. Authors are reduced to PUBLIC_AUTHOR_SELECT, and
+   * the post's own coordinates/pincode are dropped.
+   *
+   * With the device location: newest posts within GUEST_RADIUS_KM.
+   * Without it, or if nothing's posted nearby yet: newest ALL_INDIA posts.
+   */
+  async listPublic(lat?: number, lng?: number) {
+    const include = {
+      user: { select: PUBLIC_AUTHOR_SELECT },
+      _count: { select: { interests: true, reactions: true } },
+    } as const;
+
+    if (lat !== undefined && lng !== undefined) {
+      const latDelta = GUEST_RADIUS_KM / 111;
+      const lngDelta = GUEST_RADIUS_KM / (111 * Math.cos((lat * Math.PI) / 180) || 1);
+      const viewer: ViewerLocation = {
+        pincode: undefined,
+        latitude: lat,
+        longitude: lng,
+        pincodes: [],
+        points: [{ latitude: lat, longitude: lng }],
+      };
+      const candidates = await this.prisma.areaPost.findMany({
+        where: {
+          latitude: { gte: lat - latDelta, lte: lat + latDelta },
+          longitude: { gte: lng - lngDelta, lte: lng + lngDelta },
+          visibility: { not: AreaPostVisibility.PINCODE_ONLY },
+        },
+        include,
+        orderBy: { createdAt: 'desc' },
+        take: GUEST_FEED_LIMIT * 4,
+      });
+      const nearby = candidates
+        .filter((post) => this.isVisibleTo(post, undefined, viewer))
+        .filter((post) => haversineKm(lat, lng, post.latitude!, post.longitude!) <= GUEST_RADIUS_KM)
+        .slice(0, GUEST_FEED_LIMIT);
+      if (nearby.length > 0) {
+        return { scope: 'nearby' as const, items: await this.toPublicPosts(nearby) };
+      }
+    }
+
+    const posts = await this.prisma.areaPost.findMany({
+      where: { visibility: AreaPostVisibility.ALL_INDIA },
+      include,
+      orderBy: { createdAt: 'desc' },
+      take: GUEST_FEED_LIMIT,
+    });
+    return { scope: 'india' as const, items: await this.toPublicPosts(posts) };
+  }
+
+  private async toPublicPosts<
+    T extends { userId: string; latitude: number | null; longitude: number | null; user: { id: string } },
+  >(posts: T[]) {
+    const verifiedIds = await this.verifiedUserIds(posts.map((p) => p.userId));
+    return posts.map((post) => ({
+      ...post,
+      latitude: null,
+      longitude: null,
+      pincode: null,
+      radiusKm: null,
+      user: { ...post.user, verified: verifiedIds.has(post.user.id) },
+    }));
   }
 
   /**

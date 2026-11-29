@@ -3,6 +3,12 @@ import '../../core/api_client.dart';
 import '../../models/area_post.dart';
 import '../../models/user.dart';
 
+class GuestFeed {
+  final bool nearby;
+  final List<AreaPost> posts;
+  const GuestFeed({required this.nearby, required this.posts});
+}
+
 class AreaRepository {
   final ApiClient _client;
 
@@ -18,6 +24,23 @@ class AreaRepository {
       },
     );
     return (res.data as List).map((e) => AreaPost.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  /// Logged-out feed (no auth): nearest public posts when [lat]/[lng] are
+  /// given, newest India-wide ones otherwise or if nothing's nearby.
+  /// [GuestFeed.nearby] says which one came back.
+  Future<GuestFeed> publicFeed({double? lat, double? lng}) async {
+    final res = await _client.dio.get(
+      '/public/area-posts',
+      queryParameters: {
+        if (lat != null && lng != null) ...{'lat': lat, 'lng': lng},
+      },
+    );
+    final data = res.data as Map<String, dynamic>;
+    return GuestFeed(
+      nearby: data['scope'] == 'nearby',
+      posts: (data['items'] as List).map((e) => AreaPost.fromJson(e as Map<String, dynamic>)).toList(),
+    );
   }
 
   /// Personalized feed ranked by overlap with the viewer's interests,

@@ -53,6 +53,17 @@ export class UsersController {
     return this.users.recordLocationVisit(user.userId, dto.lat, dto.lng);
   }
 
+  /** Called on app launch when location is on - records the visit and,
+   * if the user has moved to a different locality, updates their profile
+   * location automatically (see UsersService.syncCurrentLocation). */
+  @Post('sync-location')
+  syncLocation(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: RecordLocationVisitDto,
+  ) {
+    return this.users.syncCurrentLocation(user.userId, dto.lat, dto.lng);
+  }
+
   @Get('neighbours')
   neighbours(@CurrentUser() user: { userId: string }, @Query('area') area: string) {
     return this.users.listNeighbours(area, user.userId);

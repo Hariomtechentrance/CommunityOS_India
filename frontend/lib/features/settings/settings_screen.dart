@@ -95,8 +95,24 @@ class SettingsScreen extends ConsumerWidget {
             ListTile(
               leading: const Icon(Icons.location_on_outlined),
               title: const Text('Change location'),
+              subtitle: const Text('Updates automatically when location is on'),
               onTap: () => context.push('/home/profile/edit-location'),
             ),
+            // Phone is optional since Google sign-in became the main login.
+            if ((user?.phone ?? '').isEmpty)
+              ListTile(
+                leading: const Icon(Icons.phone_outlined),
+                title: const Text('Add mobile number'),
+                subtitle: const Text('Optional'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/home/settings/add-phone'),
+              )
+            else
+              ListTile(
+                leading: const Icon(Icons.phone_outlined),
+                title: const Text('Mobile number'),
+                subtitle: Text(user!.phone),
+              ),
             const Divider(height: 1),
             const _SectionHeader('Privacy & safety'),
             ListTile(

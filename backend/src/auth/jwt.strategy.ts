@@ -6,7 +6,8 @@ import { PrismaService } from '../prisma/prisma.service';
 
 export interface JwtPayload {
   sub: string;
-  phone: string;
+  /** Null for Google-only accounts that haven't added a phone. */
+  phone: string | null;
 }
 
 @Injectable()

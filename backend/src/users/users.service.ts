@@ -1,12 +1,27 @@
 import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
-import type { MessagePrivacy } from '@prisma/client';
+import { Prisma, type MessagePrivacy } from '@prisma/client';
 import type { App } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { BlocksService } from '../blocks/blocks.service';
+import { haversineKm } from '../common/geo';
 import { FIREBASE_ADMIN } from '../auth/firebase-admin.provider';
 import { GeocodingService } from '../geocoding/geocoding.service';
 import { PrismaService } from '../prisma/prisma.service';
 import { UpdateLocationDto } from './dto/update-location.dto';
+import { sanitizeUser } from './sanitize-user';
+
+/** How far (km) from the saved location the phone must be, on top of being
+ * in a different pincode, before the profile location auto-moves. */
+const MOVE_THRESHOLD_KM = 2;
+
+export interface FirebaseIdentity {
+  uid: string;
+  phone: string | null;
+  /** Only when Google/Firebase reports it as verified. */
+  email: string | null;
+  name: string | null;
+  picture: string | null;
+}
 
 @Injectable()
 export class UsersService {
@@ -103,11 +118,62 @@ export class UsersService {
     return `${base}${Date.now()}`;
   }
 
-  async findOrCreateByPhone(phone: string) {
-    const existing = await this.findByPhone(phone);
-    if (existing) return existing;
-    const username = await this.generateUsername();
-    return this.prisma.user.create({ data: { phone, username } });
+  /**
+   * Resolves the app account behind a verified Firebase login. The Firebase
+   * uid is the identity (it's the same whether the person signed in with
+   * Google, phone OTP, or both linked); phone is the fallback for accounts
+   * created before uids were stored. Email is deliberately never used to
+   * match - super admins log in by email+password, and a Google sign-in
+   * must not be able to land in one of their accounts.
+   *
+   * Each login also backfills whatever it newly proves (uid, a phone the
+   * user just linked, Google name/photo) without overwriting anything the
+   * user already set.
+   */
+  async findOrCreateByFirebaseIdentity(identity: FirebaseIdentity) {
+    const { uid, phone, email, name, picture } = identity;
+
+    let user = await this.prisma.user.findUnique({ where: { firebaseUid: uid } });
+    if (!user && phone) user = await this.findByPhone(phone);
+
+    if (!user) {
+      try {
+        return await this.prisma.user.create({
+          data: {
+            firebaseUid: uid,
+            phone: phone && (await this.isPhoneFree(phone)) ? phone : null,
+            email: email && (await this.isEmailFree(email)) ? email : null,
+            name,
+            avatarUrl: picture,
+            username: await this.generateUsername(name),
+          },
+        });
+      } catch (err) {
+        // Double-tapped sign-in: the other request created it first.
+        if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2002') {
+          const existing = await this.prisma.user.findUnique({ where: { firebaseUid: uid } });
+          if (existing) return existing;
+        }
+        throw err;
+      }
+    }
+
+    const backfill: Prisma.UserUpdateInput = {};
+    if (!user.firebaseUid) backfill.firebaseUid = uid;
+    if (!user.phone && phone && (await this.isPhoneFree(phone))) backfill.phone = phone;
+    if (!user.email && email && (await this.isEmailFree(email))) backfill.email = email;
+    if (!user.name && name) backfill.name = name;
+    if (!user.avatarUrl && picture) backfill.avatarUrl = picture;
+    if (Object.keys(backfill).length === 0) return user;
+    return this.prisma.user.update({ where: { id: user.id }, data: backfill });
+  }
+
+  private async isPhoneFree(phone: string) {
+    return !(await this.prisma.user.findUnique({ where: { phone }, select: { id: true } }));
+  }
+
+  private async isEmailFree(email: string) {
+    return !(await this.prisma.user.findUnique({ where: { email }, select: { id: true } }));
   }
 
   markLoggedIn(userId: string) {
@@ -150,9 +216,10 @@ export class UsersService {
     });
   }
 
-  async detectArea(lat: number, lng: number): Promise<{ area: string | null }> {
-    const area = await this.geocoding.reverseGeocode(lat, lng);
-    return { area };
+  /** `area` is all older app versions read; newer ones also prefill
+   * city/state/pincode so onboarding needs no typing at all. */
+  async detectArea(lat: number, lng: number) {
+    return this.geocoding.reverseGeocodeDetailed(lat, lng);
   }
 
   /** Records that this user's device was physically at (lat, lng) right now,
@@ -162,14 +229,66 @@ export class UsersService {
    * geocoding can't resolve a pincode, same best-effort spirit as push
    * registration - this must never fail the caller's app-open flow. */
   async recordLocationVisit(userId: string, lat: number, lng: number) {
-    const { pincode, area, city } = await this.geocoding.reverseGeocodeDetailed(lat, lng);
-    if (!pincode) return null;
+    const place = await this.geocoding.reverseGeocodeDetailed(lat, lng);
+    return this.upsertVisit(userId, lat, lng, place);
+  }
 
+  private upsertVisit(
+    userId: string,
+    lat: number,
+    lng: number,
+    { pincode, area, city }: { pincode: string | null; area: string | null; city: string | null },
+  ) {
+    if (!pincode) return null;
     return this.prisma.locationVisit.upsert({
       where: { userId_pincode: { userId, pincode } },
       update: { lastSeenAt: new Date(), area, city, latitude: lat, longitude: lng },
       create: { userId, pincode, area, city, latitude: lat, longitude: lng },
     });
+  }
+
+  /**
+   * Sent by the app on every launch when the phone's location is on: the
+   * user's location follows them automatically instead of making them edit
+   * it by hand after moving or travelling.
+   *
+   * Always records a LocationVisit (the travel feed). Then, if the device
+   * is now in a different pincode AND more than MOVE_THRESHOLD_KM from the
+   * saved point, moves the profile's area/city/state/pincode/coordinates
+   * there. Both conditions together keep GPS jitter at a pincode border
+   * from flip-flopping the profile. The previous locality isn't lost: its
+   * LocationVisit row keeps its posts in the feed for the visit window.
+   * Users who haven't finished onboarding are left alone - onboarding sets
+   * their first location (prefilled from this same lookup).
+   */
+  async syncCurrentLocation(userId: string, lat: number, lng: number) {
+    const [place, user] = await Promise.all([
+      this.geocoding.reverseGeocodeDetailed(lat, lng),
+      this.prisma.user.findUnique({ where: { id: userId } }),
+    ]);
+    await this.upsertVisit(userId, lat, lng, place);
+
+    if (!user?.area || !place.pincode || !place.area) return { moved: false, user: null };
+
+    const samePincode = user.pincode === place.pincode;
+    const nearSavedPoint =
+      user.latitude != null &&
+      user.longitude != null &&
+      haversineKm(user.latitude, user.longitude, lat, lng) <= MOVE_THRESHOLD_KM;
+    if (samePincode || nearSavedPoint) return { moved: false, user: null };
+
+    const updated = await this.prisma.user.update({
+      where: { id: userId },
+      data: {
+        area: place.area,
+        pincode: place.pincode,
+        ...(place.city ? { city: place.city } : {}),
+        ...(place.state ? { state: place.state } : {}),
+        latitude: lat,
+        longitude: lng,
+      },
+    });
+    return { moved: true, user: sanitizeUser(updated) };
   }
 
   async listNeighbours(area: string, excludeUserId?: string) {
@@ -211,8 +330,8 @@ export class UsersService {
   }
 
   /** Self-service account deletion - required by Play Store policy for any
-   * app that allows account creation. Removes the Firebase phone-auth
-   * identity too (best-effort - a lookup/delete failure there shouldn't
+   * app that allows account creation. Removes the Firebase Auth identity
+   * too (Google and/or phone) (best-effort - a lookup/delete failure there shouldn't
    * block the user from deleting their own app data), then deletes the
    * Prisma User row, which cascades to every owned relation across the
    * schema (posts, messages, wallet, memberships, etc. all have
@@ -223,8 +342,10 @@ export class UsersService {
 
     if (this.firebaseApp) {
       try {
-        const firebaseUser = await getAuth(this.firebaseApp).getUserByPhoneNumber(user.phone);
-        await getAuth(this.firebaseApp).deleteUser(firebaseUser.uid);
+        const firebaseUid =
+          user.firebaseUid ??
+          (user.phone ? (await getAuth(this.firebaseApp).getUserByPhoneNumber(user.phone)).uid : null);
+        if (firebaseUid) await getAuth(this.firebaseApp).deleteUser(firebaseUid);
       } catch (err) {
         this.logger.warn(`Firebase account cleanup failed for user ${userId}: ${err}`);
       }

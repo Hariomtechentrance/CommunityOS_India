@@ -11,10 +11,32 @@ import 'features/emergency/emergency_alert_overlay.dart';
 import 'features/users/location_visit_service.dart';
 import 'features/users/user_repository.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'models/user.dart';
 import 'router.dart';
+
+/// For app-wide messages that aren't tied to one screen (e.g. "Location
+/// updated").
+final rootScaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
 
 class CommunityOsApp extends ConsumerWidget {
   const CommunityOsApp({super.key});
+
+  /// Automatic location: runs once per signed-in user per launch. Skipped
+  /// until onboarding is done - that screen detects the location itself,
+  /// and two simultaneous permission prompts would race.
+  void _syncLocation(WidgetRef ref, AppUser? user) {
+    if (user == null || !user.hasLocationProfile || user.isSuperAdmin) return;
+    syncLocationOncePerLogin(
+      user.id,
+      ref.read(userRepositoryProvider),
+      onMoved: (updated) {
+        ref.read(sessionControllerProvider.notifier).applyUser(updated);
+        rootScaffoldMessengerKey.currentState?.showSnackBar(
+          SnackBar(content: Text('📍 Location updated to ${updated.area}')),
+        );
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -24,18 +46,11 @@ class CommunityOsApp extends ConsumerWidget {
 
     // Reactive on purpose, not a one-time initState read - see the identical
     // fix in emergency_alert_overlay.dart for why that distinction matters.
-    ref.listen(sessionControllerProvider, (previous, next) {
-      final userId = next.value?.user?.id;
-      if (userId != null) {
-        recordLocationVisitOncePerLogin(userId, ref.read(userRepositoryProvider));
-      }
-    });
-    final currentUserId = ref.read(sessionControllerProvider).value?.user?.id;
-    if (currentUserId != null) {
-      recordLocationVisitOncePerLogin(currentUserId, ref.read(userRepositoryProvider));
-    }
+    ref.listen(sessionControllerProvider, (previous, next) => _syncLocation(ref, next.value?.user));
+    _syncLocation(ref, ref.read(sessionControllerProvider).value?.user);
 
     return MaterialApp.router(
+      scaffoldMessengerKey: rootScaffoldMessengerKey,
       title: 'NIKAT',
       debugShowCheckedModeBanner: false,
       theme: nikatTheme,

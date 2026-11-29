@@ -7,15 +7,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
-import '../../core/api_client.dart';
 import '../../core/google_signin_button.dart' as gsi_button;
-import '../../core/google_signin_config.dart';
 import '../../core/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'google_auth.dart';
 import 'phone_verification.dart';
 
+/// Login screen. "Continue with Google" is the main path - one tap, no OTP,
+/// no phone number required. Signing in with a phone number (OTP) is still
+/// offered for people without a Google account and for older phone-only
+/// accounts.
+///
+/// With [linkPhone] it's the optional "Add mobile number" flow from
+/// Settings instead: only the phone field, and the verified number is
+/// linked to the account the user is already signed into.
 class OtpRequestScreen extends ConsumerStatefulWidget {
-  const OtpRequestScreen({super.key});
+  final bool linkPhone;
+
+  const OtpRequestScreen({super.key, this.linkPhone = false});
 
   @override
   ConsumerState<OtpRequestScreen> createState() => _OtpRequestScreenState();
@@ -25,36 +34,30 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
   final _phoneController = TextEditingController(text: '+91');
   bool _loading = false;
   String? _error;
+  late bool _showPhone = widget.linkPhone;
 
-  // True once the user has signed in with Google but their Firebase account
-  // has no phone number linked yet - they need to verify one to finish.
-  bool _googlePending = false;
-  // The Google button can only be rendered once GoogleSignIn.initialize()
-  // has resolved - rendering it earlier can leave it blank/broken.
-  bool _googleReady = false;
-  StreamSubscription<GoogleSignInAuthenticationEvent>? _googleSub;
+  // Web renders Google's own button, which can only be drawn once
+  // GoogleSignIn.initialize() has resolved, and reports its result through
+  // authenticationEvents. Mobile just awaits GoogleAuth.signIn().
+  bool _googleReady = !kIsWeb;
+  StreamSubscription<GoogleSignInAuthenticationEvent>? _webGoogleSub;
 
   @override
   void initState() {
     super.initState();
-    _initGoogleSignIn();
+    if (kIsWeb && !widget.linkPhone) _initWebGoogleButton();
   }
 
-  Future<void> _initGoogleSignIn() async {
+  Future<void> _initWebGoogleButton() async {
     try {
-      final signIn = GoogleSignIn.instance;
-      // Web's Google Identity Services widget needs its own OAuth client id.
-      // Android/iOS instead need the same web client passed as
-      // serverClientId, so the native sign-in still returns a Firebase-
-      // compatible ID token rather than one scoped to a mobile client.
-      if (kIsWeb) {
-        await signIn.initialize(clientId: googleSignInWebClientId);
-      } else {
-        await signIn.initialize(serverClientId: googleSignInWebClientId);
-      }
-      _googleSub = signIn.authenticationEvents.listen(
-        _handleGoogleAuthEvent,
-        onError: (Object e) => setState(() => _error = e.toString()),
+      await GoogleAuth.ensureInitialized();
+      _webGoogleSub = GoogleSignIn.instance.authenticationEvents.listen(
+        (event) {
+          if (event is GoogleSignInAuthenticationEventSignIn) {
+            _runGoogle(() => GoogleAuth.completeWithIdToken(ref, event.user.authentication.idToken));
+          }
+        },
+        onError: (Object e) => setState(() => _error = googleSignInErrorMessage(e)),
       );
       if (mounted) setState(() => _googleReady = true);
     } catch (e) {
@@ -62,59 +65,40 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
     }
   }
 
-  Future<void> _handleGoogleButtonTap() async {
-    try {
-      await GoogleSignIn.instance.authenticate();
-      // Success/failure both flow through the authenticationEvents
-      // subscription set up in _initGoogleSignIn.
-    } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) return;
-      if (mounted) setState(() => _error = e.description ?? 'Google sign-in failed');
-    }
-  }
-
-  Future<void> _handleGoogleAuthEvent(GoogleSignInAuthenticationEvent event) async {
-    if (event is! GoogleSignInAuthenticationEventSignIn) return;
+  Future<void> _runGoogle(Future<void> Function() action) async {
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      final googleIdToken = event.user.authentication.idToken;
-      final credential = GoogleAuthProvider.credential(idToken: googleIdToken);
-      final userCredential = await FirebaseAuth.instance.signInWithCredential(credential);
-      final firebaseUser = userCredential.user!;
-
-      if (firebaseUser.phoneNumber != null) {
-        // Returning user who already linked a phone number previously.
-        await completeFirebaseSignIn(ref, firebaseUser);
-      } else {
-        // New Google sign-in - one more step to link a phone number.
-        setState(() => _googlePending = true);
-      }
-    } on FirebaseAuthException catch (e) {
-      setState(() => _error = e.message ?? 'Google sign-in failed');
+      await action();
+      // Router redirect takes it from here once the session updates.
     } catch (e) {
-      setState(() => _error = apiErrorMessage(e));
+      if (mounted) setState(() => _error = googleSignInErrorMessage(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
   }
 
-  Future<void> _submit() async {
+  Future<void> _sendOtp() async {
+    final phone = _phoneController.text.trim();
+    final isLinking = widget.linkPhone;
+    final verifyRoute = isLinking ? '/home/settings/add-phone/verify' : '/login/verify';
+    if (isLinking && FirebaseAuth.instance.currentUser == null) {
+      setState(() => _error = 'Please log out and sign in again, then add your number.');
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
     });
     try {
-      final phone = _phoneController.text.trim();
-      final isLinking = _googlePending;
       if (kIsWeb) {
-        final confirmationResult = isLinking
+        final confirmation = isLinking
             ? await FirebaseAuth.instance.currentUser!.linkWithPhoneNumber(phone)
             : await FirebaseAuth.instance.signInWithPhoneNumber(phone);
         if (!mounted) return;
-        context.push('/login/verify', extra: PhoneVerificationPending.web(confirmationResult));
+        context.push(verifyRoute, extra: PhoneVerificationPending.web(confirmation, isLinking: isLinking));
       } else {
         // Android/iOS have no ConfirmationResult - verifyPhoneNumber reports
         // back via callbacks instead, with codeSent carrying the id needed
@@ -122,26 +106,32 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
         await FirebaseAuth.instance.verifyPhoneNumber(
           phoneNumber: phone,
           verificationCompleted: (PhoneAuthCredential credential) async {
-            final userCredential = isLinking
-                ? await FirebaseAuth.instance.currentUser!.linkWithCredential(credential)
-                : await FirebaseAuth.instance.signInWithCredential(credential);
-            if (userCredential.user != null) {
+            try {
+              final userCredential = isLinking
+                  ? await FirebaseAuth.instance.currentUser!.linkWithCredential(credential)
+                  : await FirebaseAuth.instance.signInWithCredential(credential);
+              if (userCredential.user == null) return;
               await completeFirebaseSignIn(ref, userCredential.user!);
+              if (isLinking && mounted) finishPhoneLink(context);
+            } on FirebaseAuthException catch (e) {
+              if (mounted) setState(() => _error = phoneAuthErrorMessage(e));
             }
           },
           verificationFailed: (FirebaseAuthException e) {
-            if (mounted) setState(() => _error = e.message ?? 'Verification failed');
+            if (mounted) setState(() => _error = phoneAuthErrorMessage(e));
           },
           codeSent: (String verificationId, int? resendToken) {
             if (!mounted) return;
             context.push(
-              '/login/verify',
+              verifyRoute,
               extra: PhoneVerificationPending.native(verificationId, isLinking: isLinking),
             );
           },
           codeAutoRetrievalTimeout: (String verificationId) {},
         );
       }
+    } on FirebaseAuthException catch (e) {
+      setState(() => _error = phoneAuthErrorMessage(e));
     } catch (e) {
       setState(() => _error = e.toString());
     } finally {
@@ -152,113 +142,161 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
   @override
   void dispose() {
     _phoneController.dispose();
-    _googleSub?.cancel();
+    _webGoogleSub?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final linking = widget.linkPhone;
+
     return Scaffold(
       body: Container(
         width: double.infinity,
         height: double.infinity,
         decoration: const BoxDecoration(gradient: nikatHeroGradient),
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 420),
-              child: Container(
-                padding: const EdgeInsets.all(32),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(24),
-                  boxShadow: [
-                    BoxShadow(
-                      color: nikatNavyDark.withValues(alpha: 0.3),
-                      blurRadius: 40,
-                      offset: const Offset(0, 20),
-                    ),
-                  ],
-                ),
-                child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset('assets/images/nikat_logo.jpg', height: 72, width: 72),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'NIKAT',
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context)
-                      .textTheme
-                      .headlineMedium
-                      ?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _googlePending
-                      ? 'Almost done - verify your phone number to finish signing in'
-                      : AppLocalizations.of(context)!.enterPhoneToContinue,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.black54),
-                ),
-                const SizedBox(height: 24),
-                if (!_googlePending && _googleReady) ...[
-                  if (kIsWeb)
-                    Center(child: gsi_button.renderButton())
-                  else
-                    OutlinedButton.icon(
-                      onPressed: _loading ? null : _handleGoogleButtonTap,
-                      icon: const Icon(Icons.g_mobiledata, size: 28),
-                      label: const Text('Continue with Google'),
-                    ),
-                  const SizedBox(height: 16),
-                  const Row(
-                    children: [
-                      Expanded(child: Divider()),
-                      Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 8),
-                        child: Text('or'),
+        child: SafeArea(
+          child: Stack(
+            children: [
+              Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(24),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 420),
+                    child: Container(
+                      padding: const EdgeInsets.all(28),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(24),
+                        boxShadow: [
+                          BoxShadow(
+                            color: nikatNavyDark.withValues(alpha: 0.3),
+                            blurRadius: 40,
+                            offset: const Offset(0, 20),
+                          ),
+                        ],
                       ),
-                      Expanded(child: Divider()),
-                    ],
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Center(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: Image.asset('assets/images/nikat_logo.jpg', height: 72, width: 72),
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          Text(
+                            linking ? 'Add your mobile number' : 'Welcome to NIKAT',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w800, color: nikatNavy),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            linking
+                                ? "Optional - lets neighbours and shops reach you, and lets you sign in with an OTP too. We'll text you a code."
+                                : 'Sign in to post, chat and connect with people around you.',
+                            textAlign: TextAlign.center,
+                            style: const TextStyle(color: Colors.black54),
+                          ),
+                          const SizedBox(height: 24),
+                          if (!linking) ...[
+                            if (kIsWeb)
+                              Center(
+                                child: _googleReady
+                                    ? gsi_button.renderButton()
+                                    : const SizedBox(height: 44, child: Center(child: CircularProgressIndicator())),
+                              )
+                            else
+                              FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  minimumSize: const Size.fromHeight(52),
+                                  backgroundColor: nikatNavy,
+                                ),
+                                onPressed: _loading ? null : () => _runGoogle(() => GoogleAuth.signIn(ref)),
+                                icon: _loading && !_showPhone
+                                    ? const SizedBox(
+                                        height: 20,
+                                        width: 20,
+                                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                                      )
+                                    : const GoogleMark(),
+                                label: const Text('Continue with Google', style: TextStyle(fontSize: 16)),
+                              ),
+                            const SizedBox(height: 16),
+                            const Row(
+                              children: [
+                                Expanded(child: Divider()),
+                                Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: 8),
+                                  child: Text('or', style: TextStyle(color: Colors.black45)),
+                                ),
+                                Expanded(child: Divider()),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                          ],
+                          if (!_showPhone)
+                            TextButton.icon(
+                              onPressed: _loading ? null : () => setState(() => _showPhone = true),
+                              icon: const Icon(Icons.phone_outlined),
+                              label: const Text('Use phone number instead'),
+                            )
+                          else ...[
+                            const SizedBox(height: 8),
+                            TextField(
+                              controller: _phoneController,
+                              keyboardType: TextInputType.phone,
+                              autofocus: !linking,
+                              decoration: InputDecoration(
+                                labelText: l10n.phoneNumberLabel,
+                                hintText: '+919876543210',
+                                border: const OutlineInputBorder(),
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            OutlinedButton(
+                              style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+                              onPressed: _loading ? null : _sendOtp,
+                              child: _loading && _showPhone
+                                  ? const SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(strokeWidth: 2),
+                                    )
+                                  : Text(l10n.sendOtp),
+                            ),
+                          ],
+                          if (_error != null) ...[
+                            const SizedBox(height: 12),
+                            Text(
+                              _error!,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(color: Theme.of(context).colorScheme.error),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
                   ),
-                  const SizedBox(height: 16),
-                ],
-                TextField(
-                  controller: _phoneController,
-                  keyboardType: TextInputType.phone,
-                  decoration: InputDecoration(
-                    labelText: AppLocalizations.of(context)!.phoneNumberLabel,
-                    hintText: '+919876543210',
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                if (_error != null) ...[
-                  const SizedBox(height: 12),
-                  Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
-                ],
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: _loading ? null : _submit,
-                  child: _loading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(AppLocalizations.of(context)!.sendOtp),
-                ),
-              ],
                 ),
               ),
-            ),
+              if (context.canPop())
+                Positioned(
+                  top: 4,
+                  left: 4,
+                  child: IconButton(
+                    tooltip: linking ? 'Back' : 'Browse without signing in',
+                    icon: Icon(linking ? Icons.arrow_back : Icons.close, color: Colors.white),
+                    onPressed: () => context.pop(),
+                  ),
+                ),
+            ],
           ),
         ),
       ),

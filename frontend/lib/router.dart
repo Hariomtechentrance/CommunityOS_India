@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,6 +38,7 @@ import 'features/events/events_map_screen.dart';
 import 'features/explore/explore_map_screen.dart';
 import 'features/feedback/send_feedback_screen.dart';
 import 'features/goals/goal_communities_list_screen.dart';
+import 'features/guest/guest_home_screen.dart';
 import 'features/goals/goal_community_detail_screen.dart';
 import 'features/jobs/create_job_screen.dart';
 import 'features/jobs/job_detail_screen.dart';
@@ -130,15 +132,19 @@ final routerProvider = Provider<GoRouter>((ref) {
       final session = asyncSession.value;
       final onAdmin = location.startsWith('/admin');
       final onAdminLogin = location == '/admin/login';
-      final onPublicEntry = location == '/' || location.startsWith('/login');
+      final onGuest = location == '/guest';
+      final onPublicEntry = location == '/' || location.startsWith('/login') || onGuest;
 
-      // Everything requires a login now - OTP verifies identity, then a
-      // one-time location profile unlocks the rest of the app. /admin/login
-      // is the one other unauthenticated entry point; other /admin/* paths
-      // bounce there instead of rendering with no session.
+      // Logged out: the installed app opens straight into real content
+      // (/guest - nearby posts and reels, read-only) with sign-in one tap
+      // away, like Instagram/YouTube, instead of a marketing page. The web
+      // build keeps its landing page at '/'. /admin/login is the other
+      // unauthenticated entry; other /admin/* paths bounce there.
       if (session == null || !session.isAuthenticated) {
+        if (onAdmin && !onAdminLogin) return '/admin/login';
+        if (location == '/' && !kIsWeb) return '/guest';
         if (onPublicEntry || onAdminLogin) return null;
-        return onAdmin ? '/admin/login' : '/';
+        return kIsWeb ? '/' : '/guest';
       }
 
       // Super admins are a separate identity from consumer/society accounts
@@ -182,6 +188,7 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(path: '/splash', builder: (context, state) => const _SplashScreen()),
       GoRoute(path: '/', builder: (context, state) => const LandingScreen()),
+      GoRoute(path: '/guest', builder: (context, state) => const GuestHomeScreen()),
       GoRoute(path: '/login', builder: (context, state) => const OtpRequestScreen()),
       GoRoute(
         path: '/login/verify',
@@ -333,6 +340,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: 'muted',
                 builder: (context, state) => const MutedAccountsScreen(),
+              ),
+              GoRoute(
+                path: 'add-phone',
+                builder: (context, state) => const OtpRequestScreen(linkPhone: true),
+                routes: [
+                  GoRoute(
+                    path: 'verify',
+                    builder: (context, state) =>
+                        OtpVerifyScreen(pending: state.extra as PhoneVerificationPending),
+                  ),
+                ],
               ),
             ],
           ),

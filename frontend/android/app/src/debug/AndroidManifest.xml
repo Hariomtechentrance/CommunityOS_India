@@ -4,4 +4,8 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds only: lets a phone talk to a local backend over plain
+         http (e.g. http://localhost:3000 via `adb reverse tcp:3000 tcp:3000`).
+         Release builds keep Android's default HTTPS-only policy. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

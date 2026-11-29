@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
+import '../../core/media_urls.dart';
 import '../../core/relative_time.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/ai_generated_badge.dart';
@@ -113,6 +114,14 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
   Widget build(BuildContext context) {
     final user = ref.watch(sessionControllerProvider).value?.user;
     final posts = _visiblePosts;
+    // The area changes under us when the automatic location sync moves the
+    // user to a new locality - reload so the feed matches the title.
+    ref.listen(
+      sessionControllerProvider.select((s) => s.value?.user?.area),
+      (previous, next) {
+        if (next != null && previous != next) _load();
+      },
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -401,15 +410,6 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
   }
 }
 
-/// Cloudinary auto-generates a JPG frame for any uploaded video at the same
-/// path with a `.jpg` extension - used as a lightweight feed thumbnail
-/// instead of loading the whole video player per card.
-String _videoThumbnailUrl(String videoUrl) {
-  final lastDot = videoUrl.lastIndexOf('.');
-  if (lastDot == -1) return videoUrl;
-  return '${videoUrl.substring(0, lastDot)}.jpg';
-}
-
 class _PostCard extends ConsumerWidget {
   final AreaPost post;
   final VoidCallback onTap;
@@ -562,7 +562,7 @@ class _PostCard extends ConsumerWidget {
                       fit: StackFit.expand,
                       children: [
                         CachedNetworkImage(
-                          imageUrl: hasImage ? post.imageUrls.first : _videoThumbnailUrl(post.videoUrl!),
+                          imageUrl: hasImage ? post.imageUrls.first : videoThumbnailUrl(post.videoUrl!),
                           fit: BoxFit.cover,
                           errorWidget: (_, _, _) => ColoredBox(
                             color: Theme.of(context).colorScheme.surfaceContainerHighest,

@@ -100,7 +100,7 @@ export class CreateAreaPostDto {
   @IsString()
   offerText?: string;
 
-  @ApiPropertyOptional({ example: 'https://res.cloudinary.com/.../video/upload/v1/clip.mp4' })
+  @ApiPropertyOptional({ example: 'https://media.example.com/videos/u1/clip.mp4' })
   @IsOptional()
   @IsUrl()
   videoUrl?: string;
@@ -115,7 +115,7 @@ export class CreateAreaPostDto {
   @IsNumber()
   videoTrimEnd?: number;
 
-  @ApiPropertyOptional({ example: 'https://res.cloudinary.com/.../video/upload/v1/note.m4a' })
+  @ApiPropertyOptional({ example: 'https://media.example.com/audio/u1/note.m4a' })
   @IsOptional()
   @IsUrl()
   audioUrl?: string;

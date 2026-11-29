@@ -1,36 +1,37 @@
 import 'package:flutter/foundation.dart';
-import 'package:geolocator/geolocator.dart';
+
+import '../../core/device_location.dart';
+import '../../models/user.dart';
 import 'user_repository.dart';
 
-/// Best-effort travel-feed signal (see LocationVisit in the backend schema) -
-/// silently does nothing on denied permission, disabled location services,
-/// or any network failure. Never blocks or surfaces errors to the user, same
-/// spirit as push token registration.
-Future<void> recordLocationVisitBestEffort(UserRepository userRepository) async {
-  try {
-    final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-    if (!serviceEnabled) return;
-    var permission = await Geolocator.checkPermission();
-    if (permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-    }
-    if (permission == LocationPermission.denied || permission == LocationPermission.deniedForever) {
-      return;
-    }
-    final position = await Geolocator.getCurrentPosition();
-    await userRepository.recordLocationVisit(lat: position.latitude, lng: position.longitude);
-  } catch (e) {
-    debugPrint('[location-visit] failed: $e');
-  }
+/// Keeps the user's location current without them ever editing it: on each
+/// app launch (once per signed-in user per process), if location is on, the
+/// phone's position goes to /users/me/sync-location. The backend records it
+/// for the travel feed and, when the user is now in a different locality,
+/// moves their profile there - [onMoved] receives the updated user.
+///
+/// Silent and best-effort: does nothing when location is off or refused,
+/// or on any network failure.
+String? _lastSyncedForUserId;
+
+void syncLocationOncePerLogin(
+  String userId,
+  UserRepository userRepository, {
+  required void Function(AppUser user) onMoved,
+}) {
+  if (_lastSyncedForUserId == userId) return;
+  _lastSyncedForUserId = userId;
+  _syncLocation(userRepository, onMoved);
 }
 
-/// Fires at most once per signed-in user per app process - checking on every
-/// cold start/login is enough resolution for an 8-day-window feed feature,
-/// so this deliberately doesn't hook into app-foreground/resume beyond that.
-String? _lastFiredForUserId;
-
-void recordLocationVisitOncePerLogin(String userId, UserRepository userRepository) {
-  if (_lastFiredForUserId == userId) return;
-  _lastFiredForUserId = userId;
-  recordLocationVisitBestEffort(userRepository);
+Future<void> _syncLocation(UserRepository userRepository, void Function(AppUser) onMoved) async {
+  final location = await getDeviceLocation();
+  final position = location.position;
+  if (position == null) return;
+  try {
+    final moved = await userRepository.syncLocation(lat: position.latitude, lng: position.longitude);
+    if (moved != null) onMoved(moved);
+  } catch (e) {
+    debugPrint('[location-sync] failed: $e');
+  }
 }

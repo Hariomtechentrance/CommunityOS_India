@@ -56,6 +56,13 @@ class AuthRepository {
     );
   }
 
+  /// Swaps the current (still valid) token for a fresh one - called on app
+  /// launch so regular users never hit the token's expiry and get logged out.
+  Future<String> refreshToken() async {
+    final res = await _client.dio.post('/auth/refresh');
+    return res.data['accessToken'] as String;
+  }
+
   /// Logs into the shared, pre-seeded Demo Society as a fresh Committee Admin
   /// - no login/Firebase required, lets every screen be explored with real data.
   Future<DemoLoginResult> loginAsDemo() async {

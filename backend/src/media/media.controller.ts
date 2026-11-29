@@ -1,22 +1,28 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
+import { Body, Controller, HttpCode, Post, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { CloudinaryService } from './cloudinary.service';
+import { CurrentUser } from '../auth/decorators/current-user.decorator';
+import { CreateUploadUrlDto } from './dto/create-upload-url.dto';
+import { R2StorageService } from './r2-storage.service';
 
 @ApiTags('media')
 @ApiBearerAuth()
 @Controller('media')
 @UseGuards(JwtAuthGuard)
 export class MediaController {
-  constructor(private readonly cloudinary: CloudinaryService) {}
+  constructor(private readonly storage: R2StorageService) {}
 
-  // One signature is good for one upload (tied to its timestamp) - throttled
-  // generously since a multi-photo post legitimately needs several in quick
-  // succession, but still bounded.
+  // One URL is good for one upload - throttled generously since a
+  // multi-photo post legitimately needs several in quick succession. The
+  // per-user daily byte budget in R2StorageService is the real size ceiling.
   @Throttle({ default: { limit: 60, ttl: 60_000 } })
-  @Get('cloudinary-signature')
-  getSignature() {
-    return this.cloudinary.generateSignature();
+  @Post('upload-url')
+  @HttpCode(200)
+  createUploadUrl(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: CreateUploadUrlDto,
+  ) {
+    return this.storage.createUploadUrl(user.userId, dto);
   }
 }

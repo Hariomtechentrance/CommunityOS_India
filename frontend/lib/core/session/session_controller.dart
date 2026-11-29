@@ -1,6 +1,11 @@
+import 'dart:async';
+
 import 'package:dio/dio.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../features/auth/auth_repository.dart';
+import '../../features/auth/google_auth.dart';
 import '../../features/membership/membership_repository.dart';
 import '../../features/societies/society_repository.dart';
 import '../../features/users/user_repository.dart';
@@ -76,20 +81,27 @@ class SessionController extends AsyncNotifier<SessionState> {
       }
     }
 
-    if (tokenDefinitelyInvalid) {
-      await _storage.clear();
-      return const SessionState();
-    }
+    var state = SessionState(token: token, user: user);
 
-    if (user == null) {
+    if (tokenDefinitelyInvalid) {
+      // Typically the token expired after 30+ days without opening the app.
+      // Firebase still remembers who signed in on this phone, so get a new
+      // session from that instead of sending them back through login.
+      final reauthed = await _silentReauth();
+      if (reauthed == null) {
+        await _storage.clear();
+        return const SessionState();
+      }
+      state = reauthed;
+    } else if (user == null) {
       // No cached copy to fall back on, and /users/me failed for a non-auth
       // reason - stay logged out for *this* load, but deliberately leave
       // the token in storage untouched so the next launch/reload can retry
       // once the transient issue clears, instead of demanding a fresh login.
       return const SessionState();
+    } else {
+      unawaited(_slideToken());
     }
-
-    var state = SessionState(token: token, user: user);
 
     final societyId = await _storage.readSocietyId();
     if (societyId == null) return state;
@@ -105,11 +117,61 @@ class SessionController extends AsyncNotifier<SessionState> {
     return state;
   }
 
+  /// Swaps the token for a fresh 30-day one on every launch, so anyone who
+  /// opens the app at least once a month is never asked to log in again.
+  /// Best-effort: on failure the current token simply stays in use.
+  Future<void> _slideToken() async {
+    try {
+      final fresh = await ref.read(authRepositoryProvider).refreshToken();
+      ref.read(apiClientProvider).token = fresh;
+      await _storage.writeToken(fresh);
+      final current = state.value;
+      if (current != null && current.isAuthenticated) {
+        state = AsyncData(current.copyWith(token: fresh));
+      }
+    } catch (e) {
+      debugPrint('[session] token refresh failed: $e');
+    }
+  }
+
+  Future<SessionState?> _silentReauth() async {
+    try {
+      final firebaseUser = FirebaseAuth.instance.currentUser;
+      if (firebaseUser == null) return null;
+      final idToken = await firebaseUser.getIdToken(true);
+      if (idToken == null) return null;
+      ref.read(apiClientProvider).token = null;
+      final result = await ref.read(authRepositoryProvider).verifyFirebaseToken(idToken);
+      ref.read(apiClientProvider).token = result.accessToken;
+      await _storage.writeToken(result.accessToken);
+      await _storage.writeUser(result.user.toJson());
+      return SessionState(token: result.accessToken, user: result.user);
+    } catch (e) {
+      debugPrint('[session] silent re-auth failed: $e');
+      return null;
+    }
+  }
+
+  /// For server responses that already carry the updated user (e.g. the
+  /// automatic location sync), saving a /users/me round-trip.
+  Future<void> applyUser(AppUser user) async {
+    await _storage.writeUser(user.toJson());
+    final current = state.value ?? const SessionState();
+    state = AsyncData(current.copyWith(user: user));
+  }
+
   Future<void> loginWith(String token, AppUser user) async {
     ref.read(apiClientProvider).token = token;
     await _storage.writeToken(token);
     await _storage.writeUser(user.toJson());
-    state = AsyncData(SessionState(token: token, user: user));
+    // Re-verifying the same account (e.g. after linking a phone number)
+    // keeps the selected society; a different account starts fresh.
+    final current = state.value;
+    state = AsyncData(
+      current != null && current.user?.id == user.id
+          ? current.copyWith(token: token, user: user)
+          : SessionState(token: token, user: user),
+    );
   }
 
   /// Logs into the shared, pre-seeded Demo Society as a fresh Committee Admin
@@ -165,6 +227,14 @@ class SessionController extends AsyncNotifier<SessionState> {
     ref.read(apiClientProvider).token = null;
     await _storage.clear();
     state = const AsyncData(SessionState());
+    // Firebase keeps its own sign-in on the device; without this, the
+    // silent re-auth above could sign a logged-out user straight back in.
+    try {
+      await FirebaseAuth.instance.signOut();
+    } catch (e) {
+      debugPrint('[session] Firebase sign-out failed: $e');
+    }
+    await GoogleAuth.signOut();
   }
 
   /// Only an explicit 401/403 means the token itself is invalid - anything

@@ -1,10 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
+import '../../core/device_location.dart';
 import '../../core/session/session_controller.dart';
 import '../users/user_repository.dart';
 
@@ -31,6 +30,13 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
   bool _locating = false;
   String? _error;
 
+  // Where "Use my location" found the user - sent with the form so the
+  // backend doesn't have to geocode the typed area name, unless the user
+  // then typed a different area by hand.
+  double? _detectedLat;
+  double? _detectedLng;
+  String? _detectedArea;
+
   @override
   void initState() {
     super.initState();
@@ -41,52 +47,65 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
     _stateController.text = user?.state ?? '';
     _pincodeController.text = user?.pincode ?? '';
     _areaController.text = user?.area ?? '';
+
+    // First-time setup: fill everything in from the phone's location right
+    // away (name already comes from the Google account), so most people
+    // just check it and tap Continue.
+    if ((user?.area ?? '').isEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _useMyLocation(silent: true));
+    }
   }
 
-  Future<void> _useMyLocation() async {
+  /// [silent]: the automatic attempt on first open - if location is off or
+  /// refused, just leave the form for typing instead of showing an error.
+  Future<void> _useMyLocation({bool silent = false}) async {
     setState(() {
       _locating = true;
       _error = null;
     });
     try {
-      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
-      if (!serviceEnabled) {
-        throw Exception('Location services are disabled on this device.');
+      final location = await getDeviceLocation(accuracy: LocationAccuracy.high, timeLimit: const Duration(seconds: 15));
+      final position = location.position;
+      if (position == null) {
+        if (!silent) setState(() => _error = _locationErrorText(location.reason));
+        return;
       }
-      var permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      if (permission == LocationPermission.denied ||
-          permission == LocationPermission.deniedForever) {
-        throw Exception('Location permission denied.');
-      }
-
-      final position = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-          timeLimit: Duration(seconds: 15),
-        ),
-      );
-      final area = await ref.read(userRepositoryProvider).detectArea(
+      final place = await ref.read(userRepositoryProvider).detectPlace(
             lat: position.latitude,
             lng: position.longitude,
           );
-      if (area == null) {
-        throw Exception(
-          'Could not detect your area automatically yet - please type it in below.',
-        );
+      if (!mounted) return;
+      if (place.area == null) {
+        if (!silent) {
+          setState(() => _error = 'Could not detect your area automatically yet - please type it in below.');
+        }
+        return;
       }
-      _areaController.text = area;
-    } on TimeoutException {
-      setState(
-        () => _error =
-            'Getting your location is taking too long - check GPS/location is on, or type your area in below.',
-      );
+      setState(() {
+        _areaController.text = place.area!;
+        if (place.city != null) _cityController.text = place.city!;
+        if (place.state != null) _stateController.text = place.state!;
+        if (place.pincode != null) _pincodeController.text = place.pincode!;
+        _detectedArea = place.area;
+        _detectedLat = position.latitude;
+        _detectedLng = position.longitude;
+      });
     } catch (e) {
-      setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
+      if (!silent && mounted) setState(() => _error = apiErrorMessage(e));
     } finally {
       if (mounted) setState(() => _locating = false);
+    }
+  }
+
+  String _locationErrorText(LocationUnavailable? reason) {
+    switch (reason) {
+      case LocationUnavailable.servicesOff:
+        return 'Location is turned off on this phone - turn it on, or type your area below.';
+      case LocationUnavailable.denied:
+      case LocationUnavailable.deniedForever:
+        return 'Location permission is off for NIKAT - allow it in Settings, or type your area below.';
+      default:
+        return 'Getting your location is taking too long - check GPS/location is on, or type your area in below.';
     }
   }
 
@@ -103,6 +122,8 @@ class _LocationSetupScreenState extends ConsumerState<LocationSetupScreen> {
             state: _stateController.text.trim(),
             pincode: _pincodeController.text.trim(),
             area: _areaController.text.trim(),
+            lat: _areaController.text.trim() == _detectedArea ? _detectedLat : null,
+            lng: _areaController.text.trim() == _detectedArea ? _detectedLng : null,
           );
       await ref.read(sessionControllerProvider.notifier).refreshUser();
       // First-time onboarding has no back stack (router redirect pushed us

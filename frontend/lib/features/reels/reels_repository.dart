@@ -28,8 +28,9 @@ class ReelsRepository {
 
   ReelsRepository(this._client);
 
-  Future<ReelPage> list({int page = 1}) async {
-    final res = await _client.dio.get('/reels', queryParameters: {'page': page});
+  /// [guest] reads the unauthenticated public feed (same shape, no likes).
+  Future<ReelPage> list({int page = 1, bool guest = false}) async {
+    final res = await _client.dio.get(guest ? '/public/reels' : '/reels', queryParameters: {'page': page});
     return ReelPage.fromJson(res.data as Map<String, dynamic>);
   }
 

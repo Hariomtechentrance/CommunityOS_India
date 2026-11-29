@@ -8,6 +8,7 @@ import '../../core/settings/data_saver_controller.dart';
 import '../../core/theme.dart';
 import '../../core/widgets/user_avatar.dart';
 import '../../models/reel.dart';
+import '../guest/sign_in_prompt.dart';
 import 'create_reel_screen.dart';
 import 'reel_comments_sheet.dart';
 import 'reel_likes_sheet.dart';
@@ -17,6 +18,9 @@ import 'reels_repository.dart';
 /// section separate from the regular area feed's video posts (those stay
 /// inline/trimmed within a normal post; these autoplay one-at-a-time,
 /// TikTok/Reels-style).
+///
+/// Also shown to logged-out visitors (GuestHomeScreen): they watch the
+/// public reels feed, and liking/commenting/posting asks them to sign in.
 class ReelsFeedScreen extends ConsumerStatefulWidget {
   const ReelsFeedScreen({super.key});
 
@@ -54,7 +58,9 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
       if (!append) _error = null;
     });
     try {
-      final result = await ref.read(reelsRepositoryProvider).list(page: append ? _page + 1 : 1);
+      final result = await ref
+          .read(reelsRepositoryProvider)
+          .list(page: append ? _page + 1 : 1, guest: isGuest(ref));
       if (!mounted) return;
       setState(() {
         _reels = append ? [..._reels, ...result.items] : result.items;
@@ -79,6 +85,10 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
   void _toggleMute() => setState(() => _muted = !_muted);
 
   Future<void> _openCreate() async {
+    if (isGuest(ref)) {
+      showSignInPrompt(context, reason: 'Sign in to post your own reels.');
+      return;
+    }
     final posted = await Navigator.of(context).push<bool>(
       MaterialPageRoute(builder: (_) => const CreateReelScreen()),
     );
@@ -133,12 +143,19 @@ class _ReelsFeedScreenState extends ConsumerState<ReelsFeedScreen> {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  IconButton.filled(
-                    onPressed: _openCreate,
-                    tooltip: 'New reel',
-                    style: IconButton.styleFrom(backgroundColor: nikatOrange),
-                    icon: const Icon(Icons.add, color: Colors.white),
-                  ),
+                  if (ref.watch(sessionControllerProvider).value?.isAuthenticated ?? false)
+                    IconButton.filled(
+                      onPressed: _openCreate,
+                      tooltip: 'New reel',
+                      style: IconButton.styleFrom(backgroundColor: nikatOrange),
+                      icon: const Icon(Icons.add, color: Colors.white),
+                    )
+                  else
+                    FilledButton(
+                      onPressed: () => context.push('/login'),
+                      style: FilledButton.styleFrom(backgroundColor: nikatOrange),
+                      child: const Text('Log in'),
+                    ),
                 ],
               ),
             ),
@@ -232,7 +249,15 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
     super.dispose();
   }
 
+  /// Logged-out visitors get the sign-in sheet instead of the action.
+  bool _needsSignIn(String reason) {
+    if (!isGuest(ref)) return false;
+    showSignInPrompt(context, reason: reason);
+    return true;
+  }
+
   Future<void> _toggleLike() async {
+    if (_needsSignIn('Sign in to like reels.')) return;
     if (_liking) return;
     setState(() => _liking = true);
     try {
@@ -258,6 +283,7 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
   }
 
   void _openComments() {
+    if (_needsSignIn('Sign in to see and write comments.')) return;
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -323,7 +349,10 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                 InkWell(
                   onTap: reel.user == null
                       ? null
-                      : () => context.push('/home/users/${reel.user!.id}'),
+                      : () {
+                          if (_needsSignIn('Sign in to see profiles and follow people.')) return;
+                          context.push('/home/users/${reel.user!.id}');
+                        },
                   child: Row(
                     children: [
                       UserAvatar(avatarUrl: reel.user?.avatarUrl, radius: 16),
@@ -361,11 +390,14 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                 GestureDetector(
                   onTap: reel.likeCount == 0
                       ? null
-                      : () => showModalBottomSheet(
+                      : () {
+                          if (_needsSignIn('Sign in to see who liked this.')) return;
+                          showModalBottomSheet(
                             context: context,
                             isScrollControlled: true,
                             builder: (_) => ReelLikesSheet(reelId: reel.id),
-                          ),
+                          );
+                        },
                   child: Text(
                     (reel.user?.id == myId || !(reel.user?.hideLikeCounts ?? false))
                         ? '${reel.likeCount}'
@@ -382,7 +414,10 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                 if (reel.linkedPost != null) ...[
                   const SizedBox(height: 16),
                   IconButton(
-                    onPressed: () => context.push('/home/posts/${reel.linkedPost!.id}'),
+                    onPressed: () {
+                      if (_needsSignIn('Sign in to see this shop.')) return;
+                      context.push('/home/posts/${reel.linkedPost!.id}');
+                    },
                     icon: const Icon(Icons.storefront, color: Colors.white, size: 28),
                     tooltip: 'Shop: ${reel.linkedPost!.title}',
                   ),

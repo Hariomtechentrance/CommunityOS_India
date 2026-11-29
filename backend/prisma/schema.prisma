@@ -64,7 +64,14 @@ enum RsvpStatus {
 
 model User {
   id        String   @id @default(cuid())
-  phone     String   @unique
+  // Optional since Google sign-in became the primary login: a Google-only
+  // account has no phone until the user chooses to add one (Settings ->
+  // Add mobile number). Phone-OTP accounts still always have it.
+  phone     String?  @unique
+  // Firebase Auth uid - the stable identity behind every login method
+  // (Google, phone, or both linked). Backfilled on next login for accounts
+  // created before this column existed, which were matched by phone.
+  firebaseUid String? @unique
   name      String?
   avatarUrl String?
   createdAt DateTime @default(now())
@@ -124,6 +131,9 @@ model User {
   isSuperAdmin Boolean   @default(false)
   isSuspended  Boolean   @default(false)
   lastLoginAt  DateTime?
+  // Super admins: their email+password login id. Everyone else: the
+  // verified email from their Google account, stored for reference only -
+  // consumer logins are never matched by email (see AuthService).
   email        String?   @unique
   passwordHash String?
 

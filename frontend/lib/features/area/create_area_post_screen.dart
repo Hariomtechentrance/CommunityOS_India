@@ -6,6 +6,8 @@ import 'package:record/record.dart';
 import 'package:video_player/video_player.dart';
 import '../../core/api_client.dart';
 import '../../core/media_upload_service.dart';
+import '../../core/voice_note_config.dart';
+import '../../core/widgets/upload_progress_label.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/dictation_button.dart';
 import '../../models/area_post.dart';
@@ -38,6 +40,17 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
   final List<XFile> _images = [];
   bool _loading = false;
   String? _error;
+
+  UploadStage? _uploadStage;
+  double _uploadFraction = 0;
+
+  void _onUploadProgress(UploadStage stage, double fraction) {
+    if (!mounted) return;
+    setState(() {
+      _uploadStage = stage;
+      _uploadFraction = fraction;
+    });
+  }
 
   // Video + virtual trim.
   XFile? _video;
@@ -102,7 +115,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
       setState(() => _error = 'Microphone permission is needed to record a voice note.');
       return;
     }
-    await _recorder.start(const RecordConfig(encoder: AudioEncoder.aacLc), path: 'voice-note.m4a');
+    await _recorder.start(voiceNoteRecordConfig, path: 'voice-note.m4a');
     setState(() {
       _recording = true;
       _audioPath = null;
@@ -128,7 +141,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
       }
       String? videoUrl;
       if (_video != null) {
-        videoUrl = await upload.uploadVideo(_video!);
+        videoUrl = await upload.uploadVideo(_video!, onProgress: _onUploadProgress);
       }
       String? audioUrl;
       if (_audioPath != null) {
@@ -162,7 +175,12 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
     } catch (e) {
       setState(() => _error = apiErrorMessage(e));
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _uploadStage = null;
+        });
+      }
     }
   }
 
@@ -430,11 +448,7 @@ class _CreateAreaPostScreenState extends ConsumerState<CreateAreaPostScreen> {
                 FilledButton(
                   onPressed: _loading ? null : _submit,
                   child: _loading
-                      ? const SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
+                      ? UploadProgressLabel(stage: _uploadStage, fraction: _uploadFraction)
                       : const Text('Post'),
                 ),
               ],

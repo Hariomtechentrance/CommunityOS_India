@@ -9,7 +9,7 @@ import {
 import { JwtService } from '@nestjs/jwt';
 import { ListingCategory, MembershipRole, MembershipStatus, PostType } from '@prisma/client';
 import type { App } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
+import { getAuth, type DecodedIdToken } from 'firebase-admin/auth';
 import { PrismaService } from '../prisma/prisma.service';
 import { sanitizeUser } from '../users/sanitize-user';
 import { UsersService } from '../users/users.service';
@@ -33,19 +33,28 @@ export class AuthService {
       );
     }
 
-    let decoded;
+    let decoded: DecodedIdToken;
     try {
       decoded = await getAuth(this.firebaseApp).verifyIdToken(idToken);
     } catch {
       throw new UnauthorizedException('Invalid Firebase token');
     }
 
-    const phone = decoded.phone_number;
-    if (!phone) {
-      throw new UnauthorizedException('Firebase token has no verified phone number');
+    // Google sign-in is the primary login and needs no phone number; phone
+    // OTP still works on its own, and a phone can be linked later.
+    const phone = decoded.phone_number ?? null;
+    const email = decoded.email && decoded.email_verified ? decoded.email : null;
+    if (!phone && !email) {
+      throw new UnauthorizedException('Sign in with Google or a phone number');
     }
 
-    const user = await this.users.findOrCreateByPhone(phone);
+    const user = await this.users.findOrCreateByFirebaseIdentity({
+      uid: decoded.uid,
+      phone,
+      email,
+      name: typeof decoded.name === 'string' ? decoded.name : null,
+      picture: decoded.picture ?? null,
+    });
     if (user.isSuspended) {
       throw new ForbiddenException('This account has been suspended');
     }
@@ -54,9 +63,27 @@ export class AuthService {
     // client needs to wait on - every login was previously paying for a
     // full extra DB round-trip here before the token could even be issued.
     this.users.markLoggedIn(user.id).catch(() => {});
-    const accessToken = await this.jwt.signAsync({ sub: user.id, phone: user.phone });
+    const accessToken = await this.issueToken(user);
 
     return { accessToken, user: sanitizeUser({ ...user, lastLoginAt: new Date() }) };
+  }
+
+  /**
+   * Sliding session: the app swaps its token for a fresh one on every
+   * launch, so anyone who opens the app at least once per token lifetime
+   * (JWT_EXPIRES_IN, 30 days) never sees the login screen again. The JWT
+   * guard has already re-checked the account exists and isn't suspended.
+   */
+  async refreshToken(userId: string) {
+    const user = await this.prisma.user.findUnique({ where: { id: userId } });
+    if (!user || user.isSuspended) {
+      throw new UnauthorizedException('Account not found or suspended');
+    }
+    return { accessToken: await this.issueToken(user) };
+  }
+
+  private issueToken(user: { id: string; phone: string | null }) {
+    return this.jwt.signAsync({ sub: user.id, phone: user.phone });
   }
 
   /**
@@ -115,7 +142,7 @@ export class AuthService {
    * anyone mint a valid token for *any* real user by ID (account takeover). */
   async demoLoginAs(userId: string) {
     const user = await this.prisma.user.findUnique({ where: { id: userId } });
-    if (!user || !user.phone.startsWith('+91-demo-')) {
+    if (!user || !user.phone?.startsWith('+91-demo-')) {
       throw new NotFoundException('User not found');
     }
     const accessToken = await this.jwt.signAsync({ sub: user.id, phone: user.phone });

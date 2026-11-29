@@ -84,15 +84,20 @@ export class GeocodingService {
   }
 
   /** Same lookup as `reverseGeocode`, but also pulls out the postal code and
-   * city separately - needed wherever a bare "locality name" string isn't
+   * city/state separately - needed wherever a bare "locality name" string isn't
    * enough to dedupe/match against (e.g. LocationVisit rows keyed by pincode). */
   async reverseGeocodeDetailed(
     lat: number,
     lng: number,
-  ): Promise<{ area: string | null; city: string | null; pincode: string | null }> {
+  ): Promise<{
+    area: string | null;
+    city: string | null;
+    state: string | null;
+    pincode: string | null;
+  }> {
     const apiKey = this.config.get<string>('GOOGLE_MAPS_SERVER_API_KEY');
     if (!apiKey || apiKey.startsWith('REPLACE_WITH')) {
-      return { area: null, city: null, pincode: null };
+      return { area: null, city: null, state: null, pincode: null };
     }
 
     try {
@@ -105,7 +110,7 @@ export class GeocodingService {
 
       if (data.status !== 'OK' || !data.results?.length) {
         this.logger.warn(`Reverse geocoding (${lat}, ${lng}) returned status ${data.status}`);
-        return { area: null, city: null, pincode: null };
+        return { area: null, city: null, state: null, pincode: null };
       }
 
       const components = data.results[0].address_components as Array<{
@@ -118,12 +123,13 @@ export class GeocodingService {
       const neighbourhood = findByType('sublocality_level_1') ?? findByType('neighborhood');
       const city = findByType('locality') ?? findByType('administrative_area_level_2') ?? null;
       const pincode = findByType('postal_code') ?? null;
+      const state = findByType('administrative_area_level_1') ?? null;
 
       const area = [neighbourhood, city].filter(Boolean).join(' ') || data.results[0].formatted_address;
-      return { area, city, pincode };
+      return { area, city, state, pincode };
     } catch (error) {
       this.logger.warn(`Reverse geocoding (${lat}, ${lng}) failed: ${error}`);
-      return { area: null, city: null, pincode: null };
+      return { area: null, city: null, state: null, pincode: null };
     }
   }
 }

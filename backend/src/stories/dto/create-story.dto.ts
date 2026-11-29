@@ -4,7 +4,7 @@ import { IsEnum, IsOptional, IsUrl } from 'class-validator';
 const STORY_MEDIA_TYPES = ['IMAGE', 'VIDEO'] as const;
 
 export class CreateStoryDto {
-  @ApiProperty({ example: 'https://res.cloudinary.com/.../image/upload/v1/story.jpg' })
+  @ApiProperty({ example: 'https://media.example.com/images/u1/story.jpg' })
   @IsUrl()
   mediaUrl: string;
 
@@ -13,7 +13,7 @@ export class CreateStoryDto {
   mediaType: (typeof STORY_MEDIA_TYPES)[number];
 
   @ApiPropertyOptional({
-    example: 'https://res.cloudinary.com/.../video/upload/v1/voice-note.m4a',
+    example: 'https://media.example.com/audio/u1/voice-note.m4a',
     description: 'Optional background audio clip - only meaningful for IMAGE stories.',
   })
   @IsOptional()

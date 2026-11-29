@@ -9,10 +9,11 @@ import { AlertsGateway } from './alerts.gateway';
 import { AreaPostsController } from './area-posts.controller';
 import { AreaService } from './area.service';
 import { EmergencyAlertService } from './emergency-alert.service';
+import { PublicAreaPostsController } from './public-area-posts.controller';
 
 @Module({
   imports: [GeocodingModule, AuthModule, FollowsModule, BlocksModule, MutesModule, AiModule],
-  controllers: [AreaPostsController],
+  controllers: [AreaPostsController, PublicAreaPostsController],
   providers: [AreaService, AlertsGateway, EmergencyAlertService],
 })
 export class AreaModule {}

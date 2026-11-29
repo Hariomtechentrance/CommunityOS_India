@@ -2,7 +2,7 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IsOptional, IsString, IsUrl, MaxLength } from 'class-validator';
 
 export class CreateReelDto {
-  @ApiProperty({ example: 'https://res.cloudinary.com/.../video/upload/v1/reel.mp4' })
+  @ApiProperty({ example: 'https://media.example.com/videos/u1/reel.mp4' })
   @IsUrl()
   videoUrl: string;
 

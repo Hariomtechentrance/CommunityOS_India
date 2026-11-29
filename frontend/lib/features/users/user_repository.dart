@@ -2,6 +2,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../models/user.dart';
 
+class DetectedPlace {
+  final String? area;
+  final String? city;
+  final String? state;
+  final String? pincode;
+  const DetectedPlace({this.area, this.city, this.state, this.pincode});
+}
+
 class UserRepository {
   final ApiClient _client;
 
@@ -51,6 +59,29 @@ class UserRepository {
   Future<String?> detectArea({required double lat, required double lng}) async {
     final res = await _client.dio.post('/users/me/detect-area', data: {'lat': lat, 'lng': lng});
     return res.data['area'] as String?;
+  }
+
+  /// Full reverse-geocoded place for a GPS point - lets location
+  /// onboarding fill in area, city, state and pincode with no typing.
+  Future<DetectedPlace> detectPlace({required double lat, required double lng}) async {
+    final res = await _client.dio.post('/users/me/detect-area', data: {'lat': lat, 'lng': lng});
+    final data = res.data as Map<String, dynamic>;
+    return DetectedPlace(
+      area: data['area'] as String?,
+      city: data['city'] as String?,
+      state: data['state'] as String?,
+      pincode: data['pincode'] as String?,
+    );
+  }
+
+  /// Reports where the phone is right now. Returns the updated user when
+  /// the backend moved the profile to a new locality, else null - see
+  /// UsersService.syncCurrentLocation for the rules.
+  Future<AppUser?> syncLocation({required double lat, required double lng}) async {
+    final res = await _client.dio.post('/users/me/sync-location', data: {'lat': lat, 'lng': lng});
+    final data = res.data as Map<String, dynamic>;
+    if (data['moved'] != true || data['user'] == null) return null;
+    return AppUser.fromJson(data['user'] as Map<String, dynamic>);
   }
 
   Future<List<AppUser>> listNeighbours(String area) async {
