@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/locale/language_picker.dart';
 import '../../core/theme.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -117,6 +118,7 @@ class _LandingScreenState extends ConsumerState<LandingScreen> {
               ],
             ),
             actions: [
+              const LanguageButton(),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: FilledButton(
