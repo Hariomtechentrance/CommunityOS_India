@@ -117,6 +117,20 @@ export class AreaPostsController {
     return this.area.listReactors(id, emoji);
   }
 
+  @Delete(':id')
+  deletePost(@Param('id') id: string, @CurrentUser() user: { userId: string }) {
+    return this.area.deletePost(id, user.userId);
+  }
+
+  @Delete(':id/comments/:commentId')
+  deleteComment(
+    @Param('id') id: string,
+    @Param('commentId') commentId: string,
+    @CurrentUser() user: { userId: string },
+  ) {
+    return this.area.deleteComment(id, commentId, user.userId);
+  }
+
   @Get(':id/comments')
   listComments(@Param('id') id: string) {
     return this.area.listComments(id);

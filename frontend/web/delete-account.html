@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Niikat – Account Deletion Request</title>
+<meta name="description" content="Request deletion of your Niikat (NIKAT app) account and personal data.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --bg:#f5f7fa; --card:#ffffff; --fg:#1d2530; --muted:#5b6675; --accent:#154C79; --accent-2:#E8720C;
+          --line:#dfe5ec; --ok-bg:#e8f5ec; --ok-fg:#1d6b3a; --err-bg:#fdecec; --err-fg:#9b1c1c; --field:#ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f1419; --card:#161d24; --fg:#e6ebf0; --muted:#9aa6b2; --accent:#7fb3e0; --accent-2:#f0954a;
+            --line:#29333d; --ok-bg:#12301e; --ok-fg:#8fd9a8; --err-bg:#3a1616; --err-fg:#f3a5a5; --field:#0f1419; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 64px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  header img { width:44px; height:44px; border-radius:10px; }
+  h1 { font-size:1.6rem; line-height:1.25; margin:0; }
+  h2 { font-size:1.15rem; margin:32px 0 8px; color:var(--accent); }
+  p, li { margin:6px 0; } .muted { color:var(--muted); } a { color:var(--accent); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+  ol, ul { padding-left:22px; }
+  form { display:grid; gap:16px; }
+  label { font-weight:600; display:block; margin-bottom:6px; }
+  .hint { font-weight:400; color:var(--muted); font-size:.9rem; }
+  input[type=text], textarea { width:100%; font:inherit; color:var(--fg); background:var(--field);
+    border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  input[type=text]:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent); }
+  textarea { min-height:90px; resize:vertical; }
+  .check { display:flex; gap:10px; align-items:flex-start; font-weight:400; }
+  .check input { margin-top:4px; width:18px; height:18px; flex:none; accent-color:var(--accent); }
+  button { font:inherit; font-weight:700; background:#c0392b; color:#fff; border:0; border-radius:10px;
+    padding:12px 20px; cursor:pointer; justify-self:start; }
+  button:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  .honey { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .notice { border-radius:12px; padding:12px 16px; margin:0 0 16px; display:none; }
+  .notice.ok { background:var(--ok-bg); color:var(--ok-fg); display:block; }
+  .notice.err { background:var(--err-bg); color:var(--err-fg); display:block; }
+  table { width:100%; border-collapse:collapse; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px 6px; border-bottom:1px solid var(--line); }
+  footer { margin-top:40px; font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/Icon-192.png" alt="">
+    <div>
+      <h1>Niikat – Account Deletion Request</h1>
+      <div class="muted">For the Niikat (NIKAT) community app</div>
+    </div>
+  </header>
+
+  <p>You can ask us to permanently delete your Niikat account and the personal data linked to it at any time. There are two ways to do it.</p>
+
+  <h2>Option 1 – In the app (immediate)</h2>
+  <ol class="card">
+    <li>Open the Niikat app and sign in.</li>
+    <li>Open the menu (☰) and tap <strong>Settings</strong>.</li>
+    <li>Tap <strong>Delete account</strong>, read what will be removed, and type <strong>DELETE</strong> to confirm.</li>
+  </ol>
+  <p class="muted">Your account is deleted straight away.</p>
+
+  <h2 id="request">Option 2 – Use this form</h2>
+  <p>If you can't use the app (for example, you lost your phone or uninstalled it), send us a request here.</p>
+
+  <div id="status" class="notice" role="status" aria-live="polite"></div>
+
+  <form id="deletion-form" class="card" method="post"
+        action="https://communityos-india.onrender.com/public/account-deletion-requests">
+    <div>
+      <label for="contact">Registered mobile number or email <span class="hint">(required)</span></label>
+      <input type="text" id="contact" name="contact" required minlength="3" maxlength="200"
+             autocomplete="email" placeholder="+91 98765 43210 or you@example.com">
+      <div class="hint">The phone number or Google email you use to sign in to Niikat.</div>
+    </div>
+    <div>
+      <label for="userId">User ID or @username <span class="hint">(optional)</span></label>
+      <input type="text" id="userId" name="userId" maxlength="100" placeholder="@yourname">
+      <div class="hint">Shown on your Niikat profile. Helps us find the right account faster.</div>
+    </div>
+    <div>
+      <label for="reason">Reason for deletion <span class="hint">(optional)</span></label>
+      <textarea id="reason" name="reason" maxlength="1000" placeholder="Anything you'd like to tell us"></textarea>
+    </div>
+    <div class="honey" aria-hidden="true">
+      <label for="website">Leave this empty</label>
+      <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="check">
+      <input type="checkbox" name="confirm" value="on" required>
+      <span>I understand that deleting my account is permanent: my profile, posts, messages and uploaded photos and videos will be removed and cannot be recovered.</span>
+    </label>
+    <button type="submit">Submit Request</button>
+  </form>
+
+  <h2>What happens after you submit</h2>
+  <ul>
+    <li>To protect your account, we confirm the request with the owner of the registered mobile number or email before deleting anything – nobody can delete your account just by knowing your number.</li>
+    <li>We will contact you within <strong>3 working days</strong> to verify the request.</li>
+    <li>Once verified, your account and data are deleted within <strong>30 days</strong> of your request (usually much sooner), and we confirm when it's done.</li>
+  </ul>
+
+  <h2>What is deleted</h2>
+  <table>
+    <tr><th>Data</th><th>What happens</th></tr>
+    <tr><td>Account &amp; profile</td><td>Name, username, phone number, email, profile photo, locality and address details, and your sign-in identity are deleted.</td></tr>
+    <tr><td>Your content</td><td>Posts, comments, reactions, reels, stories, polls, events, listings, business pages and catalogues, job posts and applications are deleted.</td></tr>
+    <tr><td>Photos, videos &amp; voice notes</td><td>Files you uploaded are deleted from our storage.</td></tr>
+    <tr><td>Messages &amp; connections</td><td>Your chats, follows, blocks, saved posts and location history are deleted.</td></tr>
+    <tr><td>Coins</td><td>Your coin wallet and its history are deleted. Unused coins can't be refunded after deletion – request any payout first.</td></tr>
+  </table>
+
+  <h2>What may be kept, and for how long</h2>
+  <ul>
+    <li><strong>Payment records</strong> (coin purchases, ad payments, payouts) held by us and our payment processor Razorpay, for up to 8 years as required by Indian tax and accounting laws.</li>
+    <li><strong>Safety and legal records</strong> – for example reports of illegal content, information about accounts banned for abuse, or data we must keep because of a legal request – for as long as the law or the investigation requires.</li>
+    <li><strong>Backups</strong> – deleted data may remain in encrypted backups for up to 30 days before it is overwritten.</li>
+  </ul>
+  <p>Messages you sent to other people may still appear in their chat history as sent by a deleted account, without your name or details.</p>
+
+  <h2>Questions</h2>
+  <p>Email <a href="mailto:deployratech@gmail.com?subject=Niikat%20account%20deletion">deployratech@gmail.com</a>. See also our <a href="/privacy">Privacy Policy</a>.</p>
+
+  <footer>Niikat · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/community-guidelines">Community Guidelines</a> · <a href="/child-safety">Child Safety</a></footer>
+</main>
+<script>
+  (function () {
+    // Local testing: send the form to the local backend instead of production.
+    var form = document.getElementById('deletion-form');
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      form.action = 'http://localhost:3000/public/account-deletion-requests';
+    }
+    // After submitting, the server sends the browser back here with ?status=...
+    var messages = {
+      received: ['ok', 'Thank you – your deletion request has been received. We will contact you at your registered mobile number or email within 3 working days to verify it.'],
+      unconfirmed: ['err', 'Please tick the confirmation box to submit your request.'],
+      invalid: ['err', 'Please enter the mobile number or email registered with your Niikat account.']
+    };
+    var status = new URLSearchParams(location.search).get('status');
+    var box = document.getElementById('status');
+    if (messages[status]) {
+      box.className = 'notice ' + messages[status][0];
+      box.textContent = messages[status][1];
+      if (status === 'received') form.style.display = 'none';
+    }
+  })();
+</script>
+</body>
+</html>

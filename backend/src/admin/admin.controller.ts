@@ -1,6 +1,20 @@
-import { Body, Controller, Delete, Get, Param, Patch, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Param,
+  Patch,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
-import { FeedbackCategory, FeedbackStatus, PayoutStatus, ReportStatus } from '@prisma/client';
+import {
+  FeedbackCategory,
+  FeedbackStatus,
+  PayoutStatus,
+  ReportStatus,
+} from '@prisma/client';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { FeedbackService } from '../feedback/feedback.service';
@@ -31,11 +45,18 @@ export class AdminController {
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
-    return this.wallet.listPayoutRequests(status, page ? Number(page) : 1, pageSize ? Number(pageSize) : 25);
+    return this.wallet.listPayoutRequests(
+      status,
+      page ? Number(page) : 1,
+      pageSize ? Number(pageSize) : 25,
+    );
   }
 
   @Patch('payouts/:id/status')
-  updatePayoutStatus(@Param('id') id: string, @Body() dto: UpdatePayoutStatusDto) {
+  updatePayoutStatus(
+    @Param('id') id: string,
+    @Body() dto: UpdatePayoutStatusDto,
+  ) {
     return this.wallet.setPayoutStatus(id, dto.status, dto.adminNote);
   }
 
@@ -55,7 +76,10 @@ export class AdminController {
   }
 
   @Patch('feedback/:id/status')
-  updateFeedbackStatus(@Param('id') id: string, @Body() dto: UpdateFeedbackStatusDto) {
+  updateFeedbackStatus(
+    @Param('id') id: string,
+    @Body() dto: UpdateFeedbackStatusDto,
+  ) {
     return this.feedback.setStatus(id, dto.status);
   }
 
@@ -65,12 +89,25 @@ export class AdminController {
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
-    return this.reports.list(status, page ? Number(page) : 1, pageSize ? Number(pageSize) : 25);
+    return this.reports.list(
+      status,
+      page ? Number(page) : 1,
+      pageSize ? Number(pageSize) : 25,
+    );
   }
 
   @Patch('reports/:id/status')
-  updateReportStatus(@Param('id') id: string, @Body() dto: UpdateReportStatusDto) {
+  updateReportStatus(
+    @Param('id') id: string,
+    @Body() dto: UpdateReportStatusDto,
+  ) {
     return this.reports.setStatus(id, dto.status);
+  }
+
+  /** Takes down the reported post/reel/story/comment. */
+  @Delete('reports/:id/content')
+  removeReportedContent(@Param('id') id: string) {
+    return this.reports.removeReportedContent(id);
   }
 
   @Get('stats')
@@ -89,7 +126,11 @@ export class AdminController {
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
-    return this.admin.listErrors(path, page ? Number(page) : 1, pageSize ? Number(pageSize) : 25);
+    return this.admin.listErrors(
+      path,
+      page ? Number(page) : 1,
+      pageSize ? Number(pageSize) : 25,
+    );
   }
 
   @Get('users')
@@ -98,7 +139,11 @@ export class AdminController {
     @Query('page') page?: string,
     @Query('pageSize') pageSize?: string,
   ) {
-    return this.admin.listUsers(search, page ? Number(page) : 1, pageSize ? Number(pageSize) : 25);
+    return this.admin.listUsers(
+      search,
+      page ? Number(page) : 1,
+      pageSize ? Number(pageSize) : 25,
+    );
   }
 
   @Get('users/:id')
@@ -116,7 +161,10 @@ export class AdminController {
   }
 
   @Delete('users/:id')
-  deleteUser(@Param('id') id: string, @CurrentUser() currentUser: { userId: string }) {
+  deleteUser(
+    @Param('id') id: string,
+    @CurrentUser() currentUser: { userId: string },
+  ) {
     return this.admin.deleteUser(id, currentUser.userId);
   }
 }

@@ -5,11 +5,12 @@ import { GeocodingModule } from '../geocoding/geocoding.module';
 import { UserSearchController } from './user-search.controller';
 import { UsersController } from './users.controller';
 import { UsersService } from './users.service';
+import { MediaModule } from '../media/media.module';
 
 @Module({
   // firebaseAdminProvider (not AuthModule) deliberately, to avoid a
   // circular dependency - AuthModule already imports UsersModule.
-  imports: [GeocodingModule, BlocksModule],
+  imports: [GeocodingModule, BlocksModule, MediaModule],
   controllers: [UsersController, UserSearchController],
   providers: [UsersService, firebaseAdminProvider],
   exports: [UsersService],

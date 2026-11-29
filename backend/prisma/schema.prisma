@@ -63,21 +63,21 @@ enum RsvpStatus {
 }
 
 model User {
-  id        String   @id @default(cuid())
+  id           String   @id @default(cuid())
   // Optional since Google sign-in became the primary login: a Google-only
   // account has no phone until the user chooses to add one (Settings ->
   // Add mobile number). Phone-OTP accounts still always have it.
-  phone     String?  @unique
+  phone        String?  @unique
   // Firebase Auth uid - the stable identity behind every login method
   // (Google, phone, or both linked). Backfilled on next login for accounts
   // created before this column existed, which were matched by phone.
-  firebaseUid String? @unique
+  firebaseUid  String?  @unique
   // Bumped by "log out of all devices" - every login token carries the
   // version it was issued with, and older ones stop working immediately.
-  tokenVersion Int @default(0)
-  name      String?
-  avatarUrl String?
-  createdAt DateTime @default(now())
+  tokenVersion Int      @default(0)
+  name         String?
+  avatarUrl    String?
+  createdAt    DateTime @default(now())
 
   // Shareable/searchable handle, auto-generated once at registration (see
   // UsersService.generateUsername) - lets people find each other the way a
@@ -106,7 +106,7 @@ model User {
   // count on this user's own posts - the count itself is never hidden from
   // the author, only from everyone else. Mirrors Instagram's "hide like
   // counts" setting.
-  hideLikeCounts Boolean @default(false)
+  hideLikeCounts               Boolean @default(false)
 
   // Professional profile - "look at what I can do" alongside the regular
   // social profile. All optional, all opt-in; empty for everyone by default.
@@ -140,48 +140,48 @@ model User {
   email        String?   @unique
   passwordHash String?
 
-  memberships       Membership[]
-  authoredNotices   Notice[]
-  raisedComplaints  Complaint[]
-  posts             Post[]
-  comments          Comment[]
-  polls             Poll[]
-  pollVotes         PollVote[]
-  events            Event[]
-  listings          Listing[]
-  eventRsvps        EventRsvp[]
-  areaPosts         AreaPost[]
-  areaPostInterests AreaPostInterest[]
-  areaPostSaves     AreaPostSave[]
-  areaPostComments  AreaPostComment[]
-  areaPostReactions AreaPostReaction[]
-  following         Follow[] @relation("Follower")
-  followers         Follow[] @relation("Following")
-  blocking          Block[] @relation("Blocker")
-  blockedBy         Block[] @relation("Blocked")
-  muting            Mute[] @relation("Muter")
-  mutedBy           Mute[] @relation("Muted")
-  reportsMade       Report[] @relation("Reporter")
-  reportsReceived   Report[] @relation("ReportedUser")
-  goalCommunitiesCreated GoalCommunity[]
+  memberships              Membership[]
+  authoredNotices          Notice[]
+  raisedComplaints         Complaint[]
+  posts                    Post[]
+  comments                 Comment[]
+  polls                    Poll[]
+  pollVotes                PollVote[]
+  events                   Event[]
+  listings                 Listing[]
+  eventRsvps               EventRsvp[]
+  areaPosts                AreaPost[]
+  areaPostInterests        AreaPostInterest[]
+  areaPostSaves            AreaPostSave[]
+  areaPostComments         AreaPostComment[]
+  areaPostReactions        AreaPostReaction[]
+  following                Follow[]              @relation("Follower")
+  followers                Follow[]              @relation("Following")
+  blocking                 Block[]               @relation("Blocker")
+  blockedBy                Block[]               @relation("Blocked")
+  muting                   Mute[]                @relation("Muter")
+  mutedBy                  Mute[]                @relation("Muted")
+  reportsMade              Report[]              @relation("Reporter")
+  reportsReceived          Report[]              @relation("ReportedUser")
+  goalCommunitiesCreated   GoalCommunity[]
   goalCommunityMemberships GoalCommunityMember[]
-  wallet Wallet?
-  payoutRequests PayoutRequest[]
-  projects Project[]
-  feedback Feedback[]
-  jobPostings     JobPosting[]
-  jobApplications JobApplication[]
-  sentMessages      Message[] @relation("MessageSender")
-  receivedMessages  Message[] @relation("MessageReceiver")
-  stories           Story[]
-  storyViews        StoryView[]
-  storyReactions    StoryReaction[]
-  reels             Reel[]
-  reelLikes         ReelLike[]
-  reelComments      ReelComment[]
-  campaigns         Campaign[]
-  locationVisits    LocationVisit[]
-  businessProfile   BusinessProfile?
+  wallet                   Wallet?
+  payoutRequests           PayoutRequest[]
+  projects                 Project[]
+  feedback                 Feedback[]
+  jobPostings              JobPosting[]
+  jobApplications          JobApplication[]
+  sentMessages             Message[]             @relation("MessageSender")
+  receivedMessages         Message[]             @relation("MessageReceiver")
+  stories                  Story[]
+  storyViews               StoryView[]
+  storyReactions           StoryReaction[]
+  reels                    Reel[]
+  reelLikes                ReelLike[]
+  reelComments             ReelComment[]
+  campaigns                Campaign[]
+  locationVisits           LocationVisit[]
+  businessProfile          BusinessProfile?
 
   @@index([area])
 }
@@ -226,13 +226,13 @@ model Follow {
 }
 
 model Block {
-  id            String   @id @default(cuid())
-  blockerId     String
-  blockedId     String
-  createdAt     DateTime @default(now())
+  id        String   @id @default(cuid())
+  blockerId String
+  blockedId String
+  createdAt DateTime @default(now())
 
-  blocker  User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
-  blocked  User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
+  blocker User @relation("Blocker", fields: [blockerId], references: [id], onDelete: Cascade)
+  blocked User @relation("Blocked", fields: [blockedId], references: [id], onDelete: Cascade)
 
   @@unique([blockerId, blockedId])
   @@index([blockedId])
@@ -242,9 +242,9 @@ model Block {
 // without severing follow/messaging and without the muted user ever being
 // told, unlike Block which is mutual and visible via its own confirmation.
 model Mute {
-  id       String   @id @default(cuid())
-  muterId  String
-  mutedId  String
+  id        String   @id @default(cuid())
+  muterId   String
+  mutedId   String
   createdAt DateTime @default(now())
 
   muter User @relation("Muter", fields: [muterId], references: [id], onDelete: Cascade)
@@ -260,6 +260,12 @@ enum ReportReason {
   INAPPROPRIATE_CONTENT
   FAKE_ACCOUNT
   OTHER
+  // Added for the Play UGC / Child Safety Standards policies.
+  CHILD_SAFETY
+  HATE_SPEECH
+  VIOLENCE
+  SCAM
+  IMPERSONATION
 }
 
 enum ReportStatus {
@@ -272,18 +278,29 @@ enum ReportStatus {
 // reportedUserId/reportedPostId is set per row, never both. Write-only from
 // the reporter's side; review happens through the admin dashboard.
 model Report {
-  id             String        @id @default(cuid())
+  id             String       @id @default(cuid())
   reporterId     String
   reportedUserId String?
   reportedPostId String?
   reason         ReportReason
   details        String?
-  status         ReportStatus  @default(OPEN)
-  createdAt      DateTime      @default(now())
+  status         ReportStatus @default(OPEN)
+  createdAt      DateTime     @default(now())
 
-  reporter     User     @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
-  reportedUser User?    @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: Cascade)
+  reporter     User      @relation("Reporter", fields: [reporterId], references: [id], onDelete: Cascade)
+  reportedUser User?     @relation("ReportedUser", fields: [reportedUserId], references: [id], onDelete: Cascade)
   reportedPost AreaPost? @relation(fields: [reportedPostId], references: [id], onDelete: Cascade)
+
+  // Reels, stories and comments are reportable too (Play UGC policy). When
+  // a moderator removes the content the report row stays, as a record.
+  reportedReelId        String?
+  reportedStoryId       String?
+  reportedCommentId     String?
+  reportedReelCommentId String?
+  reportedReel          Reel?            @relation(fields: [reportedReelId], references: [id], onDelete: SetNull)
+  reportedStory         Story?           @relation(fields: [reportedStoryId], references: [id], onDelete: SetNull)
+  reportedComment       AreaPostComment? @relation(fields: [reportedCommentId], references: [id], onDelete: SetNull)
+  reportedReelComment   ReelComment?     @relation(fields: [reportedReelCommentId], references: [id], onDelete: SetNull)
 
   @@index([status])
   @@index([reportedUserId])
@@ -342,13 +359,13 @@ model Unit {
 }
 
 model Membership {
-  id        String            @id @default(cuid())
-  userId    String
-  societyId String
-  unitId    String?
-  role      MembershipRole
-  status    MembershipStatus  @default(PENDING)
-  createdAt DateTime          @default(now())
+  id           String           @id @default(cuid())
+  userId       String
+  societyId    String
+  unitId       String?
+  role         MembershipRole
+  status       MembershipStatus @default(PENDING)
+  createdAt    DateTime         @default(now())
   // COLLEGE-type societies only - the email the joiner claims as their
   // college email, shown to the approving admin alongside the request. Not
   // independently verified (see Society.emailDomain).
@@ -531,47 +548,47 @@ enum AreaPostVisibility {
 }
 
 model AreaPost {
-  id          String             @id @default(cuid())
-  userId      String
-  area        String
-  pincode     String?
-  latitude    Float?
-  longitude   Float?
-  kind        AreaPostKind
-  visibility  AreaPostVisibility @default(NEARBY)
+  id                    String             @id @default(cuid())
+  userId                String
+  area                  String
+  pincode               String?
+  latitude              Float?
+  longitude             Float?
+  kind                  AreaPostKind
+  visibility            AreaPostVisibility @default(NEARBY)
   // Author-chosen broadcast radius in km for NEARBY-visibility posts (null =
   // legacy exact-area-string matching in listForArea, unaffected).
-  radiusKm    Float?
-  title       String
-  description String
-  imageUrls   String[]
-  videoUrl    String?
-  videoTrimStart Float?
-  videoTrimEnd   Float?
-  audioUrl    String?
-  location    String?
-  sportName   String?
-  serviceType String?
-  businessCategory String?
-  offerText   String?
-  businessHours String?
-  emergencyCategory String?
-  activityTime    String?
-  partnersNeeded  Int?
-  createdAt   DateTime           @default(now())
+  radiusKm              Float?
+  title                 String
+  description           String
+  imageUrls             String[]
+  videoUrl              String?
+  videoTrimStart        Float?
+  videoTrimEnd          Float?
+  audioUrl              String?
+  location              String?
+  sportName             String?
+  serviceType           String?
+  businessCategory      String?
+  offerText             String?
+  businessHours         String?
+  emergencyCategory     String?
+  activityTime          String?
+  partnersNeeded        Int?
+  createdAt             DateTime           @default(now())
   // Best-effort "does this look AI-generated" signal, computed once in the
   // background right after creation (see AiService.detectAiGenerated) - an
   // experimental heuristic, not a verified fact. Null until that check
   // finishes; never blocks post creation itself.
-  aiGenerated        Boolean?
+  aiGenerated           Boolean?
   aiGeneratedConfidence Int?
 
-  user      User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  interests AreaPostInterest[]
-  saves     AreaPostSave[]
-  comments  AreaPostComment[]
-  reactions AreaPostReaction[]
-  reports   Report[]
+  user        User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  interests   AreaPostInterest[]
+  saves       AreaPostSave[]
+  comments    AreaPostComment[]
+  reactions   AreaPostReaction[]
+  reports     Report[]
   linkedReels Reel[]
 
   // Covers the hot path (filter by area, newest-first) in one index instead
@@ -616,6 +633,7 @@ model AreaPostComment {
 
   areaPost AreaPost @relation(fields: [areaPostId], references: [id], onDelete: Cascade)
   author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  reports  Report[]
 
   @@index([areaPostId])
 }
@@ -682,6 +700,7 @@ model Story {
   user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
   views     StoryView[]
   reactions StoryReaction[]
+  reports   Report[]
 
   @@index([area])
   @@index([expiresAt])
@@ -716,11 +735,11 @@ model StoryReaction {
 // browsed as their own dedicated full-screen swipe feed.
 
 model Reel {
-  id        String   @id @default(cuid())
-  userId    String
-  videoUrl  String
-  caption   String?
-  createdAt DateTime @default(now())
+  id               String   @id @default(cuid())
+  userId           String
+  videoUrl         String
+  caption          String?
+  createdAt        DateTime @default(now())
   // Social commerce - "shop this reel" links to one of the author's own
   // SHOP-kind AreaPosts. AreaPost, not the society-private Listing model:
   // a Reel is public content, so what it links to must be too, same
@@ -731,6 +750,7 @@ model Reel {
   linkedPost AreaPost?     @relation(fields: [linkedAreaPostId], references: [id], onDelete: SetNull)
   likes      ReelLike[]
   comments   ReelComment[]
+  reports    Report[]
 
   @@index([createdAt])
 }
@@ -754,8 +774,9 @@ model ReelComment {
   body      String
   createdAt DateTime @default(now())
 
-  reel   Reel @relation(fields: [reelId], references: [id], onDelete: Cascade)
-  author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  reel    Reel     @relation(fields: [reelId], references: [id], onDelete: Cascade)
+  author  User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  reports Report[]
 
   @@index([reelId])
 }
@@ -788,7 +809,7 @@ enum CampaignStatus {
 }
 
 model Campaign {
-  id              String              @id @default(cuid())
+  id              String             @id @default(cuid())
   userId          String
   objective       CampaignObjective
   title           String
@@ -802,10 +823,10 @@ model Campaign {
   targetLongitude Float?
   targetRadiusKm  Float?
   budgetInPaise   Int
-  status          CampaignStatus      @default(DRAFT)
+  status          CampaignStatus     @default(DRAFT)
   startDate       DateTime?
   endDate         DateTime?
-  createdAt       DateTime            @default(now())
+  createdAt       DateTime           @default(now())
 
   user        User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
   payments    CampaignPayment[]
@@ -873,8 +894,8 @@ model GoalCommunityMember {
   // as two different days rather than "less than 24h apart".
   lastCheckInDate DateTime?
 
-  goalCommunity GoalCommunity   @relation(fields: [goalCommunityId], references: [id], onDelete: Cascade)
-  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  goalCommunity GoalCommunity @relation(fields: [goalCommunityId], references: [id], onDelete: Cascade)
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
   checkIns      GoalCheckIn[]
 
   @@unique([goalCommunityId, userId])
@@ -900,10 +921,10 @@ model GoalCheckIn {
 // (e.g. RazorpayX Payouts) wired in deliberately, not bolted on here.
 
 model Wallet {
-  id            String   @id @default(cuid())
-  userId        String   @unique
-  balanceCoins  Int      @default(0)
-  updatedAt     DateTime @updatedAt
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  balanceCoins Int      @default(0)
+  updatedAt    DateTime @updatedAt
 
   user           User              @relation(fields: [userId], references: [id], onDelete: Cascade)
   transactions   CoinTransaction[]
@@ -929,17 +950,17 @@ enum CoinTransactionType {
 }
 
 model CoinTransaction {
-  id             String              @id @default(cuid())
-  walletId       String
-  type           CoinTransactionType
+  id            String              @id @default(cuid())
+  walletId      String
+  type          CoinTransactionType
   // Signed - positive for a credit (purchase, gift received), negative for
   // a debit (gift sent). Balance is always the sum of a wallet's transactions,
   // so Wallet.balanceCoins is a denormalized cache kept in sync in the same
   // db transaction as each insert, not a separate source of truth.
-  amount         Int
-  description    String?
-  relatedUserId  String?
-  createdAt      DateTime            @default(now())
+  amount        Int
+  description   String?
+  relatedUserId String?
+  createdAt     DateTime            @default(now())
 
   wallet Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
 }
@@ -999,12 +1020,12 @@ model Project {
 }
 
 model ProjectUpdate {
-  id         String   @id @default(cuid())
-  projectId  String
-  dayNumber  Int?
-  body       String
-  imageUrl   String?
-  createdAt  DateTime @default(now())
+  id        String   @id @default(cuid())
+  projectId String
+  dayNumber Int?
+  body      String
+  imageUrl  String?
+  createdAt DateTime @default(now())
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
 
@@ -1106,12 +1127,12 @@ enum JobApplicationStatus {
 }
 
 model JobApplication {
-  id          String                @id @default(cuid())
+  id          String               @id @default(cuid())
   jobId       String
   applicantId String
   message     String?
-  status      JobApplicationStatus  @default(PENDING)
-  createdAt   DateTime              @default(now())
+  status      JobApplicationStatus @default(PENDING)
+  createdAt   DateTime             @default(now())
 
   job       JobPosting @relation(fields: [jobId], references: [id], onDelete: Cascade)
   applicant User       @relation(fields: [applicantId], references: [id], onDelete: Cascade)
@@ -1178,3 +1199,32 @@ model BusinessBroadcast {
 
   @@index([businessId, createdAt])
 }
+
+enum DeletionRequestStatus {
+  PENDING
+  VERIFYING
+  COMPLETED
+  REJECTED
+}
+
+/// Account deletion requested from the public web page (niikat.com/delete-account),
+/// for people who can't or won't use the in-app option. Never deletes anything
+/// by itself: an admin verifies the request with the account's owner first,
+/// so nobody can delete someone else's account by typing their number.
+model AccountDeletionRequest {
+  id            String                @id @default(cuid())
+  /// What the requester typed: phone number, email or @username.
+  contact       String
+  userIdText    String?
+  reason        String?
+  /// The account `contact`/`userIdText` points at, if any - for the admin
+  /// only; never revealed to the requester.
+  matchedUserId String?
+  status        DeletionRequestStatus @default(PENDING)
+  adminNote     String?
+  createdAt     DateTime              @default(now())
+  updatedAt     DateTime              @updatedAt
+
+  @@index([status, createdAt])
+}
+

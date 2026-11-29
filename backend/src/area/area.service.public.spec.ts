@@ -33,16 +33,7 @@ function make(findMany: jest.Mock) {
     membership: { findMany: jest.fn().mockResolvedValue([]) },
   };
   const unused = {} as never;
-  return new AreaService(
-    prisma as never,
-    unused,
-    unused,
-    unused,
-    unused,
-    unused,
-    unused,
-    unused,
-  );
+  return new AreaService(prisma as never, unused, unused, unused, unused, unused, unused, unused, unused);
 }
 
 describe('AreaService.listPublic (logged-out feed)', () => {

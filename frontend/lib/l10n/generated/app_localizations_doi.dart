@@ -265,7 +265,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get ourAiDetectorThinksThisText =>
-      'Our AI detector thinks this text may be AI-generated. This is an automated guess, not a verified fact.';
+      'साडा AI डिटैक्टर ए सोचदा ऐ कि एह टॅक्स्ट AI द्वारा बनाया गेआ हो सकदा ऐ। एह इक ऑटोमैटिक अंदाजा ऐ, कोई तस्दीकशुदा तथ्य नेईं।';
 
   @override
   String get possiblyAiWritten2 => 'संभवतः AI-लिखत';
@@ -345,7 +345,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get askAnythingAboutThisCommunityS =>
-      'Ask anything about this community\'s recent notices, events, and posts - e.g. \"Any meetups this week?\"';
+      'इस कम्युनिटी दे हाल दे नोटीसां, इवेंटां ते पोस्टां बारे कुच्छ बी पुच्छो - मिसाल तौर पर \"क्या इस हफ्ते कोई मीटअप ऐ?\"';
 
   @override
   String get askAQuestion => 'इक सवाल पुच्छो...';
@@ -1782,7 +1782,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get shownToJoinersAsWhatTheir =>
-      'Shown to joiners as what their college email should end with. Not independently verified - you still approve each request.';
+      'जुड़न आलेखें गी दस्सा जांदा ऐ जे उनुंदी कॉलेज ईमेल किथें खत्म होनी चाहिदी ऐ। इह अलग कन्नै वेरीफाई नी होंदा - तुस हर इक रिक्वेस्ट दी मंजूरी देंदे ओ।';
 
   @override
   String get createSociety => 'सोसायटी बनाओ';
@@ -2348,19 +2348,53 @@ class AppLocalizationsDoi extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'सभें डियाइसें थमां लॉग आऊट करो';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'जेकर तुंदा फोन खोई गेरै हा ओ तां तुसेंदे सोचना जे कियोई होर साइन इन होई गेरै दा त तां इसदा इस्तेमाल करो';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'सभें डियाइसें थमां लॉग आऊट करो?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'तुसेंदी इस फोन समेत हर थाह्मां साइन आऊट होई जोगी। Google जां अपने फोन नंबरा कन्नै दोबारा साइन इन करो।';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'हर थांई थमां लॉग आऊट करो';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+
+  @override
+  String get termsOfService => 'सेवा दी शर्तें';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get deletePost => 'पोस्ट डिलीट करो';
+
+  @override
+  String get hateSpeech => 'नफरत भरी भाषण';
+
+  @override
+  String get violenceOrThreats => 'हिंसा या धमकियाँ';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'बाल यौन शोषण जां दुरुपयोग';
+
+  @override
+  String get scamOrFraud => 'स्कैम या धोखाधड़ी';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'किसै होर दा रूप धारण करना';
+
+  @override
+  String get communityGuidelines => 'कम्युनिटी दिशानिर्देश';
+
+  @override
+  String get childSafetyStandards => 'बाल सुरक्षा मानक';
 }

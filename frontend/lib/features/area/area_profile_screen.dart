@@ -438,6 +438,9 @@ class _NeighbourCallButton extends ConsumerWidget {
     final callService = ref.watch(callServiceProvider);
     final myName = ref.watch(sessionControllerProvider).value?.user?.name ?? 'Someone';
     return IconButton.filled(
+      // Filled button = navy background, so the icon must be white
+      // (the theme makes icon-button icons navy).
+      style: IconButton.styleFrom(foregroundColor: Colors.white),
       icon: const Icon(Icons.call),
       tooltip: 'Call ${neighbour.name ?? 'neighbour'} (no number shared)',
       onPressed: callService == null ? null : () => callService.call(neighbour.id, myName),

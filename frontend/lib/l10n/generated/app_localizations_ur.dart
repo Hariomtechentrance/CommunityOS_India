@@ -686,7 +686,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get analytics => 'اینالیٹکس';
 
   @override
-  String get profileViews => 'Profile views';
+  String get profileViews => 'پروفائل ویوز';
 
   @override
   String get followers => 'فالوورز';
@@ -1028,7 +1028,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get weDonTHaveExactCoordinates =>
-      'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
+      'ہمارے پاس ابھی تک آپ کے علاقے کے لیے درست نقاط نہیں ہیں۔ اپنی پروفائل سیٹ اپ سے \"Use my current location\" استعمال کریں۔';
 
   @override
   String get noEventsNearbyRightNow => 'اس وقت آس پاس کوئی ایونٹس نہیں ہیں۔';
@@ -1750,14 +1750,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get permanentlyRemovesYourProfilePostsAnd =>
-      'Permanently removes your profile, posts, and data';
+      'آپ کے پروفائل، پوسٹس اور ڈیٹا کو مستقل طور پر ہٹا دیتا ہے';
 
   @override
   String get deleteYourAccount => 'اپنا اکاؤنٹ ڈیلیٹ کریں؟';
 
   @override
   String get thisPermanentlyDeletesYourProfilePosts =>
-      'This permanently deletes your profile, posts, messages, wallet, and everything else tied to your account. This can\'t be undone.';
+      'یہ آپ کی پروفائل، پوسٹس،غلط پیغامات، والیٹ اور آپ کے اکاؤنٹ سے جڑی ہر چیز کو مستقل طور پر حذف کر دیتا ہے۔ اس کو واپس نہیں کیا جا سکتا۔';
 
   @override
   String get typeDeleteToConfirm => 'تصدیق کے لیے DELETE ٹائپ کریں';
@@ -2346,19 +2346,53 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'تمام ڈیوائسز سے لاگ آؤٹ کریں';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'اگر آپ کا فون گم ہو گیا ہے یا آپ کو لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کریں';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'تمام ڈیوائسز سے لاگ آؤٹ کریں؟';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ہر جگہ سے لاگ آؤٹ کریں';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'آگے بڑھ کر، آپ تصدیق کرتے ہیں کہ آپ کی عمر 18 سال یا اس سے زیادہ ہے اور آپ ہماری سروس کی شرائط اور پرائیویسی پالیسی سے اتفاق کرتے ہیں۔';
+
+  @override
+  String get termsOfService => 'سروس کی شرائط';
+
+  @override
+  String get privacyPolicy => 'پرائیویسی پالیسی';
+
+  @override
+  String get deletePost => 'پوسٹ حذف کریں';
+
+  @override
+  String get hateSpeech => 'نفرت انگیز تقریر';
+
+  @override
+  String get violenceOrThreats => 'تشدد یا دھمکیاں';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'بچوں کا جنسی استحصال یا زیادتی';
+
+  @override
+  String get scamOrFraud => 'اسکام یا دھوکہ دہی';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'کوئی اور بننے کا ناٹک کرنا';
+
+  @override
+  String get communityGuidelines => 'کمیونٹی گائیڈ لائنز';
+
+  @override
+  String get childSafetyStandards => 'بچوں کی حفاظت کے معیارات';
 }

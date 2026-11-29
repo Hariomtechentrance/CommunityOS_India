@@ -334,7 +334,7 @@ class AppLocalizationsBrx extends AppLocalizations {
   }
 
   @override
-  String get completePayment => 'Complete payment';
+  String get completePayment => 'पेमेन्ट खुंबाइ';
 
   @override
   String get sponsored => 'स्पन्सर खालामनाय';
@@ -2347,19 +2347,55 @@ class AppLocalizationsBrx extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'फुंमब्लुम डिभाइसफोरनिफ्राय ल\'ग आउट खालाम';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'जुदि नोंनि फ\'न खोमानांदों मालाबा बोरैबा गुबुन सिङाव थिनांदोंब्ला बेखौ बाहाय';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 =>
+      'गासै दिभाइसफोरनिफ्राय ल\'ग आउत खालामनांगोन नामा?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'बे फनखौ लानानै गासै जायगाफ्रायनो नोंखौ ल\'ग आउत खालामगोन। Google एबा नोंनि फन नम्बरजों फिन साइन इन खालाम।';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'गासै जायगायाव ल\'ग आउत खालाम';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'गोजिनायजों, नोंथाङा फोरमायो दि नोंथानि बैसोआ 18 बा बेनि सा ओंखारबाय आरो जोंनि सेभिसनि सर्तस आरो प्राइभेसी पिलिसिजों राजी दं।';
+
+  @override
+  String get termsOfService => 'सेभिसनि सर्तस';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get deletePost => 'पोस्ट हुथार';
+
+  @override
+  String get hateSpeech => 'दुगैथाव बाथ्रा';
+
+  @override
+  String get violenceOrThreats => 'हिंसा एबा हुकुम';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'साला जोनोम सोर्दोन्थि एबा सुथ्राय';
+
+  @override
+  String get scamOrFraud => 'खामथ्रि एबा जालबारि';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'गुब्‍लै मानसि महरै थामफांनाय';
+
+  @override
+  String get communityGuidelines => 'माहारि दिन्थिथाइ';
+
+  @override
+  String get childSafetyStandards => 'साला रैखाथि मान';
 }

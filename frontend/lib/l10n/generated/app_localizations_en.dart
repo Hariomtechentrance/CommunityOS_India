@@ -2356,4 +2356,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logOutEverywhere => 'Log out everywhere';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+
+  @override
+  String get termsOfService => 'Terms of Service';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get deletePost => 'Delete post';
+
+  @override
+  String get hateSpeech => 'Hate speech';
+
+  @override
+  String get violenceOrThreats => 'Violence or threats';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'Child sexual abuse or exploitation';
+
+  @override
+  String get scamOrFraud => 'Scam or fraud';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'Pretending to be someone else';
+
+  @override
+  String get communityGuidelines => 'Community Guidelines';
+
+  @override
+  String get childSafetyStandards => 'Child Safety Standards';
 }

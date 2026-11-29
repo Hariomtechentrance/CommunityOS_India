@@ -181,6 +181,66 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
     return myId != null && _post?.user != null && _post!.user!.id != myId;
   }
 
+  Future<bool> _confirm(String title) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(title),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(context.l10n.actionCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(context.l10n.actionDelete),
+          ),
+        ],
+      ),
+    );
+    return ok == true;
+  }
+
+  Future<void> _deletePost() async {
+    if (!await _confirm('Delete this post?')) return;
+    try {
+      await ref.read(areaRepositoryProvider).deletePost(widget.postId);
+      if (mounted) Navigator.of(context).pop(true);
+    } catch (e) {
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
+    }
+  }
+
+  /// Report someone else's comment; delete your own, or any comment on your post.
+  Widget? _commentMenu(AreaPostComment comment) {
+    final myId = ref.read(sessionControllerProvider).value?.user?.id;
+    final mine = comment.author?.id != null && comment.author?.id == myId;
+    final canDelete = mine || _isOwner;
+    return PopupMenuButton<String>(
+      icon: const Icon(Icons.more_vert, size: 20),
+      onSelected: (value) async {
+        if (value == 'report') {
+          showReportSheet(context, ref, commentId: comment.id);
+        } else if (value == 'delete' && await _confirm('Delete this comment?')) {
+          try {
+            await ref.read(areaRepositoryProvider).deleteComment(widget.postId, comment.id);
+            setState(() => _comments = _comments.where((c) => c.id != comment.id).toList());
+          } catch (e) {
+            if (mounted)
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
+          }
+        }
+      },
+      itemBuilder: (context) => [
+        if (canDelete) PopupMenuItem(value: 'delete', child: Text(context.l10n.actionDelete)),
+        if (!mine) PopupMenuItem(value: 'report', child: Text(context.l10n.report)),
+      ],
+    );
+  }
+
   bool get _isOwner {
     final myId = ref.read(sessionControllerProvider).value?.user?.id;
     return myId != null && _post?.user?.id == myId;
@@ -215,17 +275,18 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
               onPressed: () =>
                   showTranslateSheet(context, ref, '${_post!.title}\n\n${_post!.description}'),
             ),
-            if (!_isOwner)
-              PopupMenuButton<String>(
-                onSelected: (value) {
-                  if (value == 'report') {
-                    showReportSheet(context, ref, postId: widget.postId);
-                  }
-                },
-                itemBuilder: (context) => [
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'report') showReportSheet(context, ref, postId: widget.postId);
+                if (value == 'delete') _deletePost();
+              },
+              itemBuilder: (context) => [
+                if (_isOwner)
+                  PopupMenuItem(value: 'delete', child: Text(context.l10n.deletePost))
+                else
                   PopupMenuItem(value: 'report', child: Text(context.l10n.report)),
-                ],
-              ),
+              ],
+            ),
           ],
         ],
       ),
@@ -442,6 +503,9 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
                                   title: Text(person.name ?? context.l10n.someone),
                                   onTap: () => context.push('/home/users/${person.id}'),
                                   trailing: IconButton.filled(
+                                    // Filled button = navy background, so the icon must be white
+                                    // (the theme makes icon-button icons navy).
+                                    style: IconButton.styleFrom(foregroundColor: Colors.white),
                                     icon: const Icon(Icons.call),
                                     tooltip: 'Call ${person.name ?? 'them'} (no number shared)',
                                     onPressed: () {
@@ -488,6 +552,7 @@ class _AreaPostDetailScreenState extends ConsumerState<AreaPostDetailScreen> {
                               child: ListTile(
                                 title: Text(comment.body),
                                 subtitle: Text(comment.author?.name ?? context.l10n.someone),
+                                trailing: _commentMenu(comment),
                               ),
                             ),
                           ),
@@ -638,6 +703,9 @@ class _VideoAttachmentState extends State<_VideoAttachment> with WidgetsBindingO
           children: [
             VideoPlayer(_controller),
             IconButton.filled(
+              // Filled button = navy background, so the icon must be white
+              // (the theme makes icon-button icons navy).
+              style: IconButton.styleFrom(foregroundColor: Colors.white),
               icon: Icon(_controller.value.isPlaying ? Icons.pause : Icons.play_arrow),
               onPressed: () => setState(() {
                 _controller.value.isPlaying ? _controller.pause() : _controller.play();
@@ -693,6 +761,9 @@ class _AudioAttachmentState extends State<_AudioAttachment> with WidgetsBindingO
     return Card(
       child: ListTile(
         leading: IconButton.filled(
+          // Filled button = navy background, so the icon must be white
+          // (the theme makes icon-button icons navy).
+          style: IconButton.styleFrom(foregroundColor: Colors.white),
           icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
           onPressed: () async {
             if (_playing) {
@@ -718,6 +789,9 @@ class _CallButton extends ConsumerWidget {
     final callService = ref.watch(callServiceProvider);
     final myName = ref.watch(sessionControllerProvider).value?.user?.name ?? 'Someone';
     return IconButton.filled(
+      // Filled button = navy background, so the icon must be white
+      // (the theme makes icon-button icons navy).
+      style: IconButton.styleFrom(foregroundColor: Colors.white),
       icon: const Icon(Icons.call),
       tooltip: 'Call ${post.user?.name ?? ''} (no number shared)',
       onPressed: callService == null ? null : () => callService.call(post.user!.id, myName),

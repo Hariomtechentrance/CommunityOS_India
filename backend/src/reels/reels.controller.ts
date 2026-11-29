@@ -67,6 +67,15 @@ export class ReelsController {
     return this.reels.addComment(id, user.userId, dto.body);
   }
 
+  @Delete(':id/comments/:commentId')
+  deleteComment(
+    @Param('id') id: string,
+    @Param('commentId') commentId: string,
+    @CurrentUser() user: { userId: string },
+  ) {
+    return this.reels.deleteComment(id, commentId, user.userId);
+  }
+
   @Delete(':id')
   delete(@Param('id') id: string, @CurrentUser() user: { userId: string }) {
     return this.reels.delete(id, user.userId);

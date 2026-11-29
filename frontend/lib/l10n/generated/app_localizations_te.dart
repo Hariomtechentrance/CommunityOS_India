@@ -340,7 +340,7 @@ class AppLocalizationsTe extends AppLocalizations {
   String get sponsored => 'ప్రాయోజితం';
 
   @override
-  String get learnMore => 'Learn more';
+  String get learnMore => 'ఇంకా తెలుసుకోండి';
 
   @override
   String get askTheCommunity => 'కమ్యూనిటీని అడగండి';
@@ -2353,19 +2353,54 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'అన్ని పరికరాల నుండి లాగ్ అవుట్ చేయండి';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'మీ ఫోన్ పోయినా లేదా వేరే ఎవరైనా సైన్ ఇన్ చేశారని భావిస్తే దీన్ని ఉపయోగించండి';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'అన్ని పరికరాల నుండి లాగ్ అవుట్ చేయాలా?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ఈ ఫోన్‌తో సహా ప్రతిచోటా మీరు సైన్ అవుట్ చేయబడతారు. Google లేదా మీ ఫోన్ నంబర్‌తో మళ్లీ సైన్ ఇన్ చేయండి.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ప్రతిచోటా లాగ్ అవుట్ చేయండి';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'కొనసాగించడం ద్వారా, మీ వయస్సు 18 లేదా అంతకంటే ఎక్కువ అని మీరు నిర్ధారిస్తున్నారు మరియు మా సేవా నిబంధనలు మరియు గోప్యతా విధానానికి అంగీకరిస్తున్నారు.';
+
+  @override
+  String get termsOfService => 'సేవా నిబంధనలు';
+
+  @override
+  String get privacyPolicy => 'గోప్యతా విధానం';
+
+  @override
+  String get deletePost => 'పోస్ట్‌ను తొలగించు';
+
+  @override
+  String get hateSpeech => 'ద్వేషపూరిత ప్రసంగం';
+
+  @override
+  String get violenceOrThreats => 'హింస లేదా బెదిరింపులు';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'పిల్లల లైంగిక వేధింపులు లేదా దోపిడీ';
+
+  @override
+  String get scamOrFraud => 'మోసం లేదా స్కామ్';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'వేరే వ్యక్తిగా నటించడం';
+
+  @override
+  String get communityGuidelines => 'కమ్యూనిటీ మార్గదర్శకాలు';
+
+  @override
+  String get childSafetyStandards => 'బాలల భద్రతా ప్రమాణాలు';
 }

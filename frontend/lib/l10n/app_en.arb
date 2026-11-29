@@ -2949,5 +2949,49 @@
   "logOutEverywhere": "Log out everywhere",
   "@logOutEverywhere": {
     "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "byContinuingYouConfirmYouAre": "By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.",
+  "@byContinuingYouConfirmYouAre": {
+    "description": "UI text in lib/core/legal.dart"
+  },
+  "termsOfService": "Terms of Service",
+  "@termsOfService": {
+    "description": "UI text in lib/core/legal.dart"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "UI text in lib/core/legal.dart"
+  },
+  "deletePost": "Delete post",
+  "@deletePost": {
+    "description": "UI text in lib/features/area/area_post_detail_screen.dart"
+  },
+  "hateSpeech": "Hate speech",
+  "@hateSpeech": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "violenceOrThreats": "Violence or threats",
+  "@violenceOrThreats": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "childSexualAbuseOrExploitation": "Child sexual abuse or exploitation",
+  "@childSexualAbuseOrExploitation": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "scamOrFraud": "Scam or fraud",
+  "@scamOrFraud": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "pretendingToBeSomeoneElse": "Pretending to be someone else",
+  "@pretendingToBeSomeoneElse": {
+    "description": "UI text in lib/features/reports/reports_repository.dart"
+  },
+  "communityGuidelines": "Community Guidelines",
+  "@communityGuidelines": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
+  },
+  "childSafetyStandards": "Child Safety Standards",
+  "@childSafetyStandards": {
+    "description": "UI text in lib/features/settings/settings_screen.dart"
   }
 }

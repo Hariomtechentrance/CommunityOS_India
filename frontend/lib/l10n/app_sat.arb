@@ -692,7 +692,18 @@
   "noPayoutRequestsYet": "ᱢᱟᱲᱟᱝ ᱫᱚ ᱚᱠᱟ ᱯᱮᱭᱟᱣᱩᱴ ᱟᱹᱭᱠᱟᱹᱣ ᱵᱚᱱᱩᱜᱼᱟ᱾",
   "coinPackLabel": "₹{rupees} · {coins} ᱠᱚᱭᱤᱱ",
   "logOutOfAllDevices": "ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ",
+  "useThisIfYouLostYour": "ᱡᱩᱫᱤ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ ᱥᱮ ᱟᱢ ᱢᱚᱱᱮᱭᱟ ᱮᱴᱟᱜ ᱦᱚᱲ ᱮ ᱵᱚᱦᱚᱜ ᱟᱠᱟᱱᱟ",
   "logOutOfAllDevices2": "ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ?",
   "youWillBeSignedOutEverywhere": "ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱥᱟᱶᱛᱮ ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱜᱮ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱦᱩᱭᱩᱜᱼᱟ᱾ Google ᱥᱮ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ ᱛᱮ ᱫᱚᱲᱦᱟ ᱞᱚᱜᱤᱱ ᱢᱮ᱾",
-  "logOutEverywhere": "ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ"
+  "logOutEverywhere": "ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ",
+  "termsOfService": "ᱥᱮᱵᱟ ᱨᱮᱱᱟᱜ ᱥᱚᱨᱛᱠᱚ",
+  "privacyPolicy": "ᱜᱳᱯᱚᱱᱤᱭᱚᱛᱟ ᱱᱤᱛᱤ",
+  "deletePost": "ᱯᱳᱥᱴ ᱢᱮᱴᱟᱣ ᱢᱮ",
+  "hateSpeech": "ᱠᱮᱠᱮ ᱨᱚᱲ",
+  "violenceOrThreats": "ᱦᱤᱸᱥᱟ ᱥᱮ ᱫᱷᱚᱢᱠᱤ",
+  "childSexualAbuseOrExploitation": "ᱜᱤᱫᱽᱨᱟᱹ ᱡᱤᱱᱤᱥᱤ ᱵᱮᱵᱷᱟᱨ ᱥᱮ ᱥᱚᱥᱚᱱ",
+  "scamOrFraud": "ᱠᱷᱮᱞᱚᱸᱰ ᱥᱮ ᱪᱷᱚᱞᱚᱱᱟ",
+  "pretendingToBeSomeoneElse": "E. ᱮᱴᱟᱜ ᱦᱚᱲ ᱞᱮᱠᱟ ᱩᱫᱩᱜ",
+  "communityGuidelines": "ᱥᱟᱶᱛᱟ ᱰᱟᱦᱟᱨ ᱩᱫᱩᱜ",
+  "childSafetyStandards": "ᱜᱤᱫᱽᱨᱟᱹ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱢᱟᱱ"
 }

@@ -10,9 +10,10 @@ import { AreaPostsController } from './area-posts.controller';
 import { AreaService } from './area.service';
 import { EmergencyAlertService } from './emergency-alert.service';
 import { PublicAreaPostsController } from './public-area-posts.controller';
+import { MediaModule } from '../media/media.module';
 
 @Module({
-  imports: [GeocodingModule, AuthModule, FollowsModule, BlocksModule, MutesModule, AiModule],
+  imports: [GeocodingModule, AuthModule, FollowsModule, BlocksModule, MutesModule, AiModule, MediaModule],
   controllers: [AreaPostsController, PublicAreaPostsController],
   providers: [AreaService, AlertsGateway, EmergencyAlertService],
 })

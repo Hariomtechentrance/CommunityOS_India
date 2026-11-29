@@ -526,6 +526,7 @@
   "deleteAccount": "اکاؤنٹ ڈیلیٹ کریں",
   "permanentlyRemovesYourProfilePostsAnd": "آپ کے پروفائل، پوسٹس اور ڈیٹا کو مستقل طور پر ہٹا دیتا ہے",
   "deleteYourAccount": "اپنا اکاؤنٹ ڈیلیٹ کریں؟",
+  "thisPermanentlyDeletesYourProfilePosts": "یہ آپ کی پروفائل، پوسٹس،غلط پیغامات، والیٹ اور آپ کے اکاؤنٹ سے جڑی ہر چیز کو مستقل طور پر حذف کر دیتا ہے۔ اس کو واپس نہیں کیا جا سکتا۔",
   "typeDeleteToConfirm": "تصدیق کے لیے DELETE ٹائپ کریں",
   "deleteForever": "ہمیشہ کے لیے ڈیلیٹ کریں",
   "createASociety": "ایک سوسائٹی بنائیں",
@@ -701,5 +702,16 @@
   "useThisIfYouLostYour": "اگر آپ کا فون گم ہو گیا ہے یا آپ کو لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کریں",
   "logOutOfAllDevices2": "تمام ڈیوائسز سے لاگ آؤٹ کریں؟",
   "youWillBeSignedOutEverywhere": "اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔",
-  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کریں"
+  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کریں",
+  "byContinuingYouConfirmYouAre": "آگے بڑھ کر، آپ تصدیق کرتے ہیں کہ آپ کی عمر 18 سال یا اس سے زیادہ ہے اور آپ ہماری سروس کی شرائط اور پرائیویسی پالیسی سے اتفاق کرتے ہیں۔",
+  "termsOfService": "سروس کی شرائط",
+  "privacyPolicy": "پرائیویسی پالیسی",
+  "deletePost": "پوسٹ حذف کریں",
+  "hateSpeech": "نفرت انگیز تقریر",
+  "violenceOrThreats": "تشدد یا دھمکیاں",
+  "childSexualAbuseOrExploitation": "بچوں کا جنسی استحصال یا زیادتی",
+  "scamOrFraud": "اسکام یا دھوکہ دہی",
+  "pretendingToBeSomeoneElse": "کوئی اور بننے کا ناٹک کرنا",
+  "communityGuidelines": "کمیونٹی گائیڈ لائنز",
+  "childSafetyStandards": "بچوں کی حفاظت کے معیارات"
 }

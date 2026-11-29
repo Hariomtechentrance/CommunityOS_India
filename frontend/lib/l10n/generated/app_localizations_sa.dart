@@ -1033,7 +1033,7 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get weDonTHaveExactCoordinates =>
-      'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
+      'अस्माकं पास्ये भवतः क्षेत्रस्य सटीकस्थाननिर्देशाः नास्ति। भवत्याः प्रोफाइल-सेटअपतः \"Use my current location\" इत्यस्य उपयोगं कुर्वन्तु।';
 
   @override
   String get noEventsNearbyRightNow =>
@@ -2356,19 +2356,53 @@ class AppLocalizationsSa extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'सर्वेभ्यः उपकरणाभ्यः निर्गच्छतु (Log out)';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'यदा भवतः दूरभाषः नष्टः स्यात् अन्यः वा प्रविष्टः इति मन्येत तदा अस्य उपयोगं कुर्वन्तु';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'सर्वेभ्यः उपकरणाभ्यः निर्गच्छामि?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'अस्मिन् दूरभाषे सह सर्वतः भवतः सत्रं समाप्तं भविष्यति। Google इत्यनेन वा भवत्या दूरभाषसङ्ख्यया पुनः प्रविशतु।';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'सर्वतः निर्गच्छतु';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'अग्रसरणेन, भवान् पुष्टि करोति यत् तस्य आयुः १८ वर्षाणि ततो वा अधिकम् अस्ति, अस्माकं सेवाशर्तानां गोपनीयतानीतेश्च सहमतिं ददाति।';
+
+  @override
+  String get termsOfService => 'सेवाशर्ताचः';
+
+  @override
+  String get privacyPolicy => 'गोपनीयतानीतिः';
+
+  @override
+  String get deletePost => 'पोस्ट् विलोपयतु';
+
+  @override
+  String get hateSpeech => 'द्वेषपूर्णं भाषणम्';
+
+  @override
+  String get violenceOrThreats => 'हिंसा वा धमकयः';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'बाललैंगिकशोषणं वा शोषणम्';
+
+  @override
+  String get scamOrFraud => 'वञ्चना वा कपटः';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'अन्यः कोऽपि इति नाटकं कर्तुम्';
+
+  @override
+  String get communityGuidelines => 'सामुदायिकमार्गदर्शिका';
+
+  @override
+  String get childSafetyStandards => 'बालसुरक्षाप्रमाणानि';
 }

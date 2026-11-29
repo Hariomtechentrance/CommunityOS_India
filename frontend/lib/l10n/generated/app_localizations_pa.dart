@@ -345,7 +345,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get askAnythingAboutThisCommunityS =>
-      'Ask anything about this community\'s recent notices, events, and posts - e.g. \"Any meetups this week?\"';
+      'ਇਸ ਕਮਿਊਨਿਟੀ ਦੇ ਹਾਲੀਆ ਨੋਟਿਸਾਂ, ਇਵੈਂਟਾਂ ਅਤੇ ਪੋਸਟਾਂ ਬਾਰੇ ਕੁਝ ਵੀ ਪੁੱਛੋ - ਜਿਵੇਂ \"ਇਸ ਹਫ਼ਤੇ ਕੋਈ ਮੀਟਅੱਪ ਹੈ?\"';
 
   @override
   String get askAQuestion => 'ਇੱਕ ਸਵਾਲ ਪੁੱਛੋ...';
@@ -1008,7 +1008,7 @@ class AppLocalizationsPa extends AppLocalizations {
   String get whatKindOfEmergency => 'ਕਿਸ ਤਰ੍ਹਾਂ ਦੀ ਐਮਰਜੈਂਸੀ ਹੈ?';
 
   @override
-  String get detailsOptional => 'Details (optional)';
+  String get detailsOptional => 'ਵੇਰਵੇ (ਵਿਕਲਪਿਕ)';
 
   @override
   String get whereExactlyWhatHappenedWhatHelp =>
@@ -1028,7 +1028,7 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get weDonTHaveExactCoordinates =>
-      'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
+      'ਸਾਡੇ ਕੋਲ ਤੁਹਾਡੇ ਖੇਤਰ ਲਈ ਅਜੇ ਸਹੀ ਕੋਆਰਡੀਨੇਟਸ ਨਹੀਂ ਹਨ। ਆਪਣੇ ਪ੍ਰੋਫਾਈਲ ਸੈੱਟਅੱਪ ਤੋਂ \"Use my current location\" ਵਰਤੋ।';
 
   @override
   String get noEventsNearbyRightNow => 'ਇਸ ਸਮੇਂ ਆਸ-ਪਾਸ ਕੋਈ ਈਵੈਂਟ ਨਹੀਂ ਹੈ।';
@@ -2344,19 +2344,53 @@ class AppLocalizationsPa extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ';
 
   @override
   String get useThisIfYouLostYour =>
       'Use this if you lost your phone or think someone else is signed in';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰਨਾ ਹੈ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
       'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'ਜਾਰੀ ਰੱਖ ਕੇ, ਤੁਸੀਂ ਪੁਸ਼ਟੀ ਕਰਦੇ ਹੋ ਕਿ ਤੁਹਾਡੀ ਉਮਰ 18 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਤੁਸੀਂ ਸਾਡੀਆਂ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹੋ।';
+
+  @override
+  String get termsOfService => 'ਸੇਵਾ ਸ਼ਰਤਾਂ';
+
+  @override
+  String get privacyPolicy => 'ਗੋਪਨੀਯਤਾ ਨੀਤੀ';
+
+  @override
+  String get deletePost => 'ਪੋਸਟ ਹਟਾਓ';
+
+  @override
+  String get hateSpeech => 'ਨਫ਼ਰਤ ਭਰਿਆ ਭਾਸ਼ਣ';
+
+  @override
+  String get violenceOrThreats => 'ਹਿੰਸਾ ਜਾਂ ਧਮਕੀਆਂ';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'ਬਾਲ ਯੌਨ ਸ਼ੋਸ਼ਣ ਜਾਂ ਦੁਰਵਰਤੋਂ';
+
+  @override
+  String get scamOrFraud => 'ਧੋਖਾਧੜੀ ਜਾਂ ਸਕੈਮ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'ਕੋਈ ਹੋਰ ਹੋਣ ਦਾ ਨਾਟਕ ਕਰਨਾ';
+
+  @override
+  String get communityGuidelines => 'ਕਮਿਊਨਿਟੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼';
+
+  @override
+  String get childSafetyStandards => 'ਬਾਲ ਸੁਰੱਖਿਆ ਮਿਆਰ';
 }

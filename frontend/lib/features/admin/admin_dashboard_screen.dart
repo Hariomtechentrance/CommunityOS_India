@@ -109,6 +109,24 @@ class _AdminDashboardScreenState extends ConsumerState<AdminDashboardScreen> {
                         ),
                         Card(
                           child: ListTile(
+                            leading: const Icon(Icons.flag_outlined, color: Colors.red),
+                            title: const Text('Reports & moderation'),
+                            subtitle: const Text('Reported posts, reels, stories, comments and accounts'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => context.push('/admin/reports'),
+                          ),
+                        ),
+                        Card(
+                          child: ListTile(
+                            leading: const Icon(Icons.person_remove_outlined, color: Colors.red),
+                            title: const Text('Deletion requests'),
+                            subtitle: const Text('From the niikat.com/delete-account form'),
+                            trailing: const Icon(Icons.chevron_right),
+                            onTap: () => context.push('/admin/deletion-requests'),
+                          ),
+                        ),
+                        Card(
+                          child: ListTile(
                             leading: const Icon(Icons.feedback_outlined),
                             title: const Text('Feedback & reviews'),
                             subtitle: const Text('Bug reports, suggestions, and reviews from users'),

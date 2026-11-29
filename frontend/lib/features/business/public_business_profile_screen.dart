@@ -189,6 +189,9 @@ class _PublicBusinessProfileScreenState extends ConsumerState<PublicBusinessProf
               ),
               const SizedBox(width: 12),
               IconButton.filled(
+                // Filled button = navy background, so the icon must be white
+                // (the theme makes icon-button icons navy).
+                style: IconButton.styleFrom(foregroundColor: Colors.white),
                 icon: const Icon(Icons.chat_bubble_outline),
                 tooltip: context.l10n.message,
                 onPressed: () =>

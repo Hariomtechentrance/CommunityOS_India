@@ -10,6 +10,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { sanitizeUser } from './sanitize-user';
 import { PUBLIC_USER_SELECT } from '../common/user-select';
+import { R2StorageService } from '../media/r2-storage.service';
 
 /** How far (km) from the saved location the phone must be, on top of being
  * in a different pincode, before the profile location auto-moves. */
@@ -33,6 +34,7 @@ export class UsersService {
     private readonly geocoding: GeocodingService,
     private readonly blocks: BlocksService,
     @Inject(FIREBASE_ADMIN) private readonly firebaseApp: App | null,
+    private readonly storage: R2StorageService,
   ) {}
 
   findByPhone(phone: string) {
@@ -402,6 +404,8 @@ export class UsersService {
     }
 
     await this.prisma.user.delete({ where: { id: userId } });
+    // Photos, videos and voice notes must not outlive the account.
+    await this.storage.deleteUserMedia(userId);
     return { success: true };
   }
 }

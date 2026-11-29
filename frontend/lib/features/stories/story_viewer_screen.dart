@@ -12,6 +12,7 @@ import 'story_repository.dart';
 import 'story_viewers_sheet.dart';
 
 import 'package:frontend/l10n/l10n.dart';
+import '../reports/report_sheet.dart';
 
 const _imageStoryDuration = Duration(seconds: 5);
 
@@ -229,6 +230,12 @@ class _StoryViewerScreenState extends ConsumerState<StoryViewerScreen>
                           ],
                         ),
                       ),
+                    ),
+                  if (!isMyStory)
+                    IconButton(
+                      tooltip: context.l10n.report,
+                      icon: const Icon(Icons.flag_outlined, color: Colors.white),
+                      onPressed: () => showReportSheet(context, ref, storyId: _current.id),
                     ),
                   IconButton(
                     icon: const Icon(Icons.close, color: Colors.white),

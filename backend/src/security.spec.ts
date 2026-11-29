@@ -268,16 +268,7 @@ describe('emergency SOS', () => {
       user: { findUnique: jest.fn() },
     };
     const unused = {} as never;
-    const svc = new AreaService(
-      prisma as never,
-      unused,
-      unused,
-      unused,
-      unused,
-      unused,
-      unused,
-      unused,
-    );
+    const svc = new AreaService(prisma as never, unused, unused, unused, unused, unused, unused, unused, unused);
     const err = await svc
       .createAreaPost('u1', {
         kind: 'EMERGENCY_SOS',

@@ -15,6 +15,7 @@ import 'reel_likes_sheet.dart';
 import 'reels_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
+import '../reports/report_sheet.dart';
 
 /// Full-screen vertical swipe feed of permanent short videos - a dedicated
 /// section separate from the regular area feed's video posts (those stay
@@ -292,7 +293,10 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (context) => ReelCommentsSheet(reelId: widget.reel.id),
+      builder: (context) => ReelCommentsSheet(
+        reelId: widget.reel.id,
+        isMyReel: widget.reel.user?.id == ref.read(sessionControllerProvider).value?.user?.id,
+      ),
     );
   }
 
@@ -418,6 +422,17 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
                     },
                     icon: const Icon(Icons.storefront, color: Colors.white, size: 28),
                     tooltip: context.l10n.shop(reel.linkedPost!.title),
+                  ),
+                ],
+                if (reel.user?.id != myId) ...[
+                  const SizedBox(height: 16),
+                  IconButton(
+                    tooltip: context.l10n.report,
+                    onPressed: () {
+                      if (_needsSignIn('Sign in to report content.')) return;
+                      showReportSheet(context, ref, reelId: reel.id);
+                    },
+                    icon: const Icon(Icons.flag_outlined, color: Colors.white, size: 26),
                   ),
                 ],
                 if (reel.user?.id == myId) ...[

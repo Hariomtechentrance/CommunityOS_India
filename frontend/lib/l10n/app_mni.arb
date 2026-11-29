@@ -694,5 +694,11 @@
   "payoutHistory": "ꯄꯦꯑꯥꯎꯠ ꯍꯤꯁ꯭ꯇꯔꯤ",
   "noPayoutRequestsYet": "ꯑꯍꯥꯟꯕꯥ ꯄꯦꯑꯥꯨꯠ ꯂꯥꯏꯈꯠꯁꯤꯡ ꯂꯩꯇ꯭ꯔꯤ꯫",
   "coinPackLabel": "₹{rupees} · {coins} ꯀꯣꯏꯟꯁꯤꯡ",
-  "useThisIfYouLostYour": "ꯐꯣꯟ ꯀꯅꯥꯈꯤꯕꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤ ꯑꯇꯩ ꯑꯃꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ ꯍꯥꯏꯅ ꯈꯟꯂꯕꯗꯤ ꯃꯁꯤ ꯁꯤꯖꯤꯟꯅꯧ"
+  "useThisIfYouLostYour": "ꯐꯣꯟ ꯀꯅꯥꯈꯤꯕꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤ ꯑꯇꯩ ꯑꯃꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ ꯍꯥꯏꯅ ꯈꯟꯂꯕꯗꯤ ꯃꯁꯤ ꯁꯤꯖꯤꯟꯅꯧ",
+  "termsOfService": "ꯁꯔꯚꯤꯁ ꯀꯣꯗꯁꯤꯡ",
+  "deletePost": "ꯄꯣꯁ꯭ꯠ ꯂꯧꯊꯣꯛꯀꯥ",
+  "hateSpeech": "ꯅꯨꯡꯁꯤꯗꯕꯥ ꯋꯥꯍꯩ",
+  "violenceOrThreats": "ꯑꯣꯏꯅꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤꯠꯀꯥꯏꯕꯥ",
+  "scamOrFraud": "ꯁ꯭ꯀꯦꯝ ꯅꯠꯇ꯭ꯔꯒ ꯐ꯭ꯔꯣꯗ",
+  "communityGuidelines": "ꯀꯃ꯭ꯌꯨꯅꯤꯇꯤ ꯒꯥꯏꯗꯂꯥꯏꯟꯁꯤꯡ"
 }

@@ -8,6 +8,7 @@ import '../../core/theme.dart';
 import '../auth/google_auth.dart';
 
 import 'package:frontend/l10n/l10n.dart';
+import '../../core/legal.dart';
 
 /// True while nobody is signed in - the app is showing read-only guest
 /// content (see GuestHomeScreen).
@@ -118,6 +119,8 @@ class _SignInSheetState extends ConsumerState<_SignInSheet> {
               onPressed: _loading ? null : _openLoginScreen,
               child: Text(context.l10n.usePhoneNumberInstead),
             ),
+            const SizedBox(height: 8),
+            const LegalConsentNote(),
             if (_error != null)
               Text(
                 _error!,

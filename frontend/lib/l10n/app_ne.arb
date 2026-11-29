@@ -702,5 +702,16 @@
   "useThisIfYouLostYour": "यदि तपाईंको फोन हराएको छ वा कसैले साइन इन गरेको जस्तो लाग्छ भने यो प्रयोग गर्नुहोस्",
   "logOutOfAllDevices2": "सबै यन्त्रहरूबाट लग आउट गर्ने?",
   "youWillBeSignedOutEverywhere": "यो फोनलगायत सबै ठाउँबाट तपाईंलाई साइन आउट गरिनेछ। Google वा आफ्नो फोन नम्बरमार्फत फेरि साइन इन गर्नुहोस्।",
-  "logOutEverywhere": "सबै ठाउँबाट लग आउट गर्नुहोस्"
+  "logOutEverywhere": "सबै ठाउँबाट लग आउट गर्नुहोस्",
+  "byContinuingYouConfirmYouAre": "जारी राखेर, तपाईं पुष्टि गर्नुहुन्छ कि तपाईं १८ वर्ष वा सोभन्दा माथि हुनुहुन्छ र हाम्रा सेवाका सर्तहरू तथा गोपनीयता नीतिमा सहमत हुनुहुन्छ।",
+  "termsOfService": "सेवाका सर्तहरू",
+  "privacyPolicy": "गोपनीयता नीति",
+  "deletePost": "पोष्ट मेटाउनुहोस्",
+  "hateSpeech": "घृणास्पद भाषण",
+  "violenceOrThreats": "हिंसा वा धम्कीहरू",
+  "childSexualAbuseOrExploitation": "बाल यौन शोषण वा उत्पीडन",
+  "scamOrFraud": "घोटाला वा ठगी",
+  "pretendingToBeSomeoneElse": "अरू नै व्यक्ति भएको नाटक गर्ने",
+  "communityGuidelines": "सामुदायिक दिशानिर्देशहरू",
+  "childSafetyStandards": "बाल सुरक्षा मापदण्डहरू"
 }

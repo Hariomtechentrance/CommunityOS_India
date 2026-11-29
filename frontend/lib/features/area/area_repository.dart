@@ -131,6 +131,14 @@ class AreaRepository {
     return AreaPostComment.fromJson(res.data as Map<String, dynamic>);
   }
 
+  Future<void> deletePost(String areaPostId) async {
+    await _client.dio.delete('/area-posts/$areaPostId');
+  }
+
+  Future<void> deleteComment(String areaPostId, String commentId) async {
+    await _client.dio.delete('/area-posts/$areaPostId/comments/$commentId');
+  }
+
   Future<List<AreaPost>> listNearby({
     required double lat,
     required double lng,

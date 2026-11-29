@@ -699,5 +699,16 @@
   "coinPackLabel": "₹{rupees} · {coins} ਕੋਇਨ",
   "logOutOfAllDevices": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ",
   "logOutOfAllDevices2": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰਨਾ ਹੈ?",
-  "logOutEverywhere": "ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ"
+  "logOutEverywhere": "ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ",
+  "byContinuingYouConfirmYouAre": "ਜਾਰੀ ਰੱਖ ਕੇ, ਤੁਸੀਂ ਪੁਸ਼ਟੀ ਕਰਦੇ ਹੋ ਕਿ ਤੁਹਾਡੀ ਉਮਰ 18 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਤੁਸੀਂ ਸਾਡੀਆਂ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹੋ।",
+  "termsOfService": "ਸੇਵਾ ਸ਼ਰਤਾਂ",
+  "privacyPolicy": "ਗੋਪਨੀਯਤਾ ਨੀਤੀ",
+  "deletePost": "ਪੋਸਟ ਹਟਾਓ",
+  "hateSpeech": "ਨਫ਼ਰਤ ਭਰਿਆ ਭਾਸ਼ਣ",
+  "violenceOrThreats": "ਹਿੰਸਾ ਜਾਂ ਧਮਕੀਆਂ",
+  "childSexualAbuseOrExploitation": "ਬਾਲ ਯੌਨ ਸ਼ੋਸ਼ਣ ਜਾਂ ਦੁਰਵਰਤੋਂ",
+  "scamOrFraud": "ਧੋਖਾਧੜੀ ਜਾਂ ਸਕੈਮ",
+  "pretendingToBeSomeoneElse": "ਕੋਈ ਹੋਰ ਹੋਣ ਦਾ ਨਾਟਕ ਕਰਨਾ",
+  "communityGuidelines": "ਕਮਿਊਨਿਟੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼",
+  "childSafetyStandards": "ਬਾਲ ਸੁਰੱਖਿਆ ਮਿਆਰ"
 }

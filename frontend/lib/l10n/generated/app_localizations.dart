@@ -4393,6 +4393,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log out everywhere'**
   String get logOutEverywhere;
+
+  /// UI text in lib/core/legal.dart
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.'**
+  String get byContinuingYouConfirmYouAre;
+
+  /// UI text in lib/core/legal.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Service'**
+  String get termsOfService;
+
+  /// UI text in lib/core/legal.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// UI text in lib/features/area/area_post_detail_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Delete post'**
+  String get deletePost;
+
+  /// UI text in lib/features/reports/reports_repository.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Hate speech'**
+  String get hateSpeech;
+
+  /// UI text in lib/features/reports/reports_repository.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Violence or threats'**
+  String get violenceOrThreats;
+
+  /// UI text in lib/features/reports/reports_repository.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Child sexual abuse or exploitation'**
+  String get childSexualAbuseOrExploitation;
+
+  /// UI text in lib/features/reports/reports_repository.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Scam or fraud'**
+  String get scamOrFraud;
+
+  /// UI text in lib/features/reports/reports_repository.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Pretending to be someone else'**
+  String get pretendingToBeSomeoneElse;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Community Guidelines'**
+  String get communityGuidelines;
+
+  /// UI text in lib/features/settings/settings_screen.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Child Safety Standards'**
+  String get childSafetyStandards;
 }
 
 class _AppLocalizationsDelegate

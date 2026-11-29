@@ -1,4 +1,5 @@
 import {
+  ForbiddenException,
   HttpException,
   HttpStatus,
   Injectable,
@@ -19,6 +20,7 @@ import { AlertsGateway } from './alerts.gateway';
 import { CreateAreaPostDto } from './dto/create-area-post.dto';
 import { EmergencyAlertService } from './emergency-alert.service';
 import { PUBLIC_USER_SELECT } from '../common/user-select';
+import { R2StorageService } from '../media/r2-storage.service';
 
 const EARTH_RADIUS_KM = 6371;
 /** How close (in km) counts as "nearby" for cross-pincode emergency reach. */
@@ -86,6 +88,7 @@ export class AreaService {
     private readonly blocks: BlocksService,
     private readonly mutes: MutesService,
     private readonly ai: AiService,
+    private readonly storage: R2StorageService,
   ) {}
 
   async createAreaPost(userId: string, dto: CreateAreaPostDto) {
@@ -880,10 +883,52 @@ export class AreaService {
     });
   }
 
-  addComment(areaPostId: string, authorId: string, body: string) {
+  async addComment(areaPostId: string, authorId: string, body: string) {
+    const post = await this.prisma.areaPost.findUnique({
+      where: { id: areaPostId },
+      select: { userId: true },
+    });
+    if (!post) throw new NotFoundException('Post not found');
+    // Blocking someone must stop them reaching you through your posts too.
+    if (await this.blocks.isBlockedEitherWay(authorId, post.userId)) {
+      throw new ForbiddenException("You can't comment on this post");
+    }
     return this.prisma.areaPostComment.create({
       data: { areaPostId, authorId, body },
       include: { author: { select: { id: true, name: true } } },
     });
+  }
+
+  /** The author deletes their own post - comments, reactions and saves go
+   * with it (cascade), and its photos/video/voice note leave storage. */
+  async deletePost(areaPostId: string, userId: string) {
+    const post = await this.prisma.areaPost.findUnique({
+      where: { id: areaPostId },
+    });
+    if (!post) throw new NotFoundException('Post not found');
+    if (post.userId !== userId) throw new ForbiddenException('Not your post');
+    await this.prisma.areaPost.delete({ where: { id: areaPostId } });
+    await this.storage.deleteByUrls([
+      ...post.imageUrls,
+      post.videoUrl,
+      post.audioUrl,
+    ]);
+    return { success: true };
+  }
+
+  /** A comment can be removed by whoever wrote it or by the post's author
+   * (moderating their own thread). */
+  async deleteComment(areaPostId: string, commentId: string, userId: string) {
+    const comment = await this.prisma.areaPostComment.findUnique({
+      where: { id: commentId },
+      include: { areaPost: { select: { userId: true } } },
+    });
+    if (!comment || comment.areaPostId !== areaPostId)
+      throw new NotFoundException('Comment not found');
+    if (comment.authorId !== userId && comment.areaPost.userId !== userId) {
+      throw new ForbiddenException("You can't delete this comment");
+    }
+    await this.prisma.areaPostComment.delete({ where: { id: commentId } });
+    return { success: true };
   }
 }

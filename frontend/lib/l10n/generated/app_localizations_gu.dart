@@ -336,7 +336,7 @@ class AppLocalizationsGu extends AppLocalizations {
   String get completePayment => 'ચુકવણી પૂર્ણ કરો';
 
   @override
-  String get sponsored => 'Sponsored';
+  String get sponsored => 'પ્રાયોજિત';
 
   @override
   String get learnMore => 'વધુ જાણો';
@@ -2348,19 +2348,53 @@ class AppLocalizationsGu extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'બધા ઉપકરણોમાંથી લૉગ આઉટ કરો';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'જો તમારો ફોન ખોવાઈ ગયો હોય અથવા તમને લાગે કે બીજા કોઈએ સાઇન ઇન કર્યું છે તો આનો ઉપયોગ કરો';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'બધા ઉપકરણોમાંથી લૉગ આઉટ કરવું?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'આ ફોન સહિત દરેક જગ્યાએથી તમને સાઇન આઉટ કરવામાં આવશે. Google અથવા તમારા ફોન નંબર સાથે ફરીથી સાઇન ઇન કરો.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'દરેક જગ્યાએથી લૉગ આઉટ કરો';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'ચાલુ રાખીને, તમે પુષ્ટિ કરો છો કે તમારી ઉંમર ૧૮ કે તેથી વધુ છે અને તમે અમારી સેવાની શરતો અને ગોપનીયતા નીતિથી સહમત છો.';
+
+  @override
+  String get termsOfService => 'સેવાની શરતો';
+
+  @override
+  String get privacyPolicy => 'ગોપનીયતા નીતિ';
+
+  @override
+  String get deletePost => 'પોસ્ટ કાઢી નાખો';
+
+  @override
+  String get hateSpeech => 'ધ્રુણાસ્પદ ભાષણ';
+
+  @override
+  String get violenceOrThreats => 'Violence or threats';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'બાળ જાતીય શોષણ અથવા ઉત્પીડન';
+
+  @override
+  String get scamOrFraud => 'સ્કેમ અથવા ફ્રોડ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'બીજી વ્યક્તિ હોવાનો ડોળ કરવો';
+
+  @override
+  String get communityGuidelines => 'કોમ્યુનિટી માર્ગદર્શિકા';
+
+  @override
+  String get childSafetyStandards => 'બાળ સુરક્ષા ધોરણો';
 }

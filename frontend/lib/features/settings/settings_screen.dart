@@ -12,6 +12,7 @@ import '../auth/auth_repository.dart';
 import '../users/user_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
+import '../../core/legal.dart';
 
 // Placeholder support inbox until a dedicated niikat.app address exists -
 // swap this one constant when that's ready, nothing else needs to change.
@@ -194,6 +195,27 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => _contactSupport(context),
             ),
             const Divider(height: 1),
+            _SectionHeader('Legal'),
+            ListTile(
+              leading: const Icon(Icons.privacy_tip_outlined),
+              title: Text(context.l10n.privacyPolicy),
+              onTap: () => openLegalPage(LegalPage.privacy),
+            ),
+            ListTile(
+              leading: const Icon(Icons.description_outlined),
+              title: Text(context.l10n.termsOfService),
+              onTap: () => openLegalPage(LegalPage.terms),
+            ),
+            ListTile(
+              leading: const Icon(Icons.groups_outlined),
+              title: Text(context.l10n.communityGuidelines),
+              onTap: () => openLegalPage(LegalPage.communityGuidelines),
+            ),
+            ListTile(
+              leading: const Icon(Icons.child_care_outlined),
+              title: Text(context.l10n.childSafetyStandards),
+              onTap: () => openLegalPage(LegalPage.childSafety),
+            ),
             const _SectionHeader('About'),
             ListTile(
               leading: Icon(Icons.info_outline),

@@ -1153,7 +1153,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get leaderboard => 'ليڊر بورڊ';
 
   @override
-  String get noCheckInsYet => 'No check-ins yet.';
+  String get noCheckInsYet => 'هتي اڃا ڪوبه چيڪ-ان ناهي.';
 
   @override
   String get signInToSharePostsAnd =>
@@ -1583,7 +1583,7 @@ class AppLocalizationsSd extends AppLocalizations {
   String get timeline => 'ٽائم لائين';
 
   @override
-  String get noUpdatesYet => 'No updates yet.';
+  String get noUpdatesYet => 'اڃا ڪا به اپڊيٽ ناهي.';
 
   @override
   String get youDonTHaveAnyShop => 'لنڪ ڪرڻ لاءِ توهان وٽ ڪا به شاپ پوسٽ ناهي.';
@@ -1636,7 +1636,7 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String shop(Object title) {
-    return 'Shop: $title';
+    return 'دڪان: $title';
   }
 
   @override
@@ -2342,19 +2342,53 @@ class AppLocalizationsSd extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'سڀني ڊوائيسز مان لاگ آئوٽ ڪريو';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'جيڪڏهن توهان جو فون گم ٿي ويو آهي يا توهان سوچيو ٿا ته ڪنهن ٻئي سائن ان ڪيو آهي ته اهو استعمال ڪريو';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'سڀني ڊوائيسز مان لاگ آئوٽ ڪريو؟';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ھن فون سميت توھان کي ھر جاءِ تان سائن آئوٽ ڪيو ويندو. Google يا پنھنجي فون نمبر سان ٻہ ڀيرا سائن ان ڪريو.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ھر جاءِ تان لاگ آئوٽ ڪريو';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'جاري رکڻ سان، توهان تصديق ڪريو ٿا ته توهان جي عمر 18 يا ان کان وڌيڪ آهي ۽ اسان جي سروس جي شرطن ۽ پرائيويسي پاليسي سان متفق آهيو.';
+
+  @override
+  String get termsOfService => 'سروس جون شرطون';
+
+  @override
+  String get privacyPolicy => 'پرائيويسي پاليسي';
+
+  @override
+  String get deletePost => 'پوسٽ ڊليٽ ڪريو';
+
+  @override
+  String get hateSpeech => 'نفرت وارو تقرير';
+
+  @override
+  String get violenceOrThreats => 'تشدد يا ڌمڪيون';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'ٻارن جو جنسي استحصال يا زيادتي';
+
+  @override
+  String get scamOrFraud => 'اسڪيم يا فراڊ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'ڪو ٻيو ماڻهو هجڻ جو ناٽڪ ڪرڻ';
+
+  @override
+  String get communityGuidelines => 'ڪميونٽي جون هدايتون';
+
+  @override
+  String get childSafetyStandards => 'ٻارن جي حفاظت جا معيار';
 }

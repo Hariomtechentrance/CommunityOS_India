@@ -7,9 +7,16 @@ import { AdminAuthController } from './admin-auth.controller';
 import { AdminController } from './admin.controller';
 import { AdminService } from './admin.service';
 import { PlatformAdminGuard } from './guards/platform-admin.guard';
+import { MediaModule } from '../media/media.module';
 
 @Module({
-  imports: [AuthModule, ReportsModule, FeedbackModule, WalletModule],
+  imports: [
+    AuthModule,
+    ReportsModule,
+    FeedbackModule,
+    WalletModule,
+    MediaModule,
+  ],
   controllers: [AdminAuthController, AdminController],
   providers: [AdminService, PlatformAdminGuard],
 })

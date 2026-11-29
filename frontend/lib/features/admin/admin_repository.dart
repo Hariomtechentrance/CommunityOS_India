@@ -91,11 +91,46 @@ class AdminRepository {
     return _client.dio.patch('/admin/feedback/$id/status', data: {'status': status});
   }
 
+  /// Moderation queue - raw JSON; AdminReportsScreen flattens it.
+  Future<Map<String, dynamic>> listReports({String? status, int page = 1}) async {
+    final res = await _client.dio.get(
+      '/admin/reports',
+      queryParameters: {
+        'status': ?status,
+        'page': page,
+        'pageSize': 50,
+      },
+    );
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<void> setReportStatus(String id, String status) {
+    return _client.dio.patch('/admin/reports/$id/status', data: {'status': status});
+  }
+
+  /// Deletes the reported post/reel/story/comment and closes its reports.
+  Future<void> removeReportedContent(String reportId) {
+    return _client.dio.delete('/admin/reports/$reportId/content');
+  }
+
+  /// Requests from the public niikat.com/delete-account form.
+  Future<Map<String, dynamic>> listDeletionRequests({String? status, int page = 1}) async {
+    final res = await _client.dio.get(
+      '/admin/deletion-requests',
+      queryParameters: {'status': ?status, 'page': page, 'pageSize': 50},
+    );
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<void> setDeletionRequestStatus(String id, String status) {
+    return _client.dio.patch('/admin/deletion-requests/$id', data: {'status': status});
+  }
+
   Future<AdminPayoutPage> listPayouts({String? status, int page = 1}) async {
     final res = await _client.dio.get(
       '/admin/payouts',
       queryParameters: {
-        if (status != null) 'status': status,
+        'status': ?status,
         'page': page,
       },
     );

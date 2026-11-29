@@ -519,7 +519,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get timeOptional => 'সময় (ঐচ্ছিক)';
 
   @override
-  String get text600Pm700Pm => '6:00 PM - 7:00 PM';
+  String get text600Pm700Pm => '৬:০০ PM - ৭:০০ PM';
 
   @override
   String get partnersNeeded => 'সহযোগী প্রয়োজন';
@@ -546,7 +546,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get businessHoursOptional => 'ব্যবসার সময় (ঐচ্ছিক)';
 
   @override
-  String get text8Am10Pm => '8 AM - 10 PM';
+  String get text8Am10Pm => '৮ AM - ১০ PM';
 
   @override
   String get visibleTo => 'দৃশ্যমান';
@@ -1755,7 +1755,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get thisPermanentlyDeletesYourProfilePosts =>
-      'This permanently deletes your profile, posts, messages, wallet, and everything else tied to your account. This can\'t be undone.';
+      'এটি আপনার প্রোফাইল, পোস্ট, মেসেজ, ওয়ালেট এবং আপনার অ্যাকাউন্টের সাথে যুক্ত অন্য সবকিছু স্থায়ীভাবে ডিলিট করে দেয়। এটি ফিরিয়ে আনা যাবে না।';
 
   @override
   String get typeDeleteToConfirm => 'নিশ্চিত করতে DELETE টাইপ করুন';
@@ -2343,19 +2343,53 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'সমস্ত ডিভাইস থেকে লগ আউট করুন';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'আপনার ফোন হারিয়ে গেলে বা অন্য কেউ লগইন করেছে মনে হলে এটি ব্যবহার করুন';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'সমস্ত ডিভাইস থেকে লগ আউট করবেন?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'এই ফোন সহ সব জায়গা থেকে আপনাকে সাইন আউট করা হবে। Google বা আপনার ফোন নম্বর দিয়ে আবার সাইন ইন করুন।';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'সব জায়গা থেকে লগ আউট করুন';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'চালিয়ে যাওয়ার মাধ্যমে, আপনি নিশ্চিত করছেন যে আপনার বয়স ১৮ বা তার বেশি এবং আপনি আমাদের পরিষেবার শর্তাবলী এবং গোপনীয়তা নীতিতে সম্মত হচ্ছেন।';
+
+  @override
+  String get termsOfService => 'পরিষেবার শর্তাবলী';
+
+  @override
+  String get privacyPolicy => 'গোপনীয়তা নীতি';
+
+  @override
+  String get deletePost => 'পোস্ট ডিলিট করুন';
+
+  @override
+  String get hateSpeech => 'বিদ্বেষমূলক বক্তব্য';
+
+  @override
+  String get violenceOrThreats => 'হিংস্রতা বা হুমকি';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'শিশু যৌন নির্যাতন বা শোষণ';
+
+  @override
+  String get scamOrFraud => 'প্রতারণা বা স্ক্যাম';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'অন্য কেউ হওয়ার ভান করা';
+
+  @override
+  String get communityGuidelines => 'কমিউনিটি নির্দেশিকা';
+
+  @override
+  String get childSafetyStandards => 'শিশু সুরক্ষা মান';
 }

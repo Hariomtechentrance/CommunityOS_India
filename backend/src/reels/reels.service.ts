@@ -1,7 +1,13 @@
-import { ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { AreaPostKind } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateReelDto } from './dto/create-reel.dto';
+import { BlocksService } from '../blocks/blocks.service';
+import { R2StorageService } from '../media/r2-storage.service';
 
 const REEL_AUTHOR_SELECT = {
   id: true,
@@ -19,7 +25,11 @@ const LINKED_POST_SELECT = {
 
 @Injectable()
 export class ReelsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly blocks: BlocksService,
+    private readonly storage: R2StorageService,
+  ) {}
 
   async create(userId: string, dto: CreateReelDto) {
     if (dto.linkedAreaPostId) {
@@ -27,7 +37,9 @@ export class ReelsService {
         where: { id: dto.linkedAreaPostId },
       });
       if (!post || post.userId !== userId || post.kind !== AreaPostKind.SHOP) {
-        throw new ForbiddenException('linkedAreaPostId must be your own SHOP post');
+        throw new ForbiddenException(
+          'linkedAreaPostId must be your own SHOP post',
+        );
       }
     }
     return this.prisma.reel.create({
@@ -37,7 +49,10 @@ export class ReelsService {
         caption: dto.caption,
         linkedAreaPostId: dto.linkedAreaPostId,
       },
-      include: { user: { select: REEL_AUTHOR_SELECT }, linkedPost: { select: LINKED_POST_SELECT } },
+      include: {
+        user: { select: REEL_AUTHOR_SELECT },
+        linkedPost: { select: LINKED_POST_SELECT },
+      },
     });
   }
 
@@ -68,7 +83,10 @@ export class ReelsService {
     };
   }
 
-  private async likedIdsOf(userId: string | undefined, reelIds: string[]): Promise<Set<string>> {
+  private async likedIdsOf(
+    userId: string | undefined,
+    reelIds: string[],
+  ): Promise<Set<string>> {
     if (!userId || reelIds.length === 0) return new Set();
     const likes = await this.prisma.reelLike.findMany({
       where: { userId, reelId: { in: reelIds } },
@@ -109,7 +127,15 @@ export class ReelsService {
     });
   }
 
-  addComment(reelId: string, authorId: string, body: string) {
+  async addComment(reelId: string, authorId: string, body: string) {
+    const reel = await this.prisma.reel.findUnique({
+      where: { id: reelId },
+      select: { userId: true },
+    });
+    if (!reel) throw new NotFoundException('Reel not found');
+    if (await this.blocks.isBlockedEitherWay(authorId, reel.userId)) {
+      throw new ForbiddenException("You can't comment on this reel");
+    }
     return this.prisma.reelComment.create({
       data: { reelId, authorId, body },
       include: { author: { select: REEL_AUTHOR_SELECT } },
@@ -119,8 +145,24 @@ export class ReelsService {
   async delete(reelId: string, userId: string) {
     const reel = await this.prisma.reel.findUnique({ where: { id: reelId } });
     if (!reel) throw new NotFoundException('Reel not found');
-    if (reel.userId !== userId) throw new ForbiddenException("Not your reel");
+    if (reel.userId !== userId) throw new ForbiddenException('Not your reel');
     await this.prisma.reel.delete({ where: { id: reelId } });
+    await this.storage.deleteByUrls([reel.videoUrl]);
+    return { success: true };
+  }
+
+  /** By whoever wrote it, or by the reel's owner. */
+  async deleteComment(reelId: string, commentId: string, userId: string) {
+    const comment = await this.prisma.reelComment.findUnique({
+      where: { id: commentId },
+      include: { reel: { select: { userId: true } } },
+    });
+    if (!comment || comment.reelId !== reelId)
+      throw new NotFoundException('Comment not found');
+    if (comment.authorId !== userId && comment.reel.userId !== userId) {
+      throw new ForbiddenException("You can't delete this comment");
+    }
+    await this.prisma.reelComment.delete({ where: { id: commentId } });
     return { success: true };
   }
 }

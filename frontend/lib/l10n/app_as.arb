@@ -702,5 +702,15 @@
   "useThisIfYouLostYour": "যদি আপোনাৰ ফোনটো হেৰাই গৈছে বা আপুনি ভাবে যে আন কোনোবাই ছাইন ইন কৰিছে, তেন্তে ইয়াক ব্যৱহাৰ কৰক",
   "logOutOfAllDevices2": "সকলো ডিভাইচৰ পৰা লগ আউট কৰিবনে?",
   "youWillBeSignedOutEverywhere": "এই ফোনটোকে ধৰি সকলো ঠাইৰ পৰা আপোনাক ছাইন আউট কৰা হ'ব। Google বা আপোনাৰ ফোন নম্বৰৰ সৈতে পুনৰ ছাইন ইন কৰক।",
-  "logOutEverywhere": "সকলো ঠাইৰ পৰা লগ আউট কৰক"
+  "logOutEverywhere": "সকলো ঠাইৰ পৰা লগ আউট কৰক",
+  "byContinuingYouConfirmYouAre": "আগবাঢ়ি যোৱাৰ দ্বাৰা, আপুনি নিশ্চিত কৰে যে আপোনাৰ বয়স ১৮ বছৰ বা তাতোধিক আৰু আপুনি আমাৰ সেৱাৰ চৰ্ত আৰু গোপনীয়তা নীতি মানি চলিবলৈ সন্মত।",
+  "termsOfService": "সেৱাৰ চৰ্তসমূহ",
+  "privacyPolicy": "গোপনীয়তা নীতি",
+  "deletePost": "প'ষ্ট মচি পেলাওক",
+  "hateSpeech": "ঘৃণাসূচক ভাষণ",
+  "childSexualAbuseOrExploitation": "শিশু যৌন নিৰ্যাতন বা শোষণ",
+  "scamOrFraud": "প্ৰৱঞ্চনা বা স্কাম",
+  "pretendingToBeSomeoneElse": "অন্য কোনোবা বুলি ভাও ধৰা",
+  "communityGuidelines": "সম্প্ৰদায়ৰ নিৰ্দেশিকাসমূহ",
+  "childSafetyStandards": "শিশু সুৰক্ষা মানদণ্ড"
 }

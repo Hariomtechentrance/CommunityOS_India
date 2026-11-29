@@ -65,6 +65,10 @@ class ReelsRepository {
     return (res.data as List).map((e) => ReelComment.fromJson(e as Map<String, dynamic>)).toList();
   }
 
+  Future<void> deleteComment(String reelId, String commentId) async {
+    await _client.dio.delete('/reels/$reelId/comments/$commentId');
+  }
+
   Future<ReelComment> addComment(String reelId, String body) async {
     final res = await _client.dio.post('/reels/$reelId/comments', data: {'body': body});
     return ReelComment.fromJson(res.data as Map<String, dynamic>);

@@ -102,6 +102,7 @@
   "newCampaign": "નવી ઝુંબેશ",
   "budget2": "{value} · ₹{value2} બજેટ",
   "completePayment": "ચુકવણી પૂર્ણ કરો",
+  "sponsored": "પ્રાયોજિત",
   "learnMore": "વધુ જાણો",
   "askTheCommunity": "કોમ્યુનિટીને પૂછો",
   "askAnythingAboutThisCommunityS": "આ કોમ્યુનિટીની તાજેતરની નોટિસો, ઇવેન્ટ્સ અને પોસ્ટ્સ વિશે કંઈપણ પૂછો - દા.ત. \"આ અઠવાડે કોઈ મીટઅપ છે?\"",
@@ -701,5 +702,15 @@
   "useThisIfYouLostYour": "જો તમારો ફોન ખોવાઈ ગયો હોય અથવા તમને લાગે કે બીજા કોઈએ સાઇન ઇન કર્યું છે તો આનો ઉપયોગ કરો",
   "logOutOfAllDevices2": "બધા ઉપકરણોમાંથી લૉગ આઉટ કરવું?",
   "youWillBeSignedOutEverywhere": "આ ફોન સહિત દરેક જગ્યાએથી તમને સાઇન આઉટ કરવામાં આવશે. Google અથવા તમારા ફોન નંબર સાથે ફરીથી સાઇન ઇન કરો.",
-  "logOutEverywhere": "દરેક જગ્યાએથી લૉગ આઉટ કરો"
+  "logOutEverywhere": "દરેક જગ્યાએથી લૉગ આઉટ કરો",
+  "byContinuingYouConfirmYouAre": "ચાલુ રાખીને, તમે પુષ્ટિ કરો છો કે તમારી ઉંમર ૧૮ કે તેથી વધુ છે અને તમે અમારી સેવાની શરતો અને ગોપનીયતા નીતિથી સહમત છો.",
+  "termsOfService": "સેવાની શરતો",
+  "privacyPolicy": "ગોપનીયતા નીતિ",
+  "deletePost": "પોસ્ટ કાઢી નાખો",
+  "hateSpeech": "ધ્રુણાસ્પદ ભાષણ",
+  "childSexualAbuseOrExploitation": "બાળ જાતીય શોષણ અથવા ઉત્પીડન",
+  "scamOrFraud": "સ્કેમ અથવા ફ્રોડ",
+  "pretendingToBeSomeoneElse": "બીજી વ્યક્તિ હોવાનો ડોળ કરવો",
+  "communityGuidelines": "કોમ્યુનિટી માર્ગદર્શિકા",
+  "childSafetyStandards": "બાળ સુરક્ષા ધોરણો"
 }

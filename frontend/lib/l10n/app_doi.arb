@@ -702,5 +702,15 @@
   "useThisIfYouLostYour": "जेकर तुंदा फोन खोई गेरै हा ओ तां तुसेंदे सोचना जे कियोई होर साइन इन होई गेरै दा त तां इसदा इस्तेमाल करो",
   "logOutOfAllDevices2": "सभें डियाइसें थमां लॉग आऊट करो?",
   "youWillBeSignedOutEverywhere": "तुसेंदी इस फोन समेत हर थाह्मां साइन आऊट होई जोगी। Google जां अपने फोन नंबरा कन्नै दोबारा साइन इन करो।",
-  "logOutEverywhere": "हर थांई थमां लॉग आऊट करो"
+  "logOutEverywhere": "हर थांई थमां लॉग आऊट करो",
+  "termsOfService": "सेवा दी शर्तें",
+  "privacyPolicy": "गोपनीयता नीति",
+  "deletePost": "पोस्ट डिलीट करो",
+  "hateSpeech": "नफरत भरी भाषण",
+  "violenceOrThreats": "हिंसा या धमकियाँ",
+  "childSexualAbuseOrExploitation": "बाल यौन शोषण जां दुरुपयोग",
+  "scamOrFraud": "स्कैम या धोखाधड़ी",
+  "pretendingToBeSomeoneElse": "किसै होर दा रूप धारण करना",
+  "communityGuidelines": "कम्युनिटी दिशानिर्देश",
+  "childSafetyStandards": "बाल सुरक्षा मानक"
 }

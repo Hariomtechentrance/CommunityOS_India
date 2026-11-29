@@ -2366,19 +2366,56 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices =>
+      'എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും ലോഗ് ഔട്ട് ചെയ്യുക';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'നിങ്ങളുടെ ഫോൺ നഷ്ടപ്പെടുകയോ മറ്റാരെങ്കിലും സൈൻ ഇൻ ചെയ്തിട്ടുണ്ടെന്ന് കരുതുകയോ ചെയ്താൽ ഇത് ഉപയോഗിക്കുക';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 =>
+      'എല്ലാ ഉപകരണങ്ങളിൽ നിന്നും ലോഗ് ഔട്ട് ചെയ്യണോ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ഈ ഫോൺ ഉൾപ്പെടെ എവിടെനിന്നും നിങ്ങളെ സൈൻ ഔട്ട് ചെയ്യും. Google അല്ലെങ്കിൽ നിങ്ങളുടെ ഫോൺ നമ്പർ ഉപയോഗിച്ച് വീണ്ടും സൈൻ ഇൻ ചെയ്യുക.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'എല്ലാത്തിടത്തു നിന്നും ലോഗ് ഔട്ട് ചെയ്യുക';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'തുടരുന്നതിലൂടെ, നിങ്ങൾക്ക് 18 വയസോ അതിൽ കൂടുതലോ പ്രായമുണ്ടെന്നും ഞങ്ങളുടെ സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും നിങ്ങൾ അംഗീകരിക്കുന്നുവെന്നും നിങ്ങൾ സ്ഥിരീകരിക്കുന്നു.';
+
+  @override
+  String get termsOfService => 'സേവന നിബന്ധനകൾ';
+
+  @override
+  String get privacyPolicy => 'സ്വകാര്യതാ നയം';
+
+  @override
+  String get deletePost => 'പോസ്റ്റ് ഇല്ലാതാക്കുക';
+
+  @override
+  String get hateSpeech => 'വിദ്വേഷ പ്രസംഗം';
+
+  @override
+  String get violenceOrThreats => 'ഹിംസയോ ഭീഷണികളോ';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'കുട്ടികളുടെ ലൈംഗിക ചൂഷണം അല്ലെങ്കിൽ പീഡനം';
+
+  @override
+  String get scamOrFraud => 'തട്ടിപ്പ് അല്ലെങ്കിൽ സ്കാം';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'മറ്റൊരാളാണെന്ന് നടിക്കുക';
+
+  @override
+  String get communityGuidelines => 'കമ്മ്യൂണിറ്റി മാർഗ്ഗനിർദ്ദേശങ്ങൾ';
+
+  @override
+  String get childSafetyStandards => 'ബാലസുരക്ഷാ മാനദണ്ഡങ്ങൾ';
 }

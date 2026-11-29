@@ -14,6 +14,7 @@ import 'google_auth.dart';
 import 'phone_verification.dart';
 
 import 'package:frontend/l10n/l10n.dart';
+import '../../core/legal.dart';
 
 /// Login screen. "Continue with Google" is the main path - one tap, no OTP,
 /// no phone number required. Signing in with a phone number (OTP) is still
@@ -295,6 +296,10 @@ class _OtpRequestScreenState extends ConsumerState<OtpRequestScreen> {
                                     )
                                   : Text(l10n.sendOtp),
                             ),
+                          ],
+                          if (!linking) ...[
+                            const SizedBox(height: 16),
+                            const LegalConsentNote(),
                           ],
                           if (_error != null) ...[
                             const SizedBox(height: 12),

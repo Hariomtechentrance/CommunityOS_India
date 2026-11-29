@@ -699,7 +699,19 @@
   "noPayoutRequestsYet": "अद्य यावत् किमपि पेआउट निवेदनं नास्ति।",
   "coinPackLabel": "₹{rupees} · {coins} नाण्यानि",
   "logOutOfAllDevices": "सर्वेभ्यः उपकरणाभ्यः निर्गच्छतु (Log out)",
+  "useThisIfYouLostYour": "यदा भवतः दूरभाषः नष्टः स्यात् अन्यः वा प्रविष्टः इति मन्येत तदा अस्य उपयोगं कुर्वन्तु",
   "logOutOfAllDevices2": "सर्वेभ्यः उपकरणाभ्यः निर्गच्छामि?",
   "youWillBeSignedOutEverywhere": "अस्मिन् दूरभाषे सह सर्वतः भवतः सत्रं समाप्तं भविष्यति। Google इत्यनेन वा भवत्या दूरभाषसङ्ख्यया पुनः प्रविशतु।",
-  "logOutEverywhere": "सर्वतः निर्गच्छतु"
+  "logOutEverywhere": "सर्वतः निर्गच्छतु",
+  "byContinuingYouConfirmYouAre": "अग्रसरणेन, भवान् पुष्टि करोति यत् तस्य आयुः १८ वर्षाणि ततो वा अधिकम् अस्ति, अस्माकं सेवाशर्तानां गोपनीयतानीतेश्च सहमतिं ददाति।",
+  "termsOfService": "सेवाशर्ताचः",
+  "privacyPolicy": "गोपनीयतानीतिः",
+  "deletePost": "पोस्ट् विलोपयतु",
+  "hateSpeech": "द्वेषपूर्णं भाषणम्",
+  "violenceOrThreats": "हिंसा वा धमकयः",
+  "childSexualAbuseOrExploitation": "बाललैंगिकशोषणं वा शोषणम्",
+  "scamOrFraud": "वञ्चना वा कपटः",
+  "pretendingToBeSomeoneElse": "अन्यः कोऽपि इति नाटकं कर्तुम्",
+  "communityGuidelines": "सामुदायिकमार्गदर्शिका",
+  "childSafetyStandards": "बालसुरक्षाप्रमाणानि"
 }

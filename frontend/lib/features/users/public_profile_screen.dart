@@ -312,6 +312,9 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
               ),
               const SizedBox(width: 12),
               IconButton.filled(
+                // Filled button = navy background, so the icon must be white
+                // (the theme makes icon-button icons navy).
+                style: IconButton.styleFrom(foregroundColor: Colors.white),
                 icon: const Icon(Icons.chat_bubble_outline),
                 tooltip: context.l10n.message,
                 onPressed: () => context.push('/home/messages/${user.id}', extra: user.name),
@@ -320,11 +323,14 @@ class _PublicProfileScreenState extends ConsumerState<PublicProfileScreen> {
               IconButton.filled(
                 icon: const Icon(Icons.call),
                 tooltip: context.l10n.callNoNumberShared,
-                style: IconButton.styleFrom(backgroundColor: nikatOrange),
+                style: IconButton.styleFrom(backgroundColor: nikatOrange, foregroundColor: Colors.white),
                 onPressed: callService == null ? null : () => callService.call(user.id, myName),
               ),
               const SizedBox(width: 8),
               IconButton.filled(
+                // Filled button = navy background, so the icon must be white
+                // (the theme makes icon-button icons navy).
+                style: IconButton.styleFrom(foregroundColor: Colors.white),
                 icon: const Text('🪙'),
                 tooltip: context.l10n.giftCoins,
                 onPressed: () => _showGiftSheet(user.id, user.name),

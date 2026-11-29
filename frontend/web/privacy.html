@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<!-- Drafted from NIKAT's actual data handling (Nov 2026). Fill in every
+     [TO COMPLETE] and have it reviewed by a lawyer before production. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy – NIKAT</title>
+<style>
+  :root { --bg:#ffffff; --fg:#1d2530; --muted:#5b6675; --accent:#154C79; --line:#e3e8ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1419; --fg:#e6ebf0; --muted:#9aa6b2; --accent:#7fb3e0; --line:#26303a; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:24px 16px 64px; }
+  h1 { font-size:1.8rem; margin:0 0 4px; } h2 { font-size:1.25rem; margin:32px 0 8px; color:var(--accent); }
+  p, li { color:var(--fg); } .muted { color:var(--muted); } a { color:var(--accent); }
+  table { width:100%; border-collapse:collapse; margin:8px 0; font-size:.95rem; }
+  th, td { text-align:left; vertical-align:top; padding:8px; border-bottom:1px solid var(--line); }
+  nav { font-size:.9rem; margin-bottom:16px; } nav a { margin-right:12px; }
+</style>
+</head>
+<body><main>
+<nav><a href="/terms">Terms</a><a href="/community-guidelines">Community Guidelines</a><a href="/child-safety">Child Safety</a><a href="/delete-account">Delete your account</a></nav>
+<h1>Privacy Policy</h1>
+<p class="muted">Last updated: 29 November 2026</p>
+
+<p>NIKAT ("we", "us") is a community app for Indian neighbourhoods: local posts, reels, stories, chat, calls, shops, jobs, events and emergency alerts. It is operated by <strong>[TO COMPLETE: legal name of the company or proprietor]</strong>, <strong>[TO COMPLETE: registered address]</strong>. This policy explains what personal data the NIKAT Android app and website (community-os-india.web.app) collect, why, who it is shared with, and the choices you have. It is written to meet India's Digital Personal Data Protection Act, 2023 and the Information Technology Act, 2000 and rules made under them.</p>
+
+<h2>1. Who can use NIKAT</h2>
+<p>NIKAT is only for people aged <strong>18 or older</strong>. We do not knowingly collect data from anyone under 18. If you believe a child is using NIKAT, write to us (section 11) and we will delete the account.</p>
+
+<h2>2. Data we collect</h2>
+<table>
+<tr><th>What</th><th>Details</th><th>Why</th></tr>
+<tr><td>Account</td><td>Name, email address and profile photo from your Google account (if you sign in with Google); phone number (if you sign in with, or add, a phone number); a username we generate; a sign-in identifier from Firebase Authentication.</td><td>Create and secure your account, let people find you, prevent abuse.</td></tr>
+<tr><td>Profile</td><td>Locality/area, city, state, pincode, optional address line, profile photo, and anything you add (headline, skills, interests).</td><td>Show you and your posts to people nearby; personalise your feed.</td></tr>
+<tr><td>Location</td><td>Your device's precise location, <em>only</em> if you allow it: to fill in your locality, to keep it up to date when you move to a different area, to show posts and emergency alerts near you, and for "nearby" features. Logged-out visitors' location is used only to pick nearby posts and is not stored.</td><td>Core local features and safety alerts.</td></tr>
+<tr><td>Content you create</td><td>Posts, photos, videos, voice notes, reels, stories, comments, reactions, polls, events, listings, business profiles and catalogues, job posts and applications.</td><td>To publish and show it to the people you choose.</td></tr>
+<tr><td>Messages and calls</td><td>Chat messages you send and receive. Voice/video calls and live streams connect directly between devices; our servers only pass the connection set-up messages and do not record calls or streams.</td><td>Private messaging and calling.</td></tr>
+<tr><td>Payments</td><td>For coin purchases and ad campaigns: payment status and reference numbers from Razorpay (we never see your card or UPI PIN). For creator payouts: the name, UPI ID or bank account number and IFSC code you enter.</td><td>To process purchases and pay you out.</td></tr>
+<tr><td>Device and usage</td><td>A push-notification token, app crash reports (Firebase Crashlytics: device model, OS version, crash details), and server error logs.</td><td>Deliver notifications; find and fix bugs; keep the service secure.</td></tr>
+<tr><td>Camera, microphone, photos</td><td>Used only when you choose to take a photo or video, record a voice note, use voice typing, or make a call / go live.</td><td>The feature you are using.</td></tr>
+</table>
+<p>We do <strong>not</strong> read your contacts, SMS or call logs, and we do not sell your personal data.</p>
+
+<h2>3. Who can see what</h2>
+<ul>
+<li><strong>Everyone, including people not signed in:</strong> your name, username, photo, locality/city and posts you share publicly (visibility depends on the setting you pick for each post: nearby, your pincode, or all of India).</li>
+<li><strong>Your society members:</strong> inside a housing society you have joined, members can see your phone number on society posts and marketplace listings so neighbours can contact you.</li>
+<li><strong>Only the people involved:</strong> your messages, call connections and job applications.</li>
+<li>We never show your exact home coordinates, email address or push token to other users.</li>
+</ul>
+
+<h2>4. Service providers we share data with</h2>
+<p>We use these providers only to run NIKAT, under their own privacy and security terms:</p>
+<ul>
+<li><strong>Google Firebase</strong> – sign-in, push notifications, crash reporting.</li>
+<li><strong>Google Maps Platform</strong> – turning your location into a locality name and back.</li>
+<li><strong>Google Gemini API</strong> – optional AI features: translating posts, the community assistant, summaries, and checking whether an uploaded image looks AI-generated. Only the text or image involved is sent.</li>
+<li><strong>Cloudflare R2</strong> – storing your photos, videos and voice notes.</li>
+<li><strong>Render</strong> and our database provider – hosting the NIKAT servers and database.</li>
+<li><strong>Razorpay</strong> – processing payments.</li>
+<li><strong>Metered</strong> – relaying call/stream connections when two devices can't connect directly (the media is encrypted in transit).</li>
+</ul>
+<p>Some providers process data outside India. We may also disclose data when required by law, by a court or government order, or to protect someone's safety (for example, in response to an emergency).</p>
+
+<h2>5. How long we keep data</h2>
+<ul>
+<li>Your account and content: until you delete them or your account.</li>
+<li>Stories: shown for 24 hours, and their files are deleted from storage within about 2 days.</li>
+<li>Places you have been (for the "around you while travelling" feed): used for 8 days.</li>
+<li>Crash reports and server error logs: kept for a limited period to fix problems.</li>
+<li>Payment records held by Razorpay are kept as required by law.</li>
+</ul>
+
+<h2>6. Deleting your data</h2>
+<p>You can delete any post, comment, reel or story you made, and you can delete your whole account at any time in <strong>Settings → Delete account</strong>. Deleting your account permanently removes your profile, posts, comments, messages, reels, stories and other content, the photos/videos/voice notes you uploaded, and your sign-in identity. See <a href="/delete-account">how to delete your account</a>, including without the app.</p>
+
+<h2>7. Your rights</h2>
+<p>Under Indian law you can ask us to access, correct, update or erase your personal data, withdraw consent (for example by turning off location or notifications, or deleting your account), nominate someone to exercise your rights, and raise a grievance. Write to us at the address below; we will respond within the time required by law.</p>
+
+<h2>8. Security</h2>
+<p>Data is encrypted in transit (HTTPS). Access to your data on our servers is restricted, uploads are checked, and abuse is rate-limited. No system is perfectly secure; if a breach affects you we will notify you and the authorities as the law requires.</p>
+
+<h2>9. Notifications and permissions</h2>
+<p>You can turn off notifications, location, camera and microphone at any time in your phone's settings, and activity notifications in NIKAT's Settings. Some features stop working without them.</p>
+
+<h2>10. Changes</h2>
+<p>We will post updates on this page and, for important changes, tell you in the app.</p>
+
+<h2>11. Contact and Grievance Officer</h2>
+<p>Email: <a href="mailto:deployratech@gmail.com">deployratech@gmail.com</a><br>
+Grievance Officer: <strong>[TO COMPLETE: name]</strong>, <strong>[TO COMPLETE: address]</strong>, email <a href="mailto:deployratech@gmail.com">deployratech@gmail.com</a>. We acknowledge grievances within 24 hours and resolve them within 15 days.</p>
+</main></body>
+</html>

@@ -40,7 +40,7 @@ function fakePrisma(rows: Row[]) {
 }
 
 const make = (prisma: ReturnType<typeof fakePrisma>, geocoding: unknown = {}) =>
-  new UsersService(prisma as never, geocoding as never, {} as never, null);
+  new UsersService(prisma as never, geocoding as never, {} as never, null, {} as never);
 
 const google = {
   uid: 'fb-google-1',

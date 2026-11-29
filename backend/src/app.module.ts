@@ -21,6 +21,7 @@ import { ProjectsModule } from './projects/projects.module';
 import { ConnectModule } from './connect/connect.module';
 import { AiModule } from './ai/ai.module';
 import { MediaModule } from './media/media.module';
+import { AccountDeletionModule } from './account-deletion/account-deletion.module';
 import { FeedbackModule } from './feedback/feedback.module';
 import { JobsModule } from './jobs/jobs.module';
 import { SocietiesModule } from './societies/societies.module';
@@ -67,6 +68,7 @@ import { BusinessModule } from './business/business.module';
     ConnectModule,
     AiModule,
     MediaModule,
+    AccountDeletionModule,
     FeedbackModule,
     JobsModule,
     BusinessModule,

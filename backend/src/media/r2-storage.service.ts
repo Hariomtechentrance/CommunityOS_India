@@ -3,10 +3,16 @@ import {
   HttpException,
   HttpStatus,
   Injectable,
+  Logger,
   ServiceUnavailableException,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
+import {
+  DeleteObjectsCommand,
+  ListObjectsV2Command,
+  PutObjectCommand,
+  S3Client,
+} from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import { randomUUID } from 'crypto';
 
@@ -230,6 +236,82 @@ export class R2StorageService {
       headers: { 'Content-Type': contentType },
     };
   }
+
+  /**
+   * Deletes the stored files behind these public URLs (and a video's .jpg
+   * poster frame). URLs that aren't in our bucket - e.g. legacy Cloudinary
+   * media - are skipped. Best effort: a storage hiccup must never fail the
+   * user's delete, so errors are only logged.
+   */
+  async deleteByUrls(urls: Array<string | null | undefined>): Promise<void> {
+    if (!this.isConfigured) return;
+    const base = `${this.publicBaseUrl}/`;
+    const keys = new Set<string>();
+    for (const url of urls) {
+      if (!url?.startsWith(base)) continue;
+      const key = decodeURIComponent(url.slice(base.length).split('?')[0]);
+      keys.add(key);
+      if (/\.(mp4|mov|webm)$/i.test(key))
+        keys.add(key.replace(/\.[^.]+$/, '.jpg'));
+    }
+    await this.deleteKeys([...keys]);
+  }
+
+  /**
+   * Everything a user ever uploaded - for account deletion, so their photos,
+   * videos and voice notes don't outlive the account (privacy policy +
+   * DPDP erasure).
+   */
+  async deleteUserMedia(userId: string): Promise<void> {
+    if (!this.isConfigured) return;
+    const prefixes = [
+      ...Object.values(KIND_RULES).map((r) => r.prefix),
+      ...Object.values(PURPOSE_PREFIX),
+    ];
+    for (const prefix of prefixes) {
+      let token: string | undefined;
+      do {
+        try {
+          const page = await this.s3!.send(
+            new ListObjectsV2Command({
+              Bucket: this.bucket,
+              Prefix: `${prefix}/${userId}/`,
+              ContinuationToken: token,
+            }),
+          );
+          await this.deleteKeys(
+            (page.Contents ?? []).map((o) => o.Key!).filter(Boolean),
+          );
+          token = page.IsTruncated ? page.NextContinuationToken : undefined;
+        } catch (error) {
+          this.logger.warn(
+            `Listing ${prefix}/${userId}/ for deletion failed: ${error}`,
+          );
+          token = undefined;
+        }
+      } while (token);
+    }
+  }
+
+  private async deleteKeys(keys: string[]) {
+    for (let i = 0; i < keys.length; i += 1000) {
+      const batch = keys.slice(i, i + 1000);
+      try {
+        await this.s3!.send(
+          new DeleteObjectsCommand({
+            Bucket: this.bucket,
+            Delete: { Objects: batch.map((Key) => ({ Key })), Quiet: true },
+          }),
+        );
+      } catch (error) {
+        this.logger.warn(
+          `Deleting ${batch.length} stored file(s) failed: ${error}`,
+        );
+      }
+    }
+  }
+
+  private readonly logger = new Logger(R2StorageService.name);
 
   private reserveBudget(userId: string, bytes: number) {
     const today = new Date().toISOString().slice(0, 10);

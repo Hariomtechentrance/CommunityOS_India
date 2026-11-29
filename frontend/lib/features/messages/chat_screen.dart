@@ -198,7 +198,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    IconButton.filled(icon: const Icon(Icons.send), onPressed: () => _send()),
+                    IconButton.filled(
+                      // White icon on the navy filled background (the theme
+                      // otherwise makes icon-button icons navy = invisible).
+                      style: IconButton.styleFrom(foregroundColor: Colors.white),
+                      tooltip: context.l10n.send,
+                      icon: const Icon(Icons.send),
+                      onPressed: () => _send(),
+                    ),
                   ],
                 ),
               ),

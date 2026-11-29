@@ -104,7 +104,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get languageEnglish => 'ꯏꯪꯂꯤꯁ';
 
   @override
-  String get languageHindi => 'हिंदी (Hindi)';
+  String get languageHindi => 'ꯍꯤꯟꯗꯤ (Hindi)';
 
   @override
   String get pillarsHeadline => 'ꯅꯍꯥꯛꯀꯤ ꯂꯝꯗꯝꯅꯥ ꯊꯤꯕꯥ ꯄꯨꯝꯅꯃꯛ, ꯑꯥꯞ ꯑꯃꯈꯛꯇꯗꯥ';
@@ -266,7 +266,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get ourAiDetectorThinksThisText =>
-      'Our AI detector thinks this text may be AI-generated. This is an automated guess, not a verified fact.';
+      'ꯍꯥꯏ.ꯑꯦ.ꯏ. ꯗꯤꯇꯦꯀ꯭ꯇꯔꯅꯥ ꯂꯥꯏꯔꯤꯛ ꯑꯁꯤ ꯑꯥꯏ.ꯑꯦ.ꯏ.ꯅꯥ ꯁꯦꯝꯕꯅꯤ ꯍꯥꯏꯅꯥ ꯈꯜꯂꯤ꯫ ꯑꯁꯤ ꯑꯣꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯕꯥ ꯈꯟꯅꯕꯅꯤ, ꯆꯦꯛꯁꯤꯟꯕꯥ ꯃꯇꯤꯛ ꯂꯩꯗꯦ꯫';
 
   @override
   String get possiblyAiWritten2 => 'AI ꯅ ꯏꯕ ꯑꯣꯏꯔꯝꯕ ꯌꯥꯏ';
@@ -329,39 +329,39 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String budget2(Object value, Object value2) {
-    return '$value · ₹$value2 budget';
+    return '$value · ꯂꯨꯄꯥ $value2 ꯀꯤ ꯕꯗꯖꯦꯠ';
   }
 
   @override
-  String get completePayment => 'Complete payment';
+  String get completePayment => 'ꯄꯦꯃꯦꯟꯠ ꯂꯣꯏꯁꯤꯜꯂꯨ';
 
   @override
-  String get sponsored => 'Sponsored';
+  String get sponsored => 'ꯁꯥꯟꯁꯔ ꯇꯧꯕ';
 
   @override
-  String get learnMore => 'Learn more';
+  String get learnMore => 'ꯍꯦꯟꯅ ꯈꯪꯅꯧ';
 
   @override
-  String get askTheCommunity => 'Ask the community';
+  String get askTheCommunity => 'ꯀꯝꯃꯨꯅꯤꯇꯤꯗ ꯍꯪꯕ';
 
   @override
   String get askAnythingAboutThisCommunityS =>
       'Ask anything about this community\'s recent notices, events, and posts - e.g. \"Any meetups this week?\"';
 
   @override
-  String get askAQuestion => 'Ask a question...';
+  String get askAQuestion => 'ꯍꯪꯅꯕ ꯍꯪꯂꯨ...';
 
   @override
-  String get translateTo => 'Translate to';
+  String get translateTo => 'ꯍꯟꯗꯣꯛꯅꯕ ꯂꯣꯟ';
 
   @override
-  String get close => 'Close';
+  String get close => 'ꯊꯨꯝꯕ';
 
   @override
   String get post => 'ꯄꯣꯁ꯭ꯇ';
 
   @override
-  String get saved => 'Saved';
+  String get saved => 'ꯁꯦꯚ ꯇꯧꯔꯕ';
 
   @override
   String get translate => 'ꯇ꯭ꯔꯥꯟꯁꯂꯦꯠ';
@@ -475,7 +475,7 @@ class AppLocalizationsMni extends AppLocalizations {
   String get you => 'ꯅꯍꯥꯛ';
 
   @override
-  String get shareMyProfile => 'Share my profile';
+  String get shareMyProfile => 'ꯀꯥꯡꯂꯥꯏꯐꯥꯏꯜ ꯁꯦꯌꯔ ꯇꯧꯕ';
 
   @override
   String get editSkillsAvailability => 'ꯁ꯭ꯀꯤꯜꯁ / ꯐꯪꯒꯗꯕ ꯃꯇꯝ ꯍꯣꯡꯗꯣꯛꯄ';
@@ -767,7 +767,7 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯚꯦꯔꯤꯐꯥꯏ ꯇꯧꯔꯕꯥ ꯖꯤꯅꯦꯁ ꯄ꯭ꯔꯣꯐꯥꯏꯜ ꯑꯃꯥ ꯁꯦꯠ ꯑꯞ ꯇꯧꯕꯥ: ꯅꯍꯥꯛꯀꯤ ꯄꯣꯠꯂꯃꯁꯤꯡ ꯅꯠꯇ꯭ꯔꯒ ꯁꯔꯚꯤꯁꯁꯤꯡ ꯂꯤꯁ꯭ꯠ ꯇꯧꯕꯥ, ꯐꯣꯂꯣꯋꯔꯁꯤꯡꯗꯥ ꯑꯣꯐꯔꯁꯤꯡ ꯊꯥꯕꯥ꯫';
 
   @override
-  String get setUpMyBusinessProfile => 'Set up my business profile';
+  String get setUpMyBusinessProfile => 'ꯕꯤꯖꯤꯅꯦꯁ ꯀꯥꯡꯂꯥꯏꯐꯥꯏꯜ ꯁꯦꯠ ꯇꯧꯕ';
 
   @override
   String get catalog => 'ꯀꯦꯇꯂꯣꯒ';
@@ -1008,36 +1008,36 @@ class AppLocalizationsMni extends AppLocalizations {
   String get whatKindOfEmergency => 'ꯀꯔꯤ ꯈꯛꯇꯒꯤ ꯏꯃꯔꯖꯦꯟꯁꯤꯅꯣ?';
 
   @override
-  String get detailsOptional => 'Details (optional)';
+  String get detailsOptional => 'ꯗꯦꯇꯦꯂꯁ (ꯑꯣꯞꯁꯅꯦꯜ)';
 
   @override
   String get whereExactlyWhatHappenedWhatHelp =>
-      'Where exactly, what happened, what help is needed';
+      'ꯃꯐꯝ ꯀꯅꯥꯗꯥ, ꯀꯔꯤ ꯊꯣꯀꯈꯤꯕꯅꯦ, ꯀꯔꯤ ꯇꯥꯛꯄꯤ-ꯁꯤꯟꯕꯤꯕꯥ ꯃꯊꯧ ꯇꯥꯏ';
 
   @override
-  String get noAreaSet => 'No area set';
+  String get noAreaSet => 'ꯂꯝꯐꯝ ꯁꯦꯠ ꯇꯧꯔꯀꯥꯗ꯭ꯔꯤ';
 
   @override
-  String get useCurrentLocation => 'Use current location';
+  String get useCurrentLocation => 'ꯍꯧꯖꯤꯛ ꯂꯩꯔꯤꯕꯥ ꯃꯐꯝ ꯁꯤꯖꯤꯟꯅꯧ';
 
   @override
-  String get sendEmergencyAlert => 'SEND EMERGENCY ALERT';
+  String get sendEmergencyAlert => 'ꯑꯅꯧꯕꯥ ꯐꯤꯚꯝ ꯉꯥꯛꯊꯣꯛꯅꯕꯥ ꯍꯥꯏꯖꯤꯟꯖꯩ';
 
   @override
-  String get eventsAroundYou => 'Events around you';
+  String get eventsAroundYou => 'ꯃꯈꯣꯡ ꯀꯥꯛꯅꯥꯏꯗ ꯊꯣꯀꯄ ꯊꯧꯔꯝꯁꯤꯡ';
 
   @override
   String get weDonTHaveExactCoordinates =>
       'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
 
   @override
-  String get noEventsNearbyRightNow => 'No events nearby right now.';
+  String get noEventsNearbyRightNow => 'ꯍꯧꯖꯤꯛ ꯅꯛꯇꯅꯥ ꯀꯅꯥꯒꯨꯝꯕꯥ ꯊꯧꯔꯝ ꯂꯩꯇꯦ꯫';
 
   @override
-  String get nearbyBusinessesOnMap => 'Nearby businesses on map';
+  String get nearbyBusinessesOnMap => 'ꯃꯥꯞ ꯇꯥ ꯅꯛꯅꯕ ꯕꯤꯖꯤꯅꯦꯁꯁꯤꯡ';
 
   @override
-  String get viewDetails => 'View Details';
+  String get viewDetails => 'ꯈꯨꯗꯣꯛꯅ ꯌꯦꯡꯕ';
 
   @override
   String get reportABug => 'ꯕꯒ ꯑꯃ ꯔꯤꯄꯣꯔꯠ ꯇꯧꯕ';
@@ -1720,54 +1720,54 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯁ꯭ꯔꯣꯜ ꯇꯧꯔꯤꯉꯩꯗꯥ ꯔꯤꯜꯁꯤꯡ ꯑꯇꯣꯃꯦꯇꯤꯛ ꯑꯣꯏꯅꯥ ꯁꯥꯏꯟ ꯇꯧꯀꯂꯨꯅꯀꯥ';
 
   @override
-  String get textSize => 'Text size';
+  String get textSize => 'ꯏꯆꯤꯜ ꯑꯆꯥꯎꯕ';
 
   @override
-  String get hideLikeCountsOnMyPosts => 'Hide like counts on my posts';
+  String get hideLikeCountsOnMyPosts => 'ꯀꯥꯏꯅꯥ ꯄꯣꯁ꯭ꯠꯁꯤꯡꯗ ꯂꯥꯏꯛ ꯀꯧꯟꯠ ꯊꯤꯡꯅꯧ';
 
   @override
   String get othersSeeLikedByAFew =>
-      'Others see \"liked by a few people\" instead of a number. You can still see the real count yourself.';
+      'ꯑꯇꯩꯁꯤꯡꯅꯥ ꯈꯔꯅꯥ ꯄꯥꯝꯃꯤ ꯍꯥꯏꯅꯥ ꯎꯏ꯫ ꯅꯉꯅꯥ ꯑꯃꯨꯛ ꯆꯨꯝꯕꯥ ꯃꯁꯤꯡ ꯑꯗꯨ ꯎꯕꯥ ꯐꯪꯒꯅꯤ꯫';
 
   @override
-  String get niikatCoins => 'Niikat Coins';
+  String get niikatCoins => 'ꯅꯤꯀꯥꯠ ꯀꯣꯏꯟꯁ';
 
   @override
   String get reportABugSuggestAFeature =>
-      'Report a bug, suggest a feature, or leave a review';
+      'ꯕꯒ ꯑꯃ ꯀꯥꯟꯅꯗꯕ ꯐꯪꯍꯟꯕ, ꯄꯥꯎꯇꯥꯛ ꯄꯤꯕ, ꯅꯠꯇ꯭ꯔꯒ ꯔꯤꯚꯤꯎ ꯊꯝꯕ';
 
   @override
-  String get contactSupport => 'Contact support';
+  String get contactSupport => 'ꯁꯄꯣꯔꯇꯀ ꯈꯨꯠꯍꯩꯕ';
 
   @override
-  String get appVersion => 'App version';
+  String get appVersion => 'ꯑꯦꯞ ꯚꯔꯖꯟ';
 
   @override
-  String get deleteAccount => 'Delete account';
+  String get deleteAccount => 'ꯑꯦꯀꯥꯎꯟꯠ ꯃꯥꯡꯍꯟꯕ';
 
   @override
   String get permanentlyRemovesYourProfilePostsAnd =>
       'Permanently removes your profile, posts, and data';
 
   @override
-  String get deleteYourAccount => 'Delete your account?';
+  String get deleteYourAccount => 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯃꯥꯡꯍꯟꯒꯗ꯭ꯔꯥ?';
 
   @override
   String get thisPermanentlyDeletesYourProfilePosts =>
       'This permanently deletes your profile, posts, messages, wallet, and everything else tied to your account. This can\'t be undone.';
 
   @override
-  String get typeDeleteToConfirm => 'Type DELETE to confirm';
+  String get typeDeleteToConfirm => 'ꯊꯅꯛꯅ ꯁꯛꯇꯤ ꯄꯤꯅꯕ DELETE ꯏꯈꯤ';
 
   @override
-  String get deleteForever => 'Delete forever';
+  String get deleteForever => 'ꯆꯥꯎꯅ ꯃꯥꯡꯍꯟꯕ';
 
   @override
-  String get createASociety => 'Create a society';
+  String get createASociety => 'ꯁꯥꯏꯁꯥꯏꯇꯤ ꯑꯃꯥ ꯁꯦꯝꯃꯨ';
 
   @override
   String get youWillBecomeThisSocietyS =>
-      'You will become this society\'s Committee Admin automatically.';
+      'ꯅꯪ ꯃꯥꯡꯖꯤꯟꯅ ꯁꯣꯁꯥꯏꯇꯤ ꯑꯁꯤꯒꯤ ꯀꯃꯤꯇꯤ ꯑꯦꯗꯃꯤꯟ ꯑꯣꯏꯒꯅꯤ꯫';
 
   @override
   String get collegeEmailDomainOptional => 'ꯀꯣꯂꯦꯖ ꯏꯃꯦꯜ ꯗꯣꯃꯦꯟ (ꯑꯣꯞꯁꯅꯦꯜ)';
@@ -2347,7 +2347,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'ꯐꯣꯟ ꯀꯅꯥꯈꯤꯕꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤ ꯑꯇꯩ ꯑꯃꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ ꯍꯥꯏꯅ ꯈꯟꯂꯕꯗꯤ ꯃꯁꯤ ꯁꯤꯖꯤꯟꯅꯧ';
 
   @override
   String get logOutOfAllDevices2 => 'Log out of all devices?';
@@ -2358,4 +2358,39 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get logOutEverywhere => 'Log out everywhere';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+
+  @override
+  String get termsOfService => 'ꯁꯔꯚꯤꯁ ꯀꯣꯗꯁꯤꯡ';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get deletePost => 'ꯄꯣꯁ꯭ꯠ ꯂꯧꯊꯣꯛꯀꯥ';
+
+  @override
+  String get hateSpeech => 'ꯅꯨꯡꯁꯤꯗꯕꯥ ꯋꯥꯍꯩ';
+
+  @override
+  String get violenceOrThreats => 'ꯑꯣꯏꯅꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤꯠꯀꯥꯏꯕꯥ';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'Child sexual abuse or exploitation';
+
+  @override
+  String get scamOrFraud => 'ꯁ꯭ꯀꯦꯝ ꯅꯠꯇ꯭ꯔꯒ ꯐ꯭ꯔꯣꯗ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'Pretending to be someone else';
+
+  @override
+  String get communityGuidelines => 'ꯀꯃ꯭ꯌꯨꯅꯤꯇꯤ ꯒꯥꯏꯗꯂꯥꯏꯟꯁꯤꯡ';
+
+  @override
+  String get childSafetyStandards => 'Child Safety Standards';
 }

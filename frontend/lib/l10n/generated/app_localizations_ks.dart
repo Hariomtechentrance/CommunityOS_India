@@ -1030,7 +1030,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get weDonTHaveExactCoordinates =>
-      'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
+      'ہمارے پاس آپ کے علاقے کے لیے اب تک درست نقاط نہیں ہیں۔ اپنی پروفائل سیٹ اپ سے \"Use my current location\" استعمال کریں۔';
 
   @override
   String get noEventsNearbyRightNow => 'اَز چھِ نہٕ کانہہ تہِ ایونٹ آس پاس۔';
@@ -1237,7 +1237,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get nothingHereYetBeTheFirst =>
-      'Nothing here yet. Be the first to post.';
+      'اہتان کُنہِ چیز چھُنہٕ یٔتی۔ گۅڈٕنِک پۄست کرن وول بٔنیو۔';
 
   @override
   String get voiceNoteAttached => 'وائس نوٹ چھُ جُڑتھ';
@@ -1451,7 +1451,7 @@ class AppLocalizationsKs extends AppLocalizations {
   String get checkAgain => 'دوبارہ وُچھیو';
 
   @override
-  String get chooseADifferentSociety => 'Choose a different society';
+  String get chooseADifferentSociety => 'کُنہِ باقٕے سوسائٹی ہٕنٛز انتخاب کریو';
 
   @override
   String get emoji => 'إموجی';
@@ -1491,7 +1491,7 @@ class AppLocalizationsKs extends AppLocalizations {
       'لوکیشن انَس لگان چھُ زیادہ وقت - وُچھِو جی پی ایس آن چِھہِ، یا أندُر لِکھِو پنٛدٕ علاقہٕ۔';
 
   @override
-  String get completeYourProfile => 'Complete your profile';
+  String get completeYourProfile => 'پٔہٕروٚے پنٕنٕٹ پروفایِل';
 
   @override
   String get justOnceThisLetsYouSee =>
@@ -1735,7 +1735,7 @@ class AppLocalizationsKs extends AppLocalizations {
 
   @override
   String get othersSeeLikedByAFew =>
-      'Others see \"liked by a few people\" instead of a number. You can still see the real count yourself.';
+      'بقیہ لوٗکھ چھِ \"liked by a few people\" وُچھان نمبرس بجٲےٕ۔ توہیٚ ہیکو پننہِ طرفہٕ اصلی کائونٹ وُچھتھ۔';
 
   @override
   String get niikatCoins => 'Niikat کوینز';
@@ -2352,19 +2352,53 @@ class AppLocalizationsKs extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'تمام ڈیوائسز سے لاگ آؤٹ کرو';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'اگر تمہارا فون گم ہو گیا ہے یا تمہیں لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کرو';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'تمام ڈیوائسز سے لاگ آؤٹ کریں؟';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ہر جگہ سے لاگ آؤٹ کرو';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'جٲری تھاوان چھِ، توہیٛ چھِ تصدیٖق کران زِ توہیٛ چھِ 18 یا زیٛادٕ وٲنٛسہِ تہٕ چھِ اسان ہِنٛدین سروس شرائطن تہٕ پرائیویسی پالیسی ہٕنٛز تٲییٖد کران۔';
+
+  @override
+  String get termsOfService => 'سروس شرائط';
+
+  @override
+  String get privacyPolicy => 'پرائیویسی پالیسی';
+
+  @override
+  String get deletePost => 'پوسٹ مٹایو';
+
+  @override
+  String get hateSpeech => 'نفرت انگیز تقریر';
+
+  @override
+  String get violenceOrThreats => 'تشدد یا دھمکی';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'بچو جنسی استحصال یا زیادتی';
+
+  @override
+  String get scamOrFraud => 'اسکام یا دھوکہ دہی';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'باقے اَکھ انسان آسنُک ناٹک کرُن';
+
+  @override
+  String get communityGuidelines => 'کمیونٹی گائیڈ لائنز';
+
+  @override
+  String get childSafetyStandards => 'بچو حفظان صحت معیار';
 }

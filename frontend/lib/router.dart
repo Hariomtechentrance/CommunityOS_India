@@ -9,6 +9,8 @@ import 'features/admin/admin_errors_screen.dart';
 import 'features/admin/admin_feature_health_screen.dart';
 import 'features/admin/admin_feedback_screen.dart';
 import 'features/admin/admin_payouts_screen.dart';
+import 'features/admin/admin_deletion_requests_screen.dart';
+import 'features/admin/admin_reports_screen.dart';
 import 'features/admin/admin_login_screen.dart';
 import 'features/admin/admin_user_detail_screen.dart';
 import 'features/admin/admin_users_list_screen.dart';
@@ -254,6 +256,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           GoRoute(path: 'errors', builder: (context, state) => const AdminErrorsScreen()),
           GoRoute(path: 'feedback', builder: (context, state) => const AdminFeedbackScreen()),
+          GoRoute(path: 'reports', builder: (context, state) => const AdminReportsScreen()),
+          GoRoute(
+            path: 'deletion-requests',
+            builder: (context, state) => const AdminDeletionRequestsScreen(),
+          ),
           GoRoute(path: 'payouts', builder: (context, state) => const AdminPayoutsScreen()),
         ],
       ),

@@ -446,6 +446,7 @@
   "locationIsTurnedOffOnThis": "لوکیشن چھِ نہٕ اس فونَس پؠٹھ آن - اَتھ کَرِو آن، یا أندُر لِکھِو پنٛدٕ علاقہٕ۔",
   "locationPermissionIsOffForNikat": "NIKAT خٲطرٕ چھِ لوکیشن اجازت بند - سیٹنگس مَنٛز کرِو اجازت، یا برٛونٛہہ پانہٕ درٕج کٔرِو۔",
   "gettingYourLocationIsTakingToo": "لوکیشن انَس لگان چھُ زیادہ وقت - وُچھِو جی پی ایس آن چِھہِ، یا أندُر لِکھِو پنٛدٕ علاقہٕ۔",
+  "completeYourProfile": "پٔہٕروٚے پنٕنٕٹ پروفایِل",
   "justOnceThisLetsYouSee": "صرف اکہ لٹہ - یہ چھُ توہِہ پننہٕ آس پاسُک اپ ڈیٹ، دُکان تہٕ ہمسایہٕ وچھنہٕ دِوان۔",
   "yourName": "تُہُنٛد ناو",
   "amitK": "امیت کے.",
@@ -701,5 +702,16 @@
   "useThisIfYouLostYour": "اگر تمہارا فون گم ہو گیا ہے یا تمہیں لگتا ہے کہ کسی اور نے سائن ان کیا ہے تو اسے استعمال کرو",
   "logOutOfAllDevices2": "تمام ڈیوائسز سے لاگ آؤٹ کریں؟",
   "youWillBeSignedOutEverywhere": "اس فون سمیت آپ کو ہر جگہ سے سائن آؤٹ کر دیا جائے گا۔ Google یا اپنے فون نمبر کے ساتھ دوبارہ سائن ان کریں۔",
-  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کرو"
+  "logOutEverywhere": "ہر جگہ سے لاگ آؤٹ کرو",
+  "byContinuingYouConfirmYouAre": "جٲری تھاوان چھِ، توہیٛ چھِ تصدیٖق کران زِ توہیٛ چھِ 18 یا زیٛادٕ وٲنٛسہِ تہٕ چھِ اسان ہِنٛدین سروس شرائطن تہٕ پرائیویسی پالیسی ہٕنٛز تٲییٖد کران۔",
+  "termsOfService": "سروس شرائط",
+  "privacyPolicy": "پرائیویسی پالیسی",
+  "deletePost": "پوسٹ مٹایو",
+  "hateSpeech": "نفرت انگیز تقریر",
+  "violenceOrThreats": "تشدد یا دھمکی",
+  "childSexualAbuseOrExploitation": "بچو جنسی استحصال یا زیادتی",
+  "scamOrFraud": "اسکام یا دھوکہ دہی",
+  "pretendingToBeSomeoneElse": "باقے اَکھ انسان آسنُک ناٹک کرُن",
+  "communityGuidelines": "کمیونٹی گائیڈ لائنز",
+  "childSafetyStandards": "بچو حفظان صحت معیار"
 }

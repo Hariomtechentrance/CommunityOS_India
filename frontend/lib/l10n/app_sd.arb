@@ -492,6 +492,7 @@
   "signInToPostYourOwn": "پنهنجون ريلز پوسٽ ڪرڻ لاءِ سائن ان ڪريو.",
   "noReelsYetBeTheFirst": "اڃا تائين ڪا ريل ناهي - پهرين ريل پوسٽ ڪندڙ بڻيو!",
   "logIn": "لاگ ان ڪريو",
+  "shop": "دڪان: {title}",
   "deleteThisReel": "ڇا توهان هيءَ ريل ڊليٽ ڪرڻ چاهيو ٿا؟",
   "thanksForLettingUsKnowWe": "اسان کي ٻڌائڻ جي مهرباني. اسان هن جو جائزو وٺنداسين.",
   "spam": "اسپام",
@@ -701,5 +702,16 @@
   "useThisIfYouLostYour": "جيڪڏهن توهان جو فون گم ٿي ويو آهي يا توهان سوچيو ٿا ته ڪنهن ٻئي سائن ان ڪيو آهي ته اهو استعمال ڪريو",
   "logOutOfAllDevices2": "سڀني ڊوائيسز مان لاگ آئوٽ ڪريو؟",
   "youWillBeSignedOutEverywhere": "ھن فون سميت توھان کي ھر جاءِ تان سائن آئوٽ ڪيو ويندو. Google يا پنھنجي فون نمبر سان ٻہ ڀيرا سائن ان ڪريو.",
-  "logOutEverywhere": "ھر جاءِ تان لاگ آئوٽ ڪريو"
+  "logOutEverywhere": "ھر جاءِ تان لاگ آئوٽ ڪريو",
+  "byContinuingYouConfirmYouAre": "جاري رکڻ سان، توهان تصديق ڪريو ٿا ته توهان جي عمر 18 يا ان کان وڌيڪ آهي ۽ اسان جي سروس جي شرطن ۽ پرائيويسي پاليسي سان متفق آهيو.",
+  "termsOfService": "سروس جون شرطون",
+  "privacyPolicy": "پرائيويسي پاليسي",
+  "deletePost": "پوسٽ ڊليٽ ڪريو",
+  "hateSpeech": "نفرت وارو تقرير",
+  "violenceOrThreats": "تشدد يا ڌمڪيون",
+  "childSexualAbuseOrExploitation": "ٻارن جو جنسي استحصال يا زيادتي",
+  "scamOrFraud": "اسڪيم يا فراڊ",
+  "pretendingToBeSomeoneElse": "ڪو ٻيو ماڻهو هجڻ جو ناٽڪ ڪرڻ",
+  "communityGuidelines": "ڪميونٽي جون هدايتون",
+  "childSafetyStandards": "ٻارن جي حفاظت جا معيار"
 }

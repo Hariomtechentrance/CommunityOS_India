@@ -2349,19 +2349,53 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'सभी डिवाइस से लॉग आउट करें';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'यदि आपका फोन खो गया है या आपको लगता है कि किसी और ने साइन इन किया है तो इसका उपयोग करें';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'सभी डिवाइस से लॉग आउट करें?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'आपको इस फोन सहित हर जगह से साइन आउट कर दिया जाएगा। Google या अपने फोन नंबर से दोबारा साइन इन करें।';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'हर जगह से लॉग आउट करें';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'जारी रखकर, आप पुष्टि करते हैं कि आपकी आयु 18 वर्ष या उससे अधिक है और आप हमारी सेवा की शर्तों और गोपनीयता नीति से सहमत हैं।';
+
+  @override
+  String get termsOfService => 'सेवा की शर्तें';
+
+  @override
+  String get privacyPolicy => 'गोपनीयता नीति';
+
+  @override
+  String get deletePost => 'पोस्ट हटाएं';
+
+  @override
+  String get hateSpeech => 'घृणास्पद भाषण';
+
+  @override
+  String get violenceOrThreats => 'हिंसा या धमकियाँ';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'बाल यौन शोषण या उत्पीड़न';
+
+  @override
+  String get scamOrFraud => 'स्कैम या धोखाधड़ी';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'दूसरा व्यक्ति होने का नाटक करना';
+
+  @override
+  String get communityGuidelines => 'कम्युनिटी दिशानिर्देश';
+
+  @override
+  String get childSafetyStandards => 'बाल सुरक्षा मानक';
 }

@@ -345,7 +345,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get sponsored => 'ಪ್ರಾಯೋಜಿತ';
 
   @override
-  String get learnMore => 'Learn more';
+  String get learnMore => 'ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ';
 
   @override
   String get askTheCommunity => 'ಸಮುದಾಯವನ್ನು ಕೇಳಿ';
@@ -1015,7 +1015,7 @@ class AppLocalizationsKn extends AppLocalizations {
   String get whatKindOfEmergency => 'ಯಾವ ರೀತಿಯ ತುರ್ತು ಪರಿಸ್ಥಿತಿ?';
 
   @override
-  String get detailsOptional => 'Details (optional)';
+  String get detailsOptional => 'ವಿವರಗಳು (ಐಚ್ಛಿಕ)';
 
   @override
   String get whereExactlyWhatHappenedWhatHelp =>
@@ -2358,19 +2358,54 @@ class AppLocalizationsKn extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಿ';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'ನಿಮ್ಮ ಫೋನ್ ಕಳೆದುಹೋಗಿದ್ದರೆ ಅಥವಾ ಬೇರೆ ಯಾರಾದರೂ ಸೈನ್ ಇನ್ ಮಾಡಿದ್ದಾರೆ ಎಂದು ನೀವು ಭಾವಿಸಿದರೆ ಇದನ್ನು ಬಳಸಿ';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'ಎಲ್ಲಾ ಸಾಧನಗಳಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಬೇಕೆ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ಈ ಫೋನ್ ಸೇರಿದಂತೆ ಎಲ್ಲೆಡೆಯಿಂದ ನಿಮ್ಮನ್ನು ಸೈನ್ ಔಟ್ ಮಾಡಲಾಗುತ್ತದೆ. Google ಅಥವಾ ನಿಮ್ಮ ಫೋನ್ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ಎಲ್ಲೆಡೆಯಿಂದ ಲಾಗ್ ಔಟ್ ಮಾಡಿ';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'ಮುಂದುವರಿಯುವ ಮೂಲಕ, ನಿಮಗೆ 18 ಅಥವಾ ಹೆಚ್ಚಿನ ವಯಸ್ಸಾಗಿದೆ ಎಂದು ನೀವು ಖಚಿತಪಡಿಸುತ್ತೀರಿ ಮತ್ತು ನಮ್ಮ ಸೇವಾ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ಸಮ್ಮತಿಸುತ್ತೀರಿ.';
+
+  @override
+  String get termsOfService => 'ಸೇವಾ ನಿಯಮಗಳು';
+
+  @override
+  String get privacyPolicy => 'ಗೌಪ್ಯತಾ ನೀತಿ';
+
+  @override
+  String get deletePost => 'ಪೋಸ್ಟ್ ಅಳಿಸಿ';
+
+  @override
+  String get hateSpeech => 'ದ್ವೇಷಪೂರಿತ ಭಾಷಣ';
+
+  @override
+  String get violenceOrThreats => 'ಹಿಂಸೆ ಅಥವಾ ಬೆದರಿಕೆಗಳು';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'ಮಕ್ಕಳ ಲೈಂಗಿಕ ಕಿರುಕುಳ ಅಥವಾ ಶೋಷಣೆ';
+
+  @override
+  String get scamOrFraud => 'ವಂಚನೆ ಅಥವಾ ಹಗರಣ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'ಬೇರೆ ವ್ಯಕ್ತಿಯಂತೆ ನಟಿಸುವುದು';
+
+  @override
+  String get communityGuidelines => 'ಸಮುದಾಯ ಮಾರ್ಗಸೂಚಿಗಳು';
+
+  @override
+  String get childSafetyStandards => 'ಮಕ್ಕಳ ಸುರಕ್ಷತಾ ಮಾನದಂಡಗಳು';
 }

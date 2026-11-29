@@ -1018,16 +1018,16 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get whereExactlyWhatHappenedWhatHelp =>
-      'Where exactly, what happened, what help is needed';
+      'ᱡᱟᱭᱜᱟ ᱨᱮᱱᱟᱜ ᱴᱷᱤᱠ ᱴᱷᱟᱠ ᱡᱟᱭᱜᱟ, ᱪᱮᱫ ᱦᱩᱭ ᱟᱠᱟᱱᱟ, ᱪᱮᱫ ᱜᱚᱲᱚ ᱞᱟᱹᱜᱤᱫ ᱠᱟᱱᱟ';
 
   @override
   String get noAreaSet => 'ᱡᱟᱦᱟᱸ ᱮᱨᱤᱭᱟ ᱦᱚᱸ ᱵᱟᱝ ᱥᱮᱴ ᱟᱠᱟᱱᱟ';
 
   @override
-  String get useCurrentLocation => 'Use current location';
+  String get useCurrentLocation => 'ᱱᱤᱛᱚᱜᱟᱜ ᱴᱷᱟᱶ ᱵᱮᱵᱷᱟᱨ ᱢᱮ';
 
   @override
-  String get sendEmergencyAlert => 'SEND EMERGENCY ALERT';
+  String get sendEmergencyAlert => 'ᱡᱚᱨᱩᱨᱤᱭᱟᱛ ᱟᱞᱟᱨᱴ ᱠᱩᱞ ᱢᱮ';
 
   @override
   String get eventsAroundYou => 'ᱟᱢ ᱥᱩᱨ ᱨᱮᱱᱟᱜ ᱜᱷᱚᱴᱚᱱ ᱠᱚ';
@@ -1037,7 +1037,8 @@ class AppLocalizationsSat extends AppLocalizations {
       'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
 
   @override
-  String get noEventsNearbyRightNow => 'No events nearby right now.';
+  String get noEventsNearbyRightNow =>
+      'ᱱᱤᱛᱚᱜ ᱫᱚ ᱥᱩᱨ ᱨᱮ ᱚᱠᱟ ᱤᱵᱷᱮᱱᱴ ᱦᱚᱸ ᱵᱟᱱᱩᱜᱼᱟ᱾';
 
   @override
   String get nearbyBusinessesOnMap => 'ᱢᱮᱯ ᱨᱮ ᱥᱩᱨ ᱨᱮᱱᱟᱜ ᱵᱤᱡᱽᱱᱮᱥᱠᱚ';
@@ -1730,11 +1731,11 @@ class AppLocalizationsSat extends AppLocalizations {
   String get textSize => 'ᱚᱞ ᱟᱱᱟᱜ ᱢᱟᱨᱟᱝ';
 
   @override
-  String get hideLikeCountsOnMyPosts => 'Hide like counts on my posts';
+  String get hideLikeCountsOnMyPosts => 'ᱤᱧᱟᱜ ᱯᱳᱥᱴ ᱨᱮ ᱞᱟᱭᱤᱠ ᱮᱞᱠᱷᱟ ᱠᱚ ᱩᱠᱩᱭ ᱢᱮ';
 
   @override
   String get othersSeeLikedByAFew =>
-      'Others see \"liked by a few people\" instead of a number. You can still see the real count yourself.';
+      'ᱮᱴᱟᱜ ᱠᱚᱫᱚ ᱮᱞ ᱵᱚᱫᱚᱞᱛᱮ \"some ᱦᱚᱲ ᱠᱚ ᱠᱩᱥᱤᱣᱟᱫᱟ\" ᱠᱚ ᱧᱮᱞᱟ᱾ ᱟᱢ ᱫᱚ ᱟᱡ ᱛᱮᱜᱮ ᱟᱥᱚᱞ ᱮᱞ ᱫᱚᱢ ᱧᱮᱞ ᱫᱟᱲᱮᱭᱟᱜᱼᱟ᱾';
 
   @override
   String get niikatCoins => 'Niikat ᱠᱚᱭᱤᱱᱥ';
@@ -1754,7 +1755,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get permanentlyRemovesYourProfilePostsAnd =>
-      'Permanently removes your profile, posts, and data';
+      'ᱟᱢᱟᱜ ᱯᱨᱚᱯᱷᱟᱭᱤᱞ, ᱯᱳᱥᱴ ᱟᱨ ᱰᱮᱴᱟ ᱠᱚ ᱡᱤᱭᱚᱱ ᱵᱷᱚᱨ ᱞᱟᱹᱜᱤᱫ ᱚᱪᱚᱜ ᱮᱫᱟ';
 
   @override
   String get deleteYourAccount => 'ᱟᱢᱟᱜ ᱮᱠᱟᱭᱩᱱᱴ ᱢᱮᱫ ᱜᱮᱫ ᱥᱟᱱᱟᱭᱮᱫ ᱢᱮᱭᱟ?';
@@ -1770,7 +1771,7 @@ class AppLocalizationsSat extends AppLocalizations {
   String get deleteForever => 'ᱡᱟᱣᱜᱮ ᱞᱟᱹᱜᱤᱫ ᱢᱮᱚᱴ ᱢᱮ';
 
   @override
-  String get createASociety => 'Create a society';
+  String get createASociety => 'ᱢᱤᱫᱴᱟᱹᱝ ᱥᱟᱶᱛᱟ ᱵᱮᱱᱟᱣ ᱢᱮ';
 
   @override
   String get youWillBecomeThisSocietyS =>
@@ -2352,19 +2353,53 @@ class AppLocalizationsSat extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'ᱡᱩᱫᱤ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱵᱟᱹᱲᱤᱡ ᱮᱱᱟ ᱥᱮ ᱟᱢ ᱢᱚᱱᱮᱭᱟ ᱮᱴᱟᱜ ᱦᱚᱲ ᱮ ᱵᱚᱦᱚᱜ ᱟᱠᱟᱱᱟ';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱥᱟᱶᱛᱮ ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱜᱮ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱦᱩᱭᱩᱜᱼᱟ᱾ Google ᱥᱮ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ ᱛᱮ ᱫᱚᱲᱦᱟ ᱞᱚᱜᱤᱱ ᱢᱮ᱾';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+
+  @override
+  String get termsOfService => 'ᱥᱮᱵᱟ ᱨᱮᱱᱟᱜ ᱥᱚᱨᱛᱠᱚ';
+
+  @override
+  String get privacyPolicy => 'ᱜᱳᱯᱚᱱᱤᱭᱚᱛᱟ ᱱᱤᱛᱤ';
+
+  @override
+  String get deletePost => 'ᱯᱳᱥᱴ ᱢᱮᱴᱟᱣ ᱢᱮ';
+
+  @override
+  String get hateSpeech => 'ᱠᱮᱠᱮ ᱨᱚᱲ';
+
+  @override
+  String get violenceOrThreats => 'ᱦᱤᱸᱥᱟ ᱥᱮ ᱫᱷᱚᱢᱠᱤ';
+
+  @override
+  String get childSexualAbuseOrExploitation => 'ᱜᱤᱫᱽᱨᱟᱹ ᱡᱤᱱᱤᱥᱤ ᱵᱮᱵᱷᱟᱨ ᱥᱮ ᱥᱚᱥᱚᱱ';
+
+  @override
+  String get scamOrFraud => 'ᱠᱷᱮᱞᱚᱸᱰ ᱥᱮ ᱪᱷᱚᱞᱚᱱᱟ';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'E. ᱮᱴᱟᱜ ᱦᱚᱲ ᱞᱮᱠᱟ ᱩᱫᱩᱜ';
+
+  @override
+  String get communityGuidelines => 'ᱥᱟᱶᱛᱟ ᱰᱟᱦᱟᱨ ᱩᱫᱩᱜ';
+
+  @override
+  String get childSafetyStandards => 'ᱜᱤᱫᱽᱨᱟᱹ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱢᱟᱱ';
 }

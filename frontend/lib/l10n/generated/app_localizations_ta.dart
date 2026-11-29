@@ -338,7 +338,7 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get completePayment => 'Complete payment';
+  String get completePayment => 'பணம் செலுத்துதலை முடிக்கவும்';
 
   @override
   String get sponsored => 'விளம்பரம்';
@@ -2371,19 +2371,54 @@ class AppLocalizationsTa extends AppLocalizations {
   }
 
   @override
-  String get logOutOfAllDevices => 'Log out of all devices';
+  String get logOutOfAllDevices => 'அனைத்து சாதனங்களிலிருந்தும் வெளியேறு';
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'உங்கள் தொலைபேசி தொலைந்துவிட்டாலோ அல்லது வேறு யாராவது உள்நுழைந்துவிட்டதாக நினைத்தாலோ இதைப் பயன்படுத்தவும்';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'அனைத்து சாதனங்களிலிருந்தும் வெளியேறவா?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'இந்தத் தொலைபேசி உட்பட எல்லா இடங்களிலிருந்தும் நீங்கள் வெளியேற்றப்படுவீர்கள். Google அல்லது உங்கள் தொலைபேசி எண் மூலம் மீண்டும் உள்நுழையவும்.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'எல்லா இடங்களிலிருந்தும் வெளியேறு';
+
+  @override
+  String get byContinuingYouConfirmYouAre =>
+      'தொடர்வதன் மூலம், உங்களுக்கு 18 வயது அல்லது அதற்கு மேற்பட்ட வயது என்பதை உறுதிப்படுத்துகிறீர்கள் மற்றும் எங்களது சேவை விதிமுறைகள் மற்றும் தனியுரிமைக் கொள்கையை ஏற்கிறீர்கள்.';
+
+  @override
+  String get termsOfService => 'சேவை விதிமுறைகள்';
+
+  @override
+  String get privacyPolicy => 'தனியுரிமைக் கொள்கை';
+
+  @override
+  String get deletePost => 'இடுகையை நீக்கு';
+
+  @override
+  String get hateSpeech => 'வெறுப்புப் பேச்சு';
+
+  @override
+  String get violenceOrThreats => 'வன்முறை அல்லது அச்சுறுத்தல்கள்';
+
+  @override
+  String get childSexualAbuseOrExploitation =>
+      'குழந்தைகள் பாலியல் துஷ்பிரயோகம் அல்லது சுரண்டல்';
+
+  @override
+  String get scamOrFraud => 'மோடி அல்லது மோசடி';
+
+  @override
+  String get pretendingToBeSomeoneElse => 'வேறு யாரோ போல் நடிப்பது';
+
+  @override
+  String get communityGuidelines => 'சமூக வழிகாட்டுதல்கள்';
+
+  @override
+  String get childSafetyStandards => 'குழந்தை பாதுகாப்பு தரநிலைகள்';
 }

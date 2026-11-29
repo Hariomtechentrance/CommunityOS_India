@@ -702,5 +702,16 @@
   "useThisIfYouLostYour": "तुमचो फोन हरवलो जाल्यार वा कोणतरी हेर कुणगाणें साइन इन केला अशें दिसल्यार हाचो वापर करा",
   "logOutOfAllDevices2": "सगळ्या डिव्हाइसांवरून लॉग आउट करप?",
   "youWillBeSignedOutEverywhere": "ह्या फोनसह सगलेकडे तुमका साइन आउट करतले. Google वा तुमच्या फोन नंबरान परतून साइन इन करा.",
-  "logOutEverywhere": "सगलेकडे लॉग आउट करा"
+  "logOutEverywhere": "सगलेकडे लॉग आउट करा",
+  "byContinuingYouConfirmYouAre": "फुडे वचून, तुमची पिणाय १८ वर्सा वा ताचू वयर आसा आनी तुमची आमचे सेवेचे शर्ती आनी प्राइवेसी पॉलिसी मान्य आसा, अशें तुमी स्पश्ट करता.",
+  "termsOfService": "सेवेच्यो शर्ती",
+  "privacyPolicy": "प्राइवेसी पॉलिसी",
+  "deletePost": "पोस्ट काडून उडोवची",
+  "hateSpeech": "द्वेषात्मक भाषण",
+  "violenceOrThreats": "हिंसा वा धमकयो",
+  "childSexualAbuseOrExploitation": "भुरग्यांचे लैंगिक शोषण वा पिळवणूक",
+  "scamOrFraud": "फसवणूक वा स्कॅम",
+  "pretendingToBeSomeoneElse": "कुणीतरी हेर आसपाचो आवोव",
+  "communityGuidelines": "कम्युनिटी मार्गदर्शक तत्त्वा",
+  "childSafetyStandards": "भुरगी सुरक्षा मापदंड"
 }
