@@ -16,5 +16,8 @@ if [ ! -f android/key.properties ]; then
   exit 1
 fi
 
-echo "Building release AAB with API_BASE_URL=$API_BASE_URL"
-flutter build appbundle --release --dart-define="API_BASE_URL=$API_BASE_URL"
+# Shown in Settings -> App version.
+APP_VERSION="$(grep -E '^version:' pubspec.yaml | sed -E 's/version:[[:space:]]*([^+]+).*/\1/')"
+
+echo "Building release AAB $APP_VERSION with API_BASE_URL=$API_BASE_URL"
+flutter build appbundle --release --dart-define="API_BASE_URL=$API_BASE_URL" --dart-define="APP_VERSION=$APP_VERSION"

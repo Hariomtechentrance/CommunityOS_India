@@ -220,7 +220,8 @@ class SettingsScreen extends ConsumerWidget {
             ListTile(
               leading: Icon(Icons.info_outline),
               title: Text(context.l10n.appVersion),
-              subtitle: Text('1.0.0'),
+              // Filled in by scripts/build_release.sh from pubspec.yaml.
+              subtitle: Text(const String.fromEnvironment('APP_VERSION', defaultValue: 'dev')), // l10n-ignore
             ),
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.red),
