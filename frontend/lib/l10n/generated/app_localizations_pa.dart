@@ -2348,14 +2348,14 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get useThisIfYouLostYour =>
-      'Use this if you lost your phone or think someone else is signed in';
+      'ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਫੋਨ ਗੁਆ ਦਿੱਤਾ ਹੈ ਜਾਂ ਲੱਗਦਾ ਹੈ ਕਿ ਕੋਈ ਹੋਰ ਸਾਈਨ ਇਨ ਹੈ ਤਾਂ ਇਸਦੀ ਵਰਤੋਂ ਕਰੋ';
 
   @override
   String get logOutOfAllDevices2 => 'ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰਨਾ ਹੈ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
-      'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
+      'ਤੁਹਾਨੂੰ ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਸਾਈਨ ਆਉਟ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ, ਇਸ ਫੋਨ ਸਮੇਤ। Google ਜਾਂ ਆਪਣੇ ਫੋਨ ਨੰਬਰ ਨਾਲ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।';
 
   @override
   String get logOutEverywhere => 'ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ';
@@ -2393,4 +2393,27 @@ class AppLocalizationsPa extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'ਬਾਲ ਸੁਰੱਖਿਆ ਮਿਆਰ';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਪਾ ਰਿਹਾ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT ਜਵਾਬ ਦੇਣ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੈ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get cancelled => 'ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ।';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'Your session has ended. Please sign in again.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਮਿੰਟ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'ਸਾਡੀ ਤਰਫ਼ੋਂ ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।';
 }

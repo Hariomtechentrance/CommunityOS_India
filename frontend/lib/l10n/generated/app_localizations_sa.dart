@@ -2405,4 +2405,27 @@ class AppLocalizationsSa extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'बालसुरक्षाप्रमाणानि';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT इत्यनेन सह संयोजनं कर्तुं न शक्यते। स्वस्य इण्टरनेट्सम्पर्कं परीक्षित्वा पुनः प्रयतस्व।';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT उत्तरं दातुं बहु समयं गृह्णाति। कृपया किञ्चित्कालानन्तरं पुनः प्रयतस्व।';
+
+  @override
+  String get cancelled => 'निरस्तम्।';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'भवतः सत्रं समाप्तम्। कृपया पुनः साइन इन् कुर्वन्तु।';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'अतिप्रयासाः कृताः। कृपया निमेषैकं प्रतीक्ष्य पुनः प्रयतस्व।';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'अस्माकं पक्षात् किञ्चित् त्रुटितम्। कृपया किञ्चित्कालानन्तरं पुनः प्रयतस्व।';
 }

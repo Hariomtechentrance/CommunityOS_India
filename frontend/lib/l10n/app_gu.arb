@@ -712,5 +712,9 @@
   "scamOrFraud": "સ્કેમ અથવા ફ્રોડ",
   "pretendingToBeSomeoneElse": "બીજી વ્યક્તિ હોવાનો ડોળ કરવો",
   "communityGuidelines": "કોમ્યુનિટી માર્ગદર્શિકા",
-  "childSafetyStandards": "બાળ સુરક્ષા ધોરણો"
+  "childSafetyStandards": "બાળ સુરક્ષા ધોરણો",
+  "cancelled": "રદ્દ કરવામાં આવ્યું.",
+  "yourSessionHasEndedPleaseSign": "તમારું સત્ર સમાપ્ત થઈ ગયું છે. કૃપા કરીને ફરી સાઇન ઇન કરો.",
+  "tooManyAttemptsPleaseWaitA2": "ઘણા બધા પ્રયાસો થયા છે. કૃપા કરીને એક મિનિટ રાહ જુઓ અને ફરી પ્રયાસ કરો.",
+  "somethingWentWrongOnOurSide": "અમારી તરફથી કંઈક ખોટું થયું છે. કૃપા કરીને થોડીવાર પછી ફરી પ્રયાસ કરો."
 }

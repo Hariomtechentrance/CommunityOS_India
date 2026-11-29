@@ -82,6 +82,7 @@
   "pillarJobsFeature2": "ᱞᱚᱠᱟᱞ ᱵᱟᱦᱟᱞ",
   "pillarJobsFeature3": "ᱠᱷᱟᱹᱛᱤᱨ ᱛᱮ ᱛᱮᱞᱟ",
   "somethingWentWrong": "ᱚᱠᱟ ᱠᱚᱨᱮ ᱵᱷᱩᱜᱟᱹᱜ ᱮᱱᱟ",
+  "ourAiDetectorThinksThisText": "ᱚᱠᱟ ᱟᱞᱟᱜ AI ᱰᱤᱴᱮᱠᱴᱚᱨ ᱱᱚᱣᱟ ᱚᱞ AI ᱛᱮ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱱᱟ ᱢᱮᱱᱛᱮᱭ ᱢᱚᱱᱮᱭᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱟᱴᱳᱢᱮᱴᱮᱰ ᱟᱱᱫᱟᱡᱟ ᱠᱟᱱᱟ, ᱥᱟᱹᱨᱤ ᱠᱟᱛᱷᱟ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ᱾",
   "possiblyAiWritten2": "ᱢᱟᱱᱟᱣ ᱵᱟᱛᱟᱣ ᱢᱮᱱᱟᱜ-ᱟ AI ᱛᱮ ᱚᱞ",
   "speakToType": "ᱨᱚᱲ ᱠᱟᱛᱮ ᱚᱞ ᱢᱮ",
   "speechRecognitionUnavailable": "ᱥᱯᱤᱪ ᱨᱮᱠᱚᱜᱽᱱᱤᱥᱚᱱ ᱵᱟᱱᱩᱜ-ᱟ",
@@ -696,6 +697,7 @@
   "logOutOfAllDevices2": "ᱥᱟᱱᱟᱢ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ?",
   "youWillBeSignedOutEverywhere": "ᱱᱚᱣᱟ ᱯᱷᱚᱱ ᱥᱟᱶᱛᱮ ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱜᱮ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱦᱩᱭᱩᱜᱼᱟ᱾ Google ᱥᱮ ᱟᱢᱟᱜ ᱯᱷᱚᱱ ᱱᱚᱢᱵᱚᱨ ᱛᱮ ᱫᱚᱲᱦᱟ ᱞᱚᱜᱤᱱ ᱢᱮ᱾",
   "logOutEverywhere": "ᱡᱚᱛᱚ ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱞᱚᱜᱽ ᱟᱣᱩᱴ ᱢᱮ",
+  "byContinuingYouConfirmYouAre": "ᱢᱟᱲᱟᱝ ᱥᱮᱫ ᱪᱟᱞᱟᱜ ᱠᱟᱛᱮ, ᱟᱢ ᱱᱚᱶᱟ ᱮᱢ ᱥᱟᱹᱵᱩᱫᱮᱫᱟ ᱡᱮ ᱟᱢᱟᱜ ᱵᱚᱭᱚᱥ ᱑᱘ ᱥᱮ ᱚᱱᱟ ᱠᱷᱚᱱ ᱰᱷᱮᱨ ᱜᱮᱭᱟ ᱟᱨ ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱤᱥ ᱨᱮᱱᱟᱜ ᱱᱤᱭᱚᱢ ᱟᱨ ᱯᱨᱟᱭᱵᱷᱮᱥᱤ ᱯᱚᱞᱤᱥᱤ ᱥᱟᱶ ᱮᱢ ᱳᱯᱷᱚᱢ ᱟᱠᱟᱫᱟ ᱾",
   "termsOfService": "ᱥᱮᱵᱟ ᱨᱮᱱᱟᱜ ᱥᱚᱨᱛᱠᱚ",
   "privacyPolicy": "ᱜᱳᱯᱚᱱᱤᱭᱚᱛᱟ ᱱᱤᱛᱤ",
   "deletePost": "ᱯᱳᱥᱴ ᱢᱮᱴᱟᱣ ᱢᱮ",
@@ -705,5 +707,6 @@
   "scamOrFraud": "ᱠᱷᱮᱞᱚᱸᱰ ᱥᱮ ᱪᱷᱚᱞᱚᱱᱟ",
   "pretendingToBeSomeoneElse": "E. ᱮᱴᱟᱜ ᱦᱚᱲ ᱞᱮᱠᱟ ᱩᱫᱩᱜ",
   "communityGuidelines": "ᱥᱟᱶᱛᱟ ᱰᱟᱦᱟᱨ ᱩᱫᱩᱜ",
-  "childSafetyStandards": "ᱜᱤᱫᱽᱨᱟᱹ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱢᱟᱱ"
+  "childSafetyStandards": "ᱜᱤᱫᱽᱨᱟᱹ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱢᱟᱱ",
+  "canTConnectToNikatCheck": "NIKAT ᱥᱟᱶ ᱵᱟᱝ ᱡᱚᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ ᱾ ᱟᱢᱟᱜ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱠᱚᱱᱮᱠᱥᱚᱱ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱫᱚᱲᱦᱟ ᱠᱩᱨᱩᱢᱩᱴᱷᱤ ᱢᱮ ᱾"
 }

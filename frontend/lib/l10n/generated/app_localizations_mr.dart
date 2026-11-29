@@ -2404,4 +2404,27 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'बाल सुरक्षा मानके';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT शी कनेक्ट होत नाही. तुमचे इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT प्रतिसाद देण्यास खूप वेळ घेत आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.';
+
+  @override
+  String get cancelled => 'रद्द केले.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'तुमचे सत्र संपले आहे. कृपया पुन्हा साइन इन करा.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'खूप प्रयत्न झाले आहेत. कृपया एक मिनिट प्रतीक्षा करा आणि पुन्हा प्रयत्न करा.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'आमच्या बाजूने काहीतरी चूक झाली आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.';
 }

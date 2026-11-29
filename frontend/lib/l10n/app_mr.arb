@@ -716,5 +716,11 @@
   "scamOrFraud": "फसवणूक किंवा घोटाळा",
   "pretendingToBeSomeoneElse": "दुसरी व्यक्ती असल्याचा आव आणणे",
   "communityGuidelines": "कम्युनिटी मार्गदर्शक तत्त्वे",
-  "childSafetyStandards": "बाल सुरक्षा मानके"
+  "childSafetyStandards": "बाल सुरक्षा मानके",
+  "canTConnectToNikatCheck": "NIKAT शी कनेक्ट होत नाही. तुमचे इंटरनेट कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.",
+  "nikatIsTakingTooLongTo": "NIKAT प्रतिसाद देण्यास खूप वेळ घेत आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.",
+  "cancelled": "रद्द केले.",
+  "yourSessionHasEndedPleaseSign": "तुमचे सत्र संपले आहे. कृपया पुन्हा साइन इन करा.",
+  "tooManyAttemptsPleaseWaitA2": "खूप प्रयत्न झाले आहेत. कृपया एक मिनिट प्रतीक्षा करा आणि पुन्हा प्रयत्न करा.",
+  "somethingWentWrongOnOurSide": "आमच्या बाजूने काहीतरी चूक झाली आहे. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा."
 }

@@ -2398,4 +2398,27 @@ class AppLocalizationsBrx extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'साला रैखाथि मान';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT जजों जारैनो हायाखै। नोंनि इन्भारनेट कन्डेक्सनसुनो नायनानै आरोबाव थाइना नाय।';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT आ फिननाय होनायाव जोबोद गोबाव लागासिनो दं। अननानै सेकनसे उनाव आरोबाव थाइना नाय।';
+
+  @override
+  String get cancelled => 'बातुल खालामबाय।';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'नोंनि सेसनआ जोबबाय। अननानै आरोबाव साइन इन खालाम।';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'गोबाव नाजानाय जाबाय। अननानै सेकेन्डसे थानानै आरोबाव नाजा।';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'जोंनि फार्सिफ्राय माबा मोनसे गोरोन्थि जादों। अननानै सेकनसे उनाव आरोबाव नाजा।';
 }

@@ -2390,4 +2390,27 @@ class AppLocalizationsMai extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'बाल सुरक्षा मानक';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT सँ कनेक्ट नै भऽ रहल अछि। अपन इन्टरनेट कनेक्सन जाँच करू आ फेर सँ कोशिश करू।';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT जवाब देबय में बहुत समय ले रहल अछि। कृपया किछु देर में फेर सँ कोशिश करू।';
+
+  @override
+  String get cancelled => 'रद्द कएल गेल।';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'अहाँक सत्र समाप्त भऽ गेल अछि। कृपया फेर सँ साइन इन करू।';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'बहुत बेसी प्रयास भऽ गेल अछि। कृपया एक मिनेट प्रतीक्षा करू आ फेर सँ कोशिश करू।';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'हमर तरफसँ किछु गड़बड़ भऽ गेल अछि। कृपया किछु देर में फेर सँ कोशिश करू।';
 }

@@ -713,5 +713,11 @@
   "scamOrFraud": "మోసం లేదా స్కామ్",
   "pretendingToBeSomeoneElse": "వేరే వ్యక్తిగా నటించడం",
   "communityGuidelines": "కమ్యూనిటీ మార్గదర్శకాలు",
-  "childSafetyStandards": "బాలల భద్రతా ప్రమాణాలు"
+  "childSafetyStandards": "బాలల భద్రతా ప్రమాణాలు",
+  "canTConnectToNikatCheck": "NIKAT కి కనెక్ట్ కాలేకపోతోంది. మీ ఇంటర్నెట్ కనెక్షన్‌ని చెక్ చేసి మళ్లీ ప్రయత్నించండి.",
+  "nikatIsTakingTooLongTo": "NIKAT స్పందించడానికి చాలా సమయం పడుతోంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+  "cancelled": "రద్దు చేయబడింది.",
+  "yourSessionHasEndedPleaseSign": "మీ సెషన్ ముగిసింది. దయచేసి మళ్లీ సైన్ ఇన్ చేయండి.",
+  "tooManyAttemptsPleaseWaitA2": "చాలా సార్లు ప్రయత్నించారు. దయచేసి ఒక నిమిషం వేచి ఉండి మళ్లీ ప్రయత్నించండి.",
+  "somethingWentWrongOnOurSide": "మా వైపు నుండి ఏదో పొరపాటు జరిగింది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి."
 }

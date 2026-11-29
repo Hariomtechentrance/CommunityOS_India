@@ -4459,6 +4459,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Child Safety Standards'**
   String get childSafetyStandards;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t connect to NIKAT. Check your internet connection and try again.'**
+  String get canTConnectToNikatCheck;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'NIKAT is taking too long to respond. Please try again in a moment.'**
+  String get nikatIsTakingTooLongTo;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled.'**
+  String get cancelled;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Please sign in again.'**
+  String get yourSessionHasEndedPleaseSign;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please wait a minute and try again.'**
+  String get tooManyAttemptsPleaseWaitA2;
+
+  /// UI text in lib/core/api_client.dart
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong on our side. Please try again in a moment.'**
+  String get somethingWentWrongOnOurSide;
 }
 
 class _AppLocalizationsDelegate

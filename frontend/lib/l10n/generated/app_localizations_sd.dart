@@ -2391,4 +2391,27 @@ class AppLocalizationsSd extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'ٻارن جي حفاظت جا معيار';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT سان ڪنيڪٽ نٿو ٿئي سگهي. پنهنجو انٽرنيٽ ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT جواب ڏيڻ ۾ تمام گهڻو وقت وٺي رهيو آهي. مهرباني ڪري ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.';
+
+  @override
+  String get cancelled => 'منسوخ ڪيو ويو.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'توهان جو سيشن ختم ٿي چڪو آهي. مهرباني ڪري ٻيهر سائن ان ڪريو.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'تمام گهڻيون ڪوششون ڪيون ويون آهن. مهرباني ڪري هڪ منٽ انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'اسان جي پاسي کان ڪجهه خرابي ٿي وئي آهي. مهرباني ڪري ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.';
 }

@@ -712,5 +712,11 @@
   "scamOrFraud": "প্ৰৱঞ্চনা বা স্কাম",
   "pretendingToBeSomeoneElse": "অন্য কোনোবা বুলি ভাও ধৰা",
   "communityGuidelines": "সম্প্ৰদায়ৰ নিৰ্দেশিকাসমূহ",
-  "childSafetyStandards": "শিশু সুৰক্ষা মানদণ্ড"
+  "childSafetyStandards": "শিশু সুৰক্ষা মানদণ্ড",
+  "canTConnectToNikatCheck": "NIKAT ৰ সৈতে সংযোগ কৰিব পৰা নাই। আপোনাৰ ইন্টাৰনেট সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।",
+  "nikatIsTakingTooLongTo": "NIKAT এ প্ৰতিক্ৰিয়া জনোৱাত বহুত সময় লৈছে। অনুগ্ৰহ কৰি অলপ সময়ৰ পিছত পুনৰ চেষ্টা কৰক।",
+  "cancelled": "বাতিল কৰা হ’ল।",
+  "yourSessionHasEndedPleaseSign": "আপোনাৰ ছেছন সমাপ্ত হৈছে। অনুগ্ৰহ কৰি পুনৰ ছাইন ইন কৰক।",
+  "tooManyAttemptsPleaseWaitA2": "অধিক বাৰ চেষ্টা কৰা হৈছে। অনুগ্ৰহ কৰি এব মিনিট অপেক্ষা কৰি পুনৰ চেষ্টা কৰক।",
+  "somethingWentWrongOnOurSide": "আমালৈ কিবা বিজুতি ঘটিছে। অনুগ্ৰহ কৰি অলপ সময়ৰ পিছত পুনৰ চেষ্টা কৰক।"
 }

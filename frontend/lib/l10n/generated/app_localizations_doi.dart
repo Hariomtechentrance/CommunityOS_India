@@ -2366,7 +2366,7 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get byContinuingYouConfirmYouAre =>
-      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+      'अग्गे वधदे होए, तुसीं एय कन्फर्म करदे ओ कि तुसीं १८बरां जां उसलोर दे ओ ते साढे सर्विस दे नियमें ते प्राइवेसी पालिसी कन्न सहमत ओ।';
 
   @override
   String get termsOfService => 'सेवा दी शर्तें';
@@ -2397,4 +2397,27 @@ class AppLocalizationsDoi extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'बाल सुरक्षा मानक';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT कन्न कनैक्टर नेईं होई सकदा। आपणा इंटरनेट कनेक्शन चेक करो ते दोबारा कोशिश करो।';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT जवाब दियने च बहुत बक्त लेई रेआ। कृपा करी थोड़े बक्त बाद दोबारा कोशिश करो।';
+
+  @override
+  String get cancelled => 'रद्द करी दित्ता।';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'तुंदा सत्र खत्म होई गेआ ऐ। कृपया दोबारा साइन इन करो।';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'बथिया कोशिशें होई गियां। कृपया इक मिनट इंतज़ार करो ते दोबारा कोशिश करो।';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'साढ़े पासे कुसै गलती होई गी। कृपया थोड़े बक्त बाद दोबारा कोशिश करो।';
 }

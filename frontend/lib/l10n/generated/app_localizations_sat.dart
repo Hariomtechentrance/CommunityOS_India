@@ -266,7 +266,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get ourAiDetectorThinksThisText =>
-      'Our AI detector thinks this text may be AI-generated. This is an automated guess, not a verified fact.';
+      'ᱚᱠᱟ ᱟᱞᱟᱜ AI ᱰᱤᱴᱮᱠᱴᱚᱨ ᱱᱚᱣᱟ ᱚᱞ AI ᱛᱮ ᱵᱮᱱᱟᱣ ᱟᱠᱟᱱᱟ ᱢᱮᱱᱛᱮᱭ ᱢᱚᱱᱮᱭᱟ᱾ ᱱᱚᱣᱟ ᱫᱚ ᱢᱤᱫᱴᱟᱹᱝ ᱟᱴᱳᱢᱮᱴᱮᱰ ᱟᱱᱫᱟᱡᱟ ᱠᱟᱱᱟ, ᱥᱟᱹᱨᱤ ᱠᱟᱛᱷᱟ ᱫᱚ ᱵᱟᱝ ᱠᱟᱱᱟ᱾';
 
   @override
   String get possiblyAiWritten2 => 'ᱢᱟᱱᱟᱣ ᱵᱟᱛᱟᱣ ᱢᱮᱱᱟᱜ-ᱟ AI ᱛᱮ ᱚᱞ';
@@ -2371,7 +2371,7 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get byContinuingYouConfirmYouAre =>
-      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+      'ᱢᱟᱲᱟᱝ ᱥᱮᱫ ᱪᱟᱞᱟᱜ ᱠᱟᱛᱮ, ᱟᱢ ᱱᱚᱶᱟ ᱮᱢ ᱥᱟᱹᱵᱩᱫᱮᱫᱟ ᱡᱮ ᱟᱢᱟᱜ ᱵᱚᱭᱚᱥ ᱑᱘ ᱥᱮ ᱚᱱᱟ ᱠᱷᱚᱱ ᱰᱷᱮᱨ ᱜᱮᱭᱟ ᱟᱨ ᱟᱞᱮᱭᱟᱜ ᱥᱚᱨᱵᱷᱤᱥ ᱨᱮᱱᱟᱜ ᱱᱤᱭᱚᱢ ᱟᱨ ᱯᱨᱟᱭᱵᱷᱮᱥᱤ ᱯᱚᱞᱤᱥᱤ ᱥᱟᱶ ᱮᱢ ᱳᱯᱷᱚᱢ ᱟᱠᱟᱫᱟ ᱾';
 
   @override
   String get termsOfService => 'ᱥᱮᱵᱟ ᱨᱮᱱᱟᱜ ᱥᱚᱨᱛᱠᱚ';
@@ -2402,4 +2402,27 @@ class AppLocalizationsSat extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'ᱜᱤᱫᱽᱨᱟᱹ ᱨᱩᱠᱷᱤᱭᱟᱹ ᱢᱟᱱ';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT ᱥᱟᱶ ᱵᱟᱝ ᱡᱚᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ ᱾ ᱟᱢᱟᱜ ᱤᱱᱴᱚᱨᱱᱮᱴ ᱠᱚᱱᱮᱠᱥᱚᱱ ᱧᱮᱞ ᱢᱮ ᱟᱨ ᱫᱚᱲᱦᱟ ᱠᱩᱨᱩᱢᱩᱴᱷᱤ ᱢᱮ ᱾';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT is taking too long to respond. Please try again in a moment.';
+
+  @override
+  String get cancelled => 'Cancelled.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'Your session has ended. Please sign in again.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'Too many attempts. Please wait a minute and try again.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'Something went wrong on our side. Please try again in a moment.';
 }

@@ -713,5 +713,11 @@
   "scamOrFraud": "वञ्चना वा कपटः",
   "pretendingToBeSomeoneElse": "अन्यः कोऽपि इति नाटकं कर्तुम्",
   "communityGuidelines": "सामुदायिकमार्गदर्शिका",
-  "childSafetyStandards": "बालसुरक्षाप्रमाणानि"
+  "childSafetyStandards": "बालसुरक्षाप्रमाणानि",
+  "canTConnectToNikatCheck": "NIKAT इत्यनेन सह संयोजनं कर्तुं न शक्यते। स्वस्य इण्टरनेट्सम्पर्कं परीक्षित्वा पुनः प्रयतस्व।",
+  "nikatIsTakingTooLongTo": "NIKAT उत्तरं दातुं बहु समयं गृह्णाति। कृपया किञ्चित्कालानन्तरं पुनः प्रयतस्व।",
+  "cancelled": "निरस्तम्।",
+  "yourSessionHasEndedPleaseSign": "भवतः सत्रं समाप्तम्। कृपया पुनः साइन इन् कुर्वन्तु।",
+  "tooManyAttemptsPleaseWaitA2": "अतिप्रयासाः कृताः। कृपया निमेषैकं प्रतीक्ष्य पुनः प्रयतस्व।",
+  "somethingWentWrongOnOurSide": "अस्माकं पक्षात् किञ्चित् त्रुटितम्। कृपया किञ्चित्कालानन्तरं पुनः प्रयतस्व।"
 }

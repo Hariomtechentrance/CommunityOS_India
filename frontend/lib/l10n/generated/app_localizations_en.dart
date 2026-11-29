@@ -2391,4 +2391,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'Child Safety Standards';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'Can\'t connect to NIKAT. Check your internet connection and try again.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT is taking too long to respond. Please try again in a moment.';
+
+  @override
+  String get cancelled => 'Cancelled.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'Your session has ended. Please sign in again.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'Too many attempts. Please wait a minute and try again.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'Something went wrong on our side. Please try again in a moment.';
 }

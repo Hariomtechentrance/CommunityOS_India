@@ -2395,4 +2395,27 @@ class AppLocalizationsKok extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'भुरगी सुरक्षा मापदंड';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT कडेन जोडप जावंक ना. आपलो इंटरनेट कनेक्शना तपासून परत यत्न करात.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT जाप दिवपाक खूप वेळ घेता. उपकार करून थोड्या वेळान परत यत्न करात.';
+
+  @override
+  String get cancelled => 'रद्द केला.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'तुमचें सत्र संपलां. उपकार करून परत साइन इन करात.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'खूप यत्न जाल्यात. उपकार करून एक मिनिट रेंगाळात आनी परत यत्न करात.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'आमच्या वटेन कांय तरी चूक जाल्या. उपकार करून थोड्या वेळान परत यत्न करात.';
 }

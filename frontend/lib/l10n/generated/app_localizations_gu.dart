@@ -2397,4 +2397,27 @@ class AppLocalizationsGu extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'બાળ સુરક્ષા ધોરણો';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'Can\'t connect to NIKAT. Check your internet connection and try again.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT is taking too long to respond. Please try again in a moment.';
+
+  @override
+  String get cancelled => 'રદ્દ કરવામાં આવ્યું.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'તમારું સત્ર સમાપ્ત થઈ ગયું છે. કૃપા કરીને ફરી સાઇન ઇન કરો.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'ઘણા બધા પ્રયાસો થયા છે. કૃપા કરીને એક મિનિટ રાહ જુઓ અને ફરી પ્રયાસ કરો.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'અમારી તરફથી કંઈક ખોટું થયું છે. કૃપા કરીને થોડીવાર પછી ફરી પ્રયાસ કરો.';
 }

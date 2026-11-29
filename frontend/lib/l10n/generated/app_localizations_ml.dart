@@ -2418,4 +2418,27 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'ബാലസുരക്ഷാ മാനദണ്ഡങ്ങൾ';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT-മായി ബന്ധപ്പെടാൻ കഴിയുന്നില്ല. നിങ്ങളുടെ ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT പ്രതികരിക്കാൻ കൂടുതൽ സമയമെടുക്കുന്നു. ദയവായി കുറച്ചു കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get cancelled => 'റദ്ദാക്കി.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'നിങ്ങളുടെ സെഷൻ അവസാനിച്ചു. ദയവായി വീണ്ടും സൈൻ ഇൻ ചെയ്യുക.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'നിരവധി തവണ ശ്രമിച്ചു. ദയവായി ഒരു മിനിറ്റ് കാത്തുനിന്ന് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'ഞങ്ങളുടെ ഭാഗത്തുനിന്ന് എന്തോ പ്രശ്നം സംഭവിച്ചു. ദയവായി കുറച്ചു കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.';
 }

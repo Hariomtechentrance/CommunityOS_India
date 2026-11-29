@@ -1028,7 +1028,7 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get weDonTHaveExactCoordinates =>
-      'We don\'t have exact coordinates for your area yet. Use \"Use my current location\" from your profile setup.';
+      'ꯑꯩꯈꯣꯌꯅꯥ ꯅꯪꯒꯤ ꯑꯥꯏꯀꯣꯟ ꯑꯗꯨꯒꯤ ꯀꯣꯑꯣꯔꯗꯤꯅꯦꯠꯁ ꯈꯪꯗ꯭ꯔꯤꯅꯤ꯫ ꯅꯪꯒꯤ ꯄ꯭ꯔꯣꯐꯥꯏꯜ ꯁꯦꯇꯥꯞꯇꯒꯤ \"Use my current location\" ꯁꯤꯖꯤꯟꯅꯧ꯫';
 
   @override
   String get noEventsNearbyRightNow => 'ꯍꯧꯖꯤꯛ ꯅꯛꯇꯅꯥ ꯀꯅꯥꯒꯨꯝꯕꯥ ꯊꯧꯔꯝ ꯂꯩꯇꯦ꯫';
@@ -1747,14 +1747,14 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get permanentlyRemovesYourProfilePostsAnd =>
-      'Permanently removes your profile, posts, and data';
+      'ꯅꯪꯒꯤ ꯄ꯭ꯔꯣꯐꯥꯏꯜ, ꯄꯣꯁ꯭ꯠꯁꯤꯡ, ꯑꯃꯁꯨꯡ ꯗꯦꯇꯥ ꯃꯇꯧ ꯀꯥꯏꯗꯅꯥ ꯂꯥꯛꯈꯤꯗ꯭ꯔꯕꯥ ꯂꯧꯊꯣꯛꯂꯤ';
 
   @override
   String get deleteYourAccount => 'ꯅꯍꯥꯛꯀꯤ ꯑꯦꯀꯥꯎꯟꯠ ꯃꯥꯡꯍꯟꯒꯗ꯭ꯔꯥ?';
 
   @override
   String get thisPermanentlyDeletesYourProfilePosts =>
-      'This permanently deletes your profile, posts, messages, wallet, and everything else tied to your account. This can\'t be undone.';
+      'ꯃꯁꯤꯅꯥ ꯅꯪꯒꯤ ꯄ꯭ꯔꯣꯐꯥꯏꯜ, ꯄꯣꯁ꯭ꯠꯁꯤꯡ, ꯃꯦꯁꯦꯖꯁꯤꯡ, ꯋꯥꯂꯦꯠ, ꯑꯃꯁꯨꯡ ꯑꯀꯥꯎꯟꯇꯀꯥ ꯂꯣꯌꯅꯅꯥ ꯂꯩꯕꯥ ꯈꯨꯗꯤꯡꯃꯛ ꯃꯇꯧ ꯀꯥꯏꯗꯅꯥ ꯂꯥꯛꯈꯤꯗ꯭ꯔꯕꯥ ꯇꯧꯒꯅꯤ꯫ ꯃꯁꯤ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯧꯒꯠꯍꯟꯅꯕꯥ ꯉꯝꯗꯦ꯫';
 
   @override
   String get typeDeleteToConfirm => 'ꯊꯅꯛꯅ ꯁꯛꯇꯤ ꯄꯤꯅꯕ DELETE ꯏꯈꯤ';
@@ -2350,24 +2350,24 @@ class AppLocalizationsMni extends AppLocalizations {
       'ꯐꯣꯟ ꯀꯅꯥꯈꯤꯕꯥ ꯅꯠꯇ꯭ꯔꯒ ꯃꯤ ꯑꯇꯩ ꯑꯃꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧꯔꯦ ꯍꯥꯏꯅ ꯈꯟꯂꯕꯗꯤ ꯃꯁꯤ ꯁꯤꯖꯤꯟꯅꯧ';
 
   @override
-  String get logOutOfAllDevices2 => 'Log out of all devices?';
+  String get logOutOfAllDevices2 => 'ꯗꯤꯚꯥꯏꯁ ꯈꯨꯗꯤꯡꯃꯛꯇꯒꯤ ꯂꯣꯒ ꯑꯥꯎꯠ ꯇꯧꯔꯒꯅꯤ?';
 
   @override
   String get youWillBeSignedOutEverywhere =>
       'You will be signed out everywhere, including this phone. Sign in again with Google or your phone number.';
 
   @override
-  String get logOutEverywhere => 'Log out everywhere';
+  String get logOutEverywhere => 'ꯃꯐꯝ ꯈꯨꯗꯤꯡꯃꯛꯇꯥ ꯂꯣꯒ ꯑꯥꯎꯠ ꯇꯧ';
 
   @override
   String get byContinuingYouConfirmYouAre =>
-      'By continuing, you confirm you are 18 or older and agree to our Terms of Service and Privacy Policy.';
+      'ꯃꯈꯥ ꯆꯪꯁꯤꯟꯗꯨꯅꯥ, ꯅꯪꯅꯥ ꯆꯍꯤ ꯱꯸ ꯠꯅꯥ ꯁꯨꯈ꯭ꯔꯦ ꯍꯥꯌꯅꯥ ꯂꯥꯎꯊꯣꯛꯂꯤ ꯑꯃꯁꯨꯡ ꯑꯩꯈꯣꯌꯒꯤ ꯇꯔꯝꯁ ꯑꯣꯐ ꯁꯔꯚꯤꯁ ꯑꯃꯁꯨꯡ ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯄꯣꯂꯤꯁꯤꯗꯥ ꯌꯥꯅꯔꯀꯏ꯫';
 
   @override
   String get termsOfService => 'ꯁꯔꯚꯤꯁ ꯀꯣꯗꯁꯤꯡ';
 
   @override
-  String get privacyPolicy => 'Privacy Policy';
+  String get privacyPolicy => 'ꯄ꯭ꯔꯥꯏꯚꯦꯁꯤ ꯄꯣꯂꯤꯁꯤ';
 
   @override
   String get deletePost => 'ꯄꯣꯁ꯭ꯠ ꯂꯧꯊꯣꯛꯀꯥ';
@@ -2380,17 +2380,40 @@ class AppLocalizationsMni extends AppLocalizations {
 
   @override
   String get childSexualAbuseOrExploitation =>
-      'Child sexual abuse or exploitation';
+      'ꯑꯉꯥꯡꯁꯤꯡꯒꯤ ꯃꯥꯌꯣꯛꯇꯥ ꯂꯩꯕꯥ ꯊꯧꯅꯥꯂꯣꯟ ꯅꯠꯇ꯭ꯔꯒ ꯑꯋꯥꯕꯥ ꯄꯤꯕꯥ';
 
   @override
   String get scamOrFraud => 'ꯁ꯭ꯀꯦꯝ ꯅꯠꯇ꯭ꯔꯒ ꯐ꯭ꯔꯣꯗ';
 
   @override
-  String get pretendingToBeSomeoneElse => 'Pretending to be someone else';
+  String get pretendingToBeSomeoneElse => 'ꯃꯤ ꯑꯇꯩ ꯑꯃꯥ ꯑꯣꯏꯅꯥ ꯂꯥꯟꯅꯥ ꯎꯠꯄꯥ';
 
   @override
   String get communityGuidelines => 'ꯀꯃ꯭ꯌꯨꯅꯤꯇꯤ ꯒꯥꯏꯗꯂꯥꯏꯟꯁꯤꯡ';
 
   @override
-  String get childSafetyStandards => 'Child Safety Standards';
+  String get childSafetyStandards => 'ꯑꯉꯥꯡꯒꯤ ꯉꯥꯛꯄꯥ-ꯁꯦꯜꯂꯤꯕꯥ ꯊꯧꯔꯥꯡꯁꯤꯡ';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT ꯇꯥ ꯀꯣꯟꯅꯦꯛꯇ ꯇꯧꯕꯥ ꯉꯝꯗꯦ꯫ ꯅꯪꯒꯤ ꯏꯟꯇꯔꯅꯦꯠ ꯀꯣꯟꯅꯦꯛꯁꯟ ꯑꯗꯨ ꯌꯦꯡꯉꯨ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT ꯅꯥ ꯍꯥꯌꯔꯀꯄꯥ ꯃꯇꯝ ꯁꯥꯡꯂꯦ꯫ ꯈꯔꯥ ꯊꯨꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫';
+
+  @override
+  String get cancelled => 'ꯀꯦꯟꯁꯦꯜ ꯇꯧꯈ꯭ꯔꯦ꯫';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'ꯅꯪꯒꯤ ꯁꯦꯁꯟ ꯑꯗꯨ ꯂꯣꯏꯔꯛꯈ꯭ꯔꯦ꯫ ꯆꯥꯅꯨꯂꯛꯇꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯁꯥꯏꯟ ꯏꯟ ꯇꯧ꯫';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'ꯍꯣꯠꯅꯕꯥ ꯈꯨꯗꯤꯡꯃꯛ ꯍꯦꯟꯅꯥ ꯂꯥꯛꯂꯦ꯫ ꯃꯤꯠꯀꯨꯞ ꯑꯃꯥ ꯉꯥꯏꯔꯀꯎ ꯑꯃꯁꯨꯡ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'ꯑꯩꯈꯣꯌꯒꯤ ꯃꯥꯏꯀꯩꯗꯥ ꯈꯔꯥ ꯑꯔꯥꯅꯕꯥ ꯊꯣꯀꯈ꯭ꯔꯦ꯫ ꯈꯔꯥ ꯊꯨꯅꯥ ꯑꯃꯨꯛ ꯍꯟꯅꯥ ꯍꯣꯠꯅꯧ꯫';
 }

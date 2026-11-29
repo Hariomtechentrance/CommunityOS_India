@@ -698,7 +698,9 @@
   "noPayoutRequestsYet": "ਅਜੇ ਕੋਈ ਪੇਆਉਟ ਬੇਨਤੀ ਨਹੀਂ ਹੈ।",
   "coinPackLabel": "₹{rupees} · {coins} ਕੋਇਨ",
   "logOutOfAllDevices": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ",
+  "useThisIfYouLostYour": "ਜੇ ਤੁਸੀਂ ਆਪਣਾ ਫੋਨ ਗੁਆ ਦਿੱਤਾ ਹੈ ਜਾਂ ਲੱਗਦਾ ਹੈ ਕਿ ਕੋਈ ਹੋਰ ਸਾਈਨ ਇਨ ਹੈ ਤਾਂ ਇਸਦੀ ਵਰਤੋਂ ਕਰੋ",
   "logOutOfAllDevices2": "ਸਾਰੇ ਡਿਵਾਈਸਾਂ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰਨਾ ਹੈ?",
+  "youWillBeSignedOutEverywhere": "ਤੁਹਾਨੂੰ ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਸਾਈਨ ਆਉਟ ਕਰ ਦਿੱਤਾ ਜਾਵੇਗਾ, ਇਸ ਫੋਨ ਸਮੇਤ। Google ਜਾਂ ਆਪਣੇ ਫੋਨ ਨੰਬਰ ਨਾਲ ਦੁਬਾਰਾ ਸਾਈਨ ਇਨ ਕਰੋ।",
   "logOutEverywhere": "ਹਰ ਜਗ੍ਹਾ ਤੋਂ ਲੌਗ ਆਉਟ ਕਰੋ",
   "byContinuingYouConfirmYouAre": "ਜਾਰੀ ਰੱਖ ਕੇ, ਤੁਸੀਂ ਪੁਸ਼ਟੀ ਕਰਦੇ ਹੋ ਕਿ ਤੁਹਾਡੀ ਉਮਰ 18 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ ਹੈ ਅਤੇ ਤੁਸੀਂ ਸਾਡੀਆਂ ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹੋ।",
   "termsOfService": "ਸੇਵਾ ਸ਼ਰਤਾਂ",
@@ -710,5 +712,10 @@
   "scamOrFraud": "ਧੋਖਾਧੜੀ ਜਾਂ ਸਕੈਮ",
   "pretendingToBeSomeoneElse": "ਕੋਈ ਹੋਰ ਹੋਣ ਦਾ ਨਾਟਕ ਕਰਨਾ",
   "communityGuidelines": "ਕਮਿਊਨਿਟੀ ਦਿਸ਼ਾ-ਨਿਰਦੇਸ਼",
-  "childSafetyStandards": "ਬਾਲ ਸੁਰੱਖਿਆ ਮਿਆਰ"
+  "childSafetyStandards": "ਬਾਲ ਸੁਰੱਖਿਆ ਮਿਆਰ",
+  "canTConnectToNikatCheck": "NIKAT ਨਾਲ ਕਨੈਕਟ ਨਹੀਂ ਹੋ ਪਾ ਰਿਹਾ। ਆਪਣਾ ਇੰਟਰਨੈੱਟ ਕਨੈਕਸ਼ਨ ਚੈੱਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "nikatIsTakingTooLongTo": "NIKAT ਜਵਾਬ ਦੇਣ ਵਿੱਚ ਬਹੁਤ ਸਮਾਂ ਲੈ ਰਿਹਾ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "cancelled": "ਰੱਦ ਕਰ ਦਿੱਤਾ ਗਿਆ।",
+  "tooManyAttemptsPleaseWaitA2": "ਬਹੁਤ ਜ਼ਿਆਦਾ ਕੋਸ਼ਿਸ਼ਾਂ ਹੋ ਗਈਆਂ ਹਨ। ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਮਿੰਟ ਉਡੀਕ ਕਰੋ ਅਤੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+  "somethingWentWrongOnOurSide": "ਸਾਡੀ ਤਰਫ਼ੋਂ ਕੁਝ ਗੜਬੜ ਹੋ ਗਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਕੁਝ ਸਮੇਂ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
 }

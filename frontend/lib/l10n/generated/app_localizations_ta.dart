@@ -2421,4 +2421,27 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'குழந்தை பாதுகாப்பு தரநிலைகள்';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT உடன் இணைக்க முடியவில்லை. உங்கள் இன்டர்நெட் இணைப்பைச் சரிபார்த்துவிட்டு மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT பதிலளிக்க அதிக நேரம் எடுக்கிறது. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get cancelled => 'ரத்து செய்யப்பட்டது.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'உங்கள் அமர்வு முடிந்துவிட்டது. மீண்டும் உள்நுழையவும்.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'அதிகமான முயற்சிகள் செய்யப்பட்டுள்ளன. ஒரு நிமிடம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'எங்கள் தரப்பில் ஏதோ தவறு நடந்துவிட்டது. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.';
 }

@@ -712,5 +712,11 @@
   "scamOrFraud": "खामथ्रि एबा जालबारि",
   "pretendingToBeSomeoneElse": "गुब्‍लै मानसि महरै थामफांनाय",
   "communityGuidelines": "माहारि दिन्थिथाइ",
-  "childSafetyStandards": "साला रैखाथि मान"
+  "childSafetyStandards": "साला रैखाथि मान",
+  "canTConnectToNikatCheck": "NIKAT जजों जारैनो हायाखै। नोंनि इन्भारनेट कन्डेक्सनसुनो नायनानै आरोबाव थाइना नाय।",
+  "nikatIsTakingTooLongTo": "NIKAT आ फिननाय होनायाव जोबोद गोबाव लागासिनो दं। अननानै सेकनसे उनाव आरोबाव थाइना नाय।",
+  "cancelled": "बातुल खालामबाय।",
+  "yourSessionHasEndedPleaseSign": "नोंनि सेसनआ जोबबाय। अननानै आरोबाव साइन इन खालाम।",
+  "tooManyAttemptsPleaseWaitA2": "गोबाव नाजानाय जाबाय। अननानै सेकेन्डसे थानानै आरोबाव नाजा।",
+  "somethingWentWrongOnOurSide": "जोंनि फार्सिफ्राय माबा मोनसे गोरोन्थि जादों। अननानै सेकनसे उनाव आरोबाव नाजा।"
 }

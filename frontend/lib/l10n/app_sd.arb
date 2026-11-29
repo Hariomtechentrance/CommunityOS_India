@@ -713,5 +713,11 @@
   "scamOrFraud": "اسڪيم يا فراڊ",
   "pretendingToBeSomeoneElse": "ڪو ٻيو ماڻهو هجڻ جو ناٽڪ ڪرڻ",
   "communityGuidelines": "ڪميونٽي جون هدايتون",
-  "childSafetyStandards": "ٻارن جي حفاظت جا معيار"
+  "childSafetyStandards": "ٻارن جي حفاظت جا معيار",
+  "canTConnectToNikatCheck": "NIKAT سان ڪنيڪٽ نٿو ٿئي سگهي. پنهنجو انٽرنيٽ ڪنيڪشن چيڪ ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+  "nikatIsTakingTooLongTo": "NIKAT جواب ڏيڻ ۾ تمام گهڻو وقت وٺي رهيو آهي. مهرباني ڪري ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو.",
+  "cancelled": "منسوخ ڪيو ويو.",
+  "yourSessionHasEndedPleaseSign": "توهان جو سيشن ختم ٿي چڪو آهي. مهرباني ڪري ٻيهر سائن ان ڪريو.",
+  "tooManyAttemptsPleaseWaitA2": "تمام گهڻيون ڪوششون ڪيون ويون آهن. مهرباني ڪري هڪ منٽ انتظار ڪريو ۽ ٻيهر ڪوشش ڪريو.",
+  "somethingWentWrongOnOurSide": "اسان جي پاسي کان ڪجهه خرابي ٿي وئي آهي. مهرباني ڪري ٿوري دير کان پوءِ ٻيهر ڪوشش ڪريو."
 }

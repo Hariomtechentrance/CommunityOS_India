@@ -2403,4 +2403,27 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get childSafetyStandards => 'బాలల భద్రతా ప్రమాణాలు';
+
+  @override
+  String get canTConnectToNikatCheck =>
+      'NIKAT కి కనెక్ట్ కాలేకపోతోంది. మీ ఇంటర్నెట్ కనెక్షన్‌ని చెక్ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get nikatIsTakingTooLongTo =>
+      'NIKAT స్పందించడానికి చాలా సమయం పడుతోంది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get cancelled => 'రద్దు చేయబడింది.';
+
+  @override
+  String get yourSessionHasEndedPleaseSign =>
+      'మీ సెషన్ ముగిసింది. దయచేసి మళ్లీ సైన్ ఇన్ చేయండి.';
+
+  @override
+  String get tooManyAttemptsPleaseWaitA2 =>
+      'చాలా సార్లు ప్రయత్నించారు. దయచేసి ఒక నిమిషం వేచి ఉండి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get somethingWentWrongOnOurSide =>
+      'మా వైపు నుండి ఏదో పొరపాటు జరిగింది. దయచేసి కొద్దిసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.';
 }

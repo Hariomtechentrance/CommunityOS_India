@@ -46,7 +46,26 @@ String apiErrorMessage(Object error) {
       if (message is List) return message.join(', ');
       return message.toString();
     }
-    return error.message ?? l10n.somethingWentWrong;
+    // Never show Dio's own wording ("The connection errored: ... cannot be
+    // solved by the library") - say what happened in plain words instead.
+    switch (error.type) {
+      case DioExceptionType.connectionError:
+        return l10n.canTConnectToNikatCheck;
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return l10n.nikatIsTakingTooLongTo;
+      case DioExceptionType.cancel:
+        return l10n.cancelled;
+      case DioExceptionType.badResponse:
+        final status = error.response?.statusCode ?? 0;
+        if (status == 401) return l10n.yourSessionHasEndedPleaseSign;
+        if (status == 429) return l10n.tooManyAttemptsPleaseWaitA2;
+        if (status >= 500) return l10n.somethingWentWrongOnOurSide;
+        return l10n.somethingWentWrong;
+      default:
+        return l10n.somethingWentWrong;
+    }
   }
   return error.toString();
 }

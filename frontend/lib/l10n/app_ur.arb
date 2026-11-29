@@ -713,5 +713,10 @@
   "scamOrFraud": "اسکام یا دھوکہ دہی",
   "pretendingToBeSomeoneElse": "کوئی اور بننے کا ناٹک کرنا",
   "communityGuidelines": "کمیونٹی گائیڈ لائنز",
-  "childSafetyStandards": "بچوں کی حفاظت کے معیارات"
+  "childSafetyStandards": "بچوں کی حفاظت کے معیارات",
+  "nikatIsTakingTooLongTo": "NIKAT جواب دینے میں بہت زیادہ وقت لے رہا ہے۔ براہ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔",
+  "cancelled": "منسوخ کر دیا گیا۔",
+  "yourSessionHasEndedPleaseSign": "آپ کا سیشن ختم ہو چکا ہے۔ براہ کرم دوبارہ سائن ان کریں۔",
+  "tooManyAttemptsPleaseWaitA2": "بہت زیادہ کوششیں ہو چکی ہیں۔ براہ کرم ایک منٹ انتظار کریں اور دوبارہ کوشش کریں۔",
+  "somethingWentWrongOnOurSide": "ہماری طرف سے کچھ گڑبڑ ہو گئی ہے۔ براہ کرم تھوڑی دیر بعد دوبارہ کوشش کریں۔"
 }

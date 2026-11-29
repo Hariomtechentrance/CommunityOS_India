@@ -713,5 +713,11 @@
   "scamOrFraud": "घोटाला वा ठगी",
   "pretendingToBeSomeoneElse": "अरू नै व्यक्ति भएको नाटक गर्ने",
   "communityGuidelines": "सामुदायिक दिशानिर्देशहरू",
-  "childSafetyStandards": "बाल सुरक्षा मापदण्डहरू"
+  "childSafetyStandards": "बाल सुरक्षा मापदण्डहरू",
+  "canTConnectToNikatCheck": "NIKAT सँग जडान हुन सकेन। आफ्नो इन्टरनेट जडान जाँच गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+  "nikatIsTakingTooLongTo": "NIKAT ले प्रतिक्रिया दिन धेरै समय लिइरहेको छ। कृपया केही समय पछि फेरि प्रयास गर्नुहोस्।",
+  "cancelled": "रद्द गरियो।",
+  "yourSessionHasEndedPleaseSign": "तपाईको सत्र समाप्त भएको छ। कृपया फेरि साइन इन गर्नुहोस्।",
+  "tooManyAttemptsPleaseWaitA2": "धेरै प्रयासहरू भए। कृपया एक मिनेट प्रतीक्षा गर्नुहोस् र फेरि प्रयास गर्नुहोस्।",
+  "somethingWentWrongOnOurSide": "हाम्रो तर्फबाट केही गडबड भयो। कृपया केही समय पछि फेरि प्रयास गर्नुहोस्।"
 }
