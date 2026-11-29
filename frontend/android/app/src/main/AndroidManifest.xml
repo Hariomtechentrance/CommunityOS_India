@@ -6,8 +6,13 @@
     <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"/>
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"/>
+    <!-- No gallery-wide access: photos/videos are picked with the system
+         picker, which grants access to just the chosen file. Holding these
+         would require Google Play's photo/video permission declaration,
+         which is only granted to gallery/editor-type apps. tools:node
+         removes them even if a plugin's manifest adds them. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" tools:node="remove"/>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" tools:node="remove"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <!-- Self-managed Telecom ConnectionService (hand-rolled, not a system
