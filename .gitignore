@@ -1,3 +1,12 @@
 # Root-level ignores; backend/ and frontend/ have their own .gitignore too
 .DS_Store
 Thumbs.db
+
+# IDE settings (Android Studio / IntelliJ)
+.idea/
+
+# Python bytecode (tutorials/ tooling)
+__pycache__/
+
+# Claude Code runtime lock files
+.claude/scheduled_tasks*.lock
