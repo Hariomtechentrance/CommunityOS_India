@@ -3060,5 +3060,110 @@
         "type": "String"
       }
     }
+  },
+  "usernameLabel": "Username",
+  "@usernameLabel": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "chooseYourUsername": "Choose your username",
+  "@chooseYourUsername": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "changeUsername": "Change username",
+  "@changeUsername": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameIntro": "Your username is how people find and mention you on NIKAT, like @rahul_vlogs or @hariom_003.",
+  "@usernameIntro": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameRules": "3 to 30 characters: letters, numbers, underscores (_) and full stops (.). You can change it again after 14 days.",
+  "@usernameRules": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameChecking": "Checking...",
+  "@usernameChecking": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameAvailable": "@{username} is available",
+  "@usernameAvailable": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameIsYours": "This is your current username",
+  "@usernameIsYours": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameTaken": "@{username} is already taken",
+  "@usernameTaken": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameTryThese": "Available:",
+  "@usernameTryThese": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameTooShort": "Use at least 3 characters.",
+  "@usernameTooShort": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameTooLong": "Use 30 characters or fewer.",
+  "@usernameTooLong": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameInvalidChars": "Only letters, numbers, underscores (_) and full stops (.) are allowed.",
+  "@usernameInvalidChars": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameNeedsLetter": "Include at least one letter.",
+  "@usernameNeedsLetter": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameBadDots": "It can't start or end with a full stop, or have two in a row.",
+  "@usernameBadDots": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameReserved": "This username is reserved. Please choose another.",
+  "@usernameReserved": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "usernameCooldown": "You can change your username again on {date}.",
+  "@usernameCooldown": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "usernameSaved": "Your username is now @{username}",
+  "@usernameSaved": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "pickUsernameTitle": "Pick your username",
+  "@pickUsernameTitle": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)"
+  },
+  "pickUsernameBody": "You're @{username} right now. Choose a name people will remember.",
+  "@pickUsernameBody": {
+    "description": "Choosing your own username (lib/features/users/choose_username_screen.dart)",
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -82,7 +82,10 @@ model User {
   // Shareable/searchable handle, auto-generated once at registration (see
   // UsersService.generateUsername) - lets people find each other the way a
   // phone number-only lookup never could (nobody shares raw phone numbers).
-  username String? @unique
+  username          String?   @unique
+  /// When the user last chose their own username (null = still the one
+  /// generated at sign-up). Limits changes to one every 14 days.
+  usernameChangedAt DateTime?
 
   // Location profile - filled in once, right after login, via
   // PATCH /users/me/location. Nullable so login still works before it's set.

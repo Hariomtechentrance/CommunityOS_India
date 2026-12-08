@@ -1,4 +1,11 @@
-import { Inject, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  Inject,
+  Injectable,
+  Logger,
+  NotFoundException,
+} from '@nestjs/common';
 import { Prisma, type MessagePrivacy } from '@prisma/client';
 import type { App } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
@@ -10,6 +17,13 @@ import { PrismaService } from '../prisma/prisma.service';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { sanitizeUser } from './sanitize-user';
 import { PUBLIC_USER_SELECT } from '../common/user-select';
+import {
+  normalizeUsername,
+  USERNAME_COOLDOWN_DAYS,
+  usernameProblem,
+  usernameSuggestions,
+  type UsernameProblem,
+} from './username';
 import { R2StorageService } from '../media/r2-storage.service';
 
 /** How far (km) from the saved location the phone must be, on top of being
@@ -97,6 +111,122 @@ export class UsersService {
       },
       take: 20,
     });
+  }
+
+  /**
+   * Whether [raw] can be this user's username: allowed by the rules and not
+   * taken by anyone else (their own current username counts as available).
+   * When taken, offers a few free variations.
+   */
+  async checkUsername(userId: string, raw: string) {
+    const username = normalizeUsername(raw);
+    const problem = usernameProblem(username);
+    if (problem) {
+      return {
+        username,
+        available: false,
+        reason: problem as UsernameProblem | 'taken',
+        suggestions: [] as string[],
+      };
+    }
+    const owner = await this.prisma.user.findFirst({
+      where: { username: { equals: username, mode: 'insensitive' } },
+      select: { id: true },
+    });
+    if (!owner || owner.id === userId) {
+      return {
+        username,
+        available: true,
+        reason: null,
+        suggestions: [] as string[],
+      };
+    }
+    return {
+      username,
+      available: false,
+      reason: 'taken' as const,
+      suggestions: await this.freeUsernames(usernameSuggestions(username)),
+    };
+  }
+
+  private async freeUsernames(candidates: string[]): Promise<string[]> {
+    if (candidates.length === 0) return [];
+    const taken = await this.prisma.user.findMany({
+      where: { username: { in: candidates } },
+      select: { username: true },
+    });
+    const takenSet = new Set(taken.map((t) => t.username));
+    return candidates.filter((c) => !takenSet.has(c)).slice(0, 3);
+  }
+
+  /**
+   * Sets a username the user chose. The first change (away from the one the
+   * app generated at sign-up) is always allowed; after that, once every
+   * USERNAME_COOLDOWN_DAYS, so a name can't be flipped around to confuse or
+   * impersonate people.
+   */
+  async changeUsername(userId: string, raw: string) {
+    const check = await this.checkUsername(userId, raw);
+    if (!check.available) {
+      throw new BadRequestException({
+        statusCode: 400,
+        code: `username_${check.reason}`,
+        message:
+          check.reason === 'taken'
+            ? 'That username is taken.'
+            : 'That username is not allowed.',
+        suggestions: check.suggestions,
+      });
+    }
+
+    const user = await this.prisma.user.findUnique({
+      where: { id: userId },
+      select: { username: true, usernameChangedAt: true },
+    });
+    if (!user) throw new NotFoundException('User not found');
+    if (user.username === check.username) {
+      return sanitizeUser(
+        await this.prisma.user.findUniqueOrThrow({ where: { id: userId } }),
+      );
+    }
+    if (user.usernameChangedAt) {
+      const nextAllowed = new Date(
+        user.usernameChangedAt.getTime() +
+          USERNAME_COOLDOWN_DAYS * 24 * 60 * 60 * 1000,
+      );
+      if (nextAllowed > new Date()) {
+        throw new BadRequestException({
+          statusCode: 400,
+          code: 'username_cooldown',
+          message: `You can change your username again on ${nextAllowed.toDateString()}.`,
+          nextAllowedAt: nextAllowed.toISOString(),
+        });
+      }
+    }
+
+    try {
+      const updated = await this.prisma.user.update({
+        where: { id: userId },
+        data: { username: check.username, usernameChangedAt: new Date() },
+      });
+      return sanitizeUser(updated);
+    } catch (err) {
+      // Someone took it between the check and the save.
+      if (
+        err instanceof Prisma.PrismaClientKnownRequestError &&
+        err.code === 'P2002'
+      ) {
+        throw new ConflictException({
+          statusCode: 409,
+          code: 'username_taken',
+          message: 'That username is taken.',
+          suggestions: await this.freeUsernames(
+            usernameSuggestions(check.username),
+          ),
+        });
+      }
+      throw err;
+    }
   }
 
   /** Slugified-name + random suffix, retried on collision - e.g. "Hariom

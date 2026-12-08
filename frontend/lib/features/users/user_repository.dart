@@ -25,6 +25,17 @@ class UserRepository {
     return AppUser.fromJson(res.data as Map<String, dynamic>);
   }
 
+  /// Whether [username] is free and allowed, with alternatives if it's taken.
+  Future<UsernameCheck> checkUsername(String username) async {
+    final res = await _client.dio.get('/users/me/username-check', queryParameters: {'u': username});
+    return UsernameCheck.fromJson(res.data as Map<String, dynamic>);
+  }
+
+  Future<AppUser> changeUsername(String username) async {
+    final res = await _client.dio.patch('/users/me/username', data: {'username': username});
+    return AppUser.fromJson(res.data as Map<String, dynamic>);
+  }
+
   Future<List<AppUser>> search(String query) async {
     final res = await _client.dio.get('/users/search', queryParameters: {'q': query});
     return (res.data as List).map((e) => AppUser.fromJson(e as Map<String, dynamic>)).toList();
@@ -145,3 +156,27 @@ class UserRepository {
 final userRepositoryProvider = Provider<UserRepository>(
   (ref) => UserRepository(ref.read(apiClientProvider)),
 );
+
+class UsernameCheck {
+  final String username;
+  final bool available;
+
+  /// Why it can't be used: too_short, too_long, invalid_chars, needs_letter,
+  /// bad_dots, reserved or taken.
+  final String? reason;
+  final List<String> suggestions;
+
+  UsernameCheck({
+    required this.username,
+    required this.available,
+    this.reason,
+    this.suggestions = const [],
+  });
+
+  factory UsernameCheck.fromJson(Map<String, dynamic> json) => UsernameCheck(
+        username: json['username'] as String,
+        available: json['available'] as bool,
+        reason: json['reason'] as String?,
+        suggestions: (json['suggestions'] as List?)?.cast<String>() ?? const [],
+      );
+}

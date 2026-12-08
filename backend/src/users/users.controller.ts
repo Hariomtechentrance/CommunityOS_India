@@ -1,4 +1,13 @@
-import { Body, Controller, Delete, Get, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Patch,
+  Post,
+  Query,
+  UseGuards,
+} from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -10,6 +19,8 @@ import { UpdateFcmTokenDto } from './dto/update-fcm-token.dto';
 import { UpdateLocationDto } from './dto/update-location.dto';
 import { UpdateNotificationSettingsDto } from './dto/update-notification-settings.dto';
 import { UpdateProfessionalProfileDto } from './dto/update-professional-profile.dto';
+import { UpdateUsernameDto } from './dto/update-username.dto';
+import { CommentThrottle, CreateThrottle } from '../common/throttles';
 import { UsersService } from './users.service';
 
 @ApiTags('users')
@@ -28,6 +39,22 @@ export class UsersController {
   @Delete()
   deleteAccount(@CurrentUser() user: { userId: string }) {
     return this.users.deleteOwnAccount(user.userId);
+  }
+
+  /** Live check while the user types a new username. */
+  @CommentThrottle()
+  @Get('username-check')
+  checkUsername(@CurrentUser() user: { userId: string }, @Query('u') u = '') {
+    return this.users.checkUsername(user.userId, u);
+  }
+
+  @CreateThrottle()
+  @Patch('username')
+  changeUsername(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: UpdateUsernameDto,
+  ) {
+    return this.users.changeUsername(user.userId, dto.username);
   }
 
   @Patch('location')
@@ -65,17 +92,26 @@ export class UsersController {
   }
 
   @Get('neighbours')
-  neighbours(@CurrentUser() user: { userId: string }, @Query('area') area: string) {
+  neighbours(
+    @CurrentUser() user: { userId: string },
+    @Query('area') area: string,
+  ) {
     return this.users.listNeighbours(area, user.userId);
   }
 
   @Patch('fcm-token')
-  updateFcmToken(@CurrentUser() user: { userId: string }, @Body() dto: UpdateFcmTokenDto) {
+  updateFcmToken(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: UpdateFcmTokenDto,
+  ) {
     return this.users.updateFcmToken(user.userId, dto.token);
   }
 
   @Patch('avatar')
-  updateAvatar(@CurrentUser() user: { userId: string }, @Body() dto: UpdateAvatarDto) {
+  updateAvatar(
+    @CurrentUser() user: { userId: string },
+    @Body() dto: UpdateAvatarDto,
+  ) {
     return this.users.updateAvatar(user.userId, dto.avatarUrl);
   }
 

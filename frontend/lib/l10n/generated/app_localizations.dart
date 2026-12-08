@@ -4537,6 +4537,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Compare this code with the one on {name}\'s phone, in person or on a call. If they match, your chat is end-to-end encrypted and no one is in between. The code changes when either of you signs in on a new phone.'**
   String e2eSecurityCodeHelp(String name);
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get usernameLabel;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your username'**
+  String get chooseYourUsername;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Change username'**
+  String get changeUsername;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Your username is how people find and mention you on NIKAT, like @rahul_vlogs or @hariom_003.'**
+  String get usernameIntro;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'3 to 30 characters: letters, numbers, underscores (_) and full stops (.). You can change it again after 14 days.'**
+  String get usernameRules;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Checking...'**
+  String get usernameChecking;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} is available'**
+  String usernameAvailable(String username);
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'This is your current username'**
+  String get usernameIsYours;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'@{username} is already taken'**
+  String usernameTaken(String username);
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Available:'**
+  String get usernameTryThese;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 3 characters.'**
+  String get usernameTooShort;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Use 30 characters or fewer.'**
+  String get usernameTooLong;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Only letters, numbers, underscores (_) and full stops (.) are allowed.'**
+  String get usernameInvalidChars;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Include at least one letter.'**
+  String get usernameNeedsLetter;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'It can\'t start or end with a full stop, or have two in a row.'**
+  String get usernameBadDots;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'This username is reserved. Please choose another.'**
+  String get usernameReserved;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your username again on {date}.'**
+  String usernameCooldown(String date);
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Your username is now @{username}'**
+  String usernameSaved(String username);
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your username'**
+  String get pickUsernameTitle;
+
+  /// Choosing your own username (lib/features/users/choose_username_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re @{username} right now. Choose a name people will remember.'**
+  String pickUsernameBody(String username);
 }
 
 class _AppLocalizationsDelegate

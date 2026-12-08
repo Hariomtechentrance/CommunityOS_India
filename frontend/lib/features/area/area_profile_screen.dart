@@ -15,6 +15,7 @@ import '../calls/call_service.dart';
 import '../profile/avatar_picker_screen.dart';
 import '../projects/professional_profile_section.dart';
 import '../reputation/reputation_badges.dart';
+import '../users/choose_username_screen.dart';
 import '../users/user_repository.dart';
 import 'area_post_kind_ui.dart';
 import 'area_repository.dart';
@@ -114,6 +115,10 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
       if (mounted) setState(() => _loading = false);
     }
   }
+
+  Future<void> _openChooseUsername() => Navigator.of(context).push<bool>(
+        MaterialPageRoute(builder: (_) => const ChooseUsernameScreen()),
+      );
 
   Future<void> _editProfessionalProfile(AppUser user) async {
     final headlineController = TextEditingController(text: user.headline ?? '');
@@ -328,6 +333,12 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
                                             ),
                                           ),
                                         ),
+                                        IconButton(
+                                          icon: const Icon(Icons.edit_outlined, size: 20),
+                                          tooltip: context.l10n.changeUsername,
+                                          visualDensity: VisualDensity.compact,
+                                          onPressed: _openChooseUsername,
+                                        ),
                                       ],
                                     ),
                                   ],
@@ -338,6 +349,19 @@ class _AreaProfileScreenState extends ConsumerState<AreaProfileScreen> {
                         ),
                       ),
                     ),
+                    if (!user.hasChosenUsername && user.username != null) ...[
+                      const SizedBox(height: 12),
+                      Card(
+                        color: Theme.of(context).colorScheme.secondaryContainer,
+                        child: ListTile(
+                          leading: const Icon(Icons.alternate_email),
+                          title: Text(context.l10n.pickUsernameTitle),
+                          subtitle: Text(context.l10n.pickUsernameBody(user.username!)),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: _openChooseUsername,
+                        ),
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     ReputationBadges(userId: user.id),
                     ProfessionalProfileSection(user: user, isSelf: true),

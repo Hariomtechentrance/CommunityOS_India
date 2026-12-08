@@ -9,6 +9,7 @@ import '../../core/settings/data_saver_controller.dart';
 import '../../core/settings/text_scale_controller.dart';
 import '../../core/widgets/max_width_box.dart';
 import '../auth/auth_repository.dart';
+import '../users/choose_username_screen.dart';
 import '../users/user_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
@@ -89,6 +90,14 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.person_outline),
               title: Text(context.l10n.editProfile),
               onTap: () => context.push('/home/profile'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.alternate_email),
+              title: Text(context.l10n.usernameLabel),
+              subtitle: user?.username != null ? Text('@${user!.username}') : null,
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const ChooseUsernameScreen()),
+              ),
             ),
             ListTile(
               leading: const Icon(Icons.language),

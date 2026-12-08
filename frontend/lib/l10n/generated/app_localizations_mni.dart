@@ -2444,4 +2444,79 @@ class AppLocalizationsMni extends AppLocalizations {
   String e2eSecurityCodeHelp(String name) {
     return 'Compare this code with the one on $name\'s phone, in person or on a call. If they match, your chat is end-to-end encrypted and no one is in between. The code changes when either of you signs in on a new phone.';
   }
+
+  @override
+  String get usernameLabel => 'Username';
+
+  @override
+  String get chooseYourUsername => 'Choose your username';
+
+  @override
+  String get changeUsername => 'Change username';
+
+  @override
+  String get usernameIntro =>
+      'Your username is how people find and mention you on NIKAT, like @rahul_vlogs or @hariom_003.';
+
+  @override
+  String get usernameRules =>
+      '3 to 30 characters: letters, numbers, underscores (_) and full stops (.). You can change it again after 14 days.';
+
+  @override
+  String get usernameChecking => 'Checking...';
+
+  @override
+  String usernameAvailable(String username) {
+    return '@$username is available';
+  }
+
+  @override
+  String get usernameIsYours => 'This is your current username';
+
+  @override
+  String usernameTaken(String username) {
+    return '@$username is already taken';
+  }
+
+  @override
+  String get usernameTryThese => 'Available:';
+
+  @override
+  String get usernameTooShort => 'Use at least 3 characters.';
+
+  @override
+  String get usernameTooLong => 'Use 30 characters or fewer.';
+
+  @override
+  String get usernameInvalidChars =>
+      'Only letters, numbers, underscores (_) and full stops (.) are allowed.';
+
+  @override
+  String get usernameNeedsLetter => 'Include at least one letter.';
+
+  @override
+  String get usernameBadDots =>
+      'It can\'t start or end with a full stop, or have two in a row.';
+
+  @override
+  String get usernameReserved =>
+      'This username is reserved. Please choose another.';
+
+  @override
+  String usernameCooldown(String date) {
+    return 'You can change your username again on $date.';
+  }
+
+  @override
+  String usernameSaved(String username) {
+    return 'Your username is now @$username';
+  }
+
+  @override
+  String get pickUsernameTitle => 'Pick your username';
+
+  @override
+  String pickUsernameBody(String username) {
+    return 'You\'re @$username right now. Choose a name people will remember.';
+  }
 }

@@ -25,6 +25,12 @@ class AppUser {
   final DateTime? lastLoginAt;
   final DateTime? createdAt;
 
+  /// When the user last picked their own username; null while it's still the
+  /// one generated at sign-up.
+  final DateTime? usernameChangedAt;
+
+  bool get hasChosenUsername => usernameChangedAt != null;
+
   AppUser({
     required this.id,
     required this.phone,
@@ -51,6 +57,7 @@ class AppUser {
     this.connectEnabled = false,
     this.lastLoginAt,
     this.createdAt,
+    this.usernameChangedAt,
   });
 
   /// Whether this user has completed the post-login location onboarding.
@@ -85,6 +92,9 @@ class AppUser {
             : null,
         createdAt:
             json['createdAt'] != null ? DateTime.tryParse(json['createdAt'] as String) : null,
+        usernameChangedAt: json['usernameChangedAt'] != null
+            ? DateTime.tryParse(json['usernameChangedAt'] as String)
+            : null,
       );
 
   Map<String, dynamic> toJson() => {
@@ -104,5 +114,6 @@ class AppUser {
         'isSuspended': isSuspended,
         'activityNotificationsEnabled': activityNotificationsEnabled,
         'lastLoginAt': lastLoginAt?.toIso8601String(),
+        'usernameChangedAt': usernameChangedAt?.toIso8601String(),
       };
 }
