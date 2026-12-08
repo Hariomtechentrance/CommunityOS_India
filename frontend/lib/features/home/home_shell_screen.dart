@@ -43,7 +43,16 @@ class _HomeShellScreenState extends ConsumerState<HomeShellScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(index: _index, children: _tabs),
+      // IndexedStack keeps every tab alive (so scroll positions survive tab
+      // switches) - and, on its own, keeps hidden tabs animating too. Turning
+      // tickers off for hidden tabs tells them they're off screen: Reels
+      // pauses its video, and other tabs stop spending battery on animations.
+      body: IndexedStack(
+        index: _index,
+        children: [
+          for (var i = 0; i < _tabs.length; i++) TickerMode(enabled: i == _index, child: _tabs[i]),
+        ],
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
         onDestinationSelected: (index) => setState(() => _index = index),

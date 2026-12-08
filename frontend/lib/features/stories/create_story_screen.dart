@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:record/record.dart';
 import 'package:video_player/video_player.dart';
+import '../../core/widgets/pause_video_in_background.dart';
 import '../../core/api_client.dart';
 import '../../core/media_upload_service.dart';
 import '../../core/voice_note_config.dart';
@@ -33,7 +34,11 @@ class CreateStoryScreen extends ConsumerStatefulWidget {
 // upload size (and R2 storage cost) bounded.
 const _maxStoryVideoDuration = Duration(seconds: 60);
 
-class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen> {
+class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen>
+    with PauseVideoInBackground<CreateStoryScreen> {
+  @override
+  VideoPlayerController? get backgroundPausableVideo => _videoController;
+
   XFile? _image;
   XFile? _video;
   VideoPlayerController? _videoController;

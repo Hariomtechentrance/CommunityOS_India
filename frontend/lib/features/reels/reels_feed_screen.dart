@@ -194,27 +194,68 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
   VideoPlayerController? _controller;
   bool _liking = false;
 
+  // A reel plays only while ALL of these hold - see [_syncPlayback]:
+  /// The Reels screen is actually showing: its tab is selected and no other
+  /// full screen (a profile, the camera...) is on top. Read from TickerMode,
+  /// which the tab bar and the navigator switch off for hidden screens.
+  /// Pop-ups like the comments sheet don't count - like Instagram, the reel
+  /// keeps playing behind them.
+  bool _onScreen = true;
+
+  /// The app is in the foreground (not minimised, not behind another app).
+  bool _appInForeground = true;
+
+  /// The viewer tapped to pause this reel.
+  bool _pausedByUser = false;
+
+  /// The viewer tapped to play it although Data saver turned autoplay off.
+  bool _playedByUser = false;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _appInForeground = lifecycle == null || lifecycle == AppLifecycleState.resumed;
     _initVideo();
   }
 
-  /// Without this, backgrounding the app (or switching to another app) while
-  /// a reel is playing leaves its video - and audio, once unmuted - running
-  /// invisibly, since only page-swipe changes `isActive`, not app lifecycle.
   bool get _dataSaverOn => ref.read(dataSaverControllerProvider).value ?? false;
+
+  bool get _shouldPlay =>
+      widget.isActive &&
+      _onScreen &&
+      _appInForeground &&
+      !_pausedByUser &&
+      (!_dataSaverOn || _playedByUser);
+
+  /// Plays or pauses to match [_shouldPlay]. Every change of tab, screen,
+  /// app state, swipe or tap goes through here, so nothing can leave a reel
+  /// playing where it can't be seen.
+  void _syncPlayback() {
+    final controller = _controller;
+    if (controller == null || !controller.value.isInitialized) return;
+    if (_shouldPlay) {
+      if (!controller.value.isPlaying) controller.play();
+    } else if (controller.value.isPlaying) {
+      controller.pause();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final onScreen = TickerMode.valuesOf(context).enabled;
+    if (onScreen != _onScreen) {
+      _onScreen = onScreen;
+      _syncPlayback();
+    }
+  }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final controller = _controller;
-    if (controller == null) return;
-    if (state == AppLifecycleState.resumed) {
-      if (widget.isActive && !_dataSaverOn) controller.play();
-    } else {
-      controller.pause();
-    }
+    _appInForeground = state == AppLifecycleState.resumed;
+    _syncPlayback();
   }
 
   Future<void> _initVideo() async {
@@ -227,21 +268,34 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
       return;
     }
     setState(() => _controller = controller);
-    if (widget.isActive && !_dataSaverOn) controller.play();
+    _syncPlayback();
   }
 
   @override
   void didUpdateWidget(covariant _ReelPage oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_controller == null) return;
-    if (widget.isActive && !oldWidget.isActive) {
-      if (!_dataSaverOn) _controller!.play();
-    } else if (!widget.isActive && oldWidget.isActive) {
-      _controller!.pause();
+    if (widget.isActive != oldWidget.isActive) {
+      // Swiping back to a reel starts it fresh, whatever was tapped before.
+      _pausedByUser = false;
+      _playedByUser = false;
     }
     if (widget.muted != oldWidget.muted) {
-      _controller!.setVolume(widget.muted ? 0 : 1);
+      _controller?.setVolume(widget.muted ? 0 : 1);
     }
+    _syncPlayback();
+  }
+
+  void _togglePlay() {
+    final controller = _controller;
+    if (controller == null) return;
+    if (controller.value.isPlaying) {
+      _pausedByUser = true;
+      _playedByUser = false;
+    } else {
+      _pausedByUser = false;
+      _playedByUser = true;
+    }
+    _syncPlayback();
   }
 
   @override
@@ -306,11 +360,7 @@ class _ReelPageState extends ConsumerState<_ReelPage> with WidgetsBindingObserve
     final myId = ref.watch(sessionControllerProvider).value?.user?.id;
 
     return GestureDetector(
-      onTap: () {
-        final controller = _controller;
-        if (controller == null) return;
-        controller.value.isPlaying ? controller.pause() : controller.play();
-      },
+      onTap: _togglePlay,
       child: Stack(
         fit: StackFit.expand,
         children: [

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:video_player/video_player.dart';
+import '../../core/widgets/pause_video_in_background.dart';
 import '../../core/api_client.dart';
 import '../../core/media_upload_service.dart';
 import '../../core/session/session_controller.dart';
@@ -23,7 +24,11 @@ class CreateReelScreen extends ConsumerStatefulWidget {
 // without a hard block on "normal" clips.
 const _maxReelDuration = Duration(seconds: 90);
 
-class _CreateReelScreenState extends ConsumerState<CreateReelScreen> {
+class _CreateReelScreenState extends ConsumerState<CreateReelScreen>
+    with PauseVideoInBackground<CreateReelScreen> {
+  @override
+  VideoPlayerController? get backgroundPausableVideo => _videoController;
+
   final _captionController = TextEditingController();
   XFile? _video;
   VideoPlayerController? _videoController;
