@@ -1387,8 +1387,8 @@ class AppLocalizationsDoi extends AppLocalizations {
   String get listing => 'लिस्टिंग';
 
   @override
-  String seller(Object phone) {
-    return 'बिक्रेता: $phone';
+  String seller(Object name) {
+    return 'बिक्रेता: $name';
   }
 
   @override

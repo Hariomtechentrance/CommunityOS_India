@@ -2657,8 +2657,8 @@ abstract class AppLocalizations {
   /// UI text in lib/features/marketplace/listing_detail_screen.dart
   ///
   /// In en, this message translates to:
-  /// **'Seller: {phone}'**
-  String seller(Object phone);
+  /// **'Seller: {name}'**
+  String seller(Object name);
 
   /// UI text in lib/features/marketplace/listing_detail_screen.dart
   ///

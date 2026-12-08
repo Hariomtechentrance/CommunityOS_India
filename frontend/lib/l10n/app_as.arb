@@ -416,7 +416,7 @@
   "price": "মূল্য (₹)",
   "postListing": "প'ষ্ট লিষ্টিং",
   "listing": "লিষ্টিং",
-  "seller": "বিক্রেতা: {phone}",
+  "seller": "বিক্রেতা: {name}",
   "markAsClosed": "বন্ধ হিচাপে চিহ্নিত কৰক",
   "reactivateListing": "লিষ্টিং পুনৰ সক্ৰিয় কৰক",
   "sellRentGiveAway": "বিক্ৰী / ভাড়া / দান",

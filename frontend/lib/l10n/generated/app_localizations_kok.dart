@@ -1385,8 +1385,8 @@ class AppLocalizationsKok extends AppLocalizations {
   String get listing => 'लिस्टिंग';
 
   @override
-  String seller(Object phone) {
-    return 'विक्रेतो: $phone';
+  String seller(Object name) {
+    return 'विक्रेतो: $name';
   }
 
   @override

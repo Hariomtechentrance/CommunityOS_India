@@ -1386,8 +1386,8 @@ class AppLocalizationsGu extends AppLocalizations {
   String get listing => 'લિસ્ટિંગ';
 
   @override
-  String seller(Object phone) {
-    return 'વેચનાર: $phone';
+  String seller(Object name) {
+    return 'વેચનાર: $name';
   }
 
   @override

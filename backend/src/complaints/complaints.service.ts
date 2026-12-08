@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateComplaintDto } from './dto/create-complaint.dto';
-import { CONTACT_USER_SELECT } from '../common/user-select';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class ComplaintsService {
@@ -16,7 +16,7 @@ export class ComplaintsService {
   listForSociety(societyId: string, onlyOwnedBy?: string) {
     return this.prisma.complaint.findMany({
       where: { societyId, ...(onlyOwnedBy ? { raisedById: onlyOwnedBy } : {}) },
-      include: { raisedBy: { select: CONTACT_USER_SELECT }, unit: true },
+      include: { raisedBy: { select: PUBLIC_USER_SELECT }, unit: true },
       orderBy: { createdAt: 'desc' },
     });
   }

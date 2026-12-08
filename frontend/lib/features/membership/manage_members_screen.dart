@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
+import '../../core/widgets/user_avatar.dart';
 import '../../models/membership.dart';
 import 'membership_repository.dart';
 
@@ -84,7 +86,11 @@ class _ManageMembersScreenState extends ConsumerState<ManageMembersScreen> {
                     return Card(
                       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                       child: ListTile(
-                        title: Text(membership.user?.phone ?? membership.userId),
+                        leading: UserAvatar(avatarUrl: membership.user?.avatarUrl, radius: 18),
+                        title: Text(membership.user?.name ?? context.l10n.someone),
+                        // Tap to open their profile, where you can message or
+                        // call them in-app before deciding (no number shown).
+                        onTap: () => context.push('/home/users/${membership.userId}'),
                         subtitle: Text(
                           membership.collegeEmail != null
                               ? context.l10n.claimedCollegeEmail('${membership.collegeEmail}')

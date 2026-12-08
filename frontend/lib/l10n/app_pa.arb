@@ -415,7 +415,7 @@
   "price": "ਕੀਮਤ (₹)",
   "postListing": "ਪੋਸਟ ਲਿਸਟਿੰਗ",
   "listing": "ਲਿਸਟਿੰਗ",
-  "seller": "ਵਿਕਰੇਤਾ: {phone}",
+  "seller": "ਵਿਕਰੇਤਾ: {name}",
   "markAsClosed": "ਬੰਦ ਵਜੋਂ ਮਾਰਕ ਕਰੋ",
   "reactivateListing": "ਲਿਸਟਿੰਗ ਦੁਬਾਰਾ ਚਾਲੂ ਕਰੋ",
   "sellRentGiveAway": "ਵੇਚੋ / ਕਿਰਾਏ 'ਤੇ ਦਿਓ / ਦਿਓ",

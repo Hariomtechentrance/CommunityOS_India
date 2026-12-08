@@ -6,7 +6,7 @@ import {
 import { ListingCategory, ListingStatus } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateListingDto } from './dto/create-listing.dto';
-import { CONTACT_USER_SELECT } from '../common/user-select';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class ListingsService {
@@ -37,7 +37,7 @@ export class ListingsService {
         status: status ?? ListingStatus.ACTIVE,
         ...(category ? { category } : {}),
       },
-      include: { seller: { select: CONTACT_USER_SELECT } },
+      include: { seller: { select: PUBLIC_USER_SELECT } },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -45,7 +45,7 @@ export class ListingsService {
   async findOne(societyId: string, listingId: string) {
     const listing = await this.prisma.listing.findUnique({
       where: { id: listingId },
-      include: { seller: { select: CONTACT_USER_SELECT } },
+      include: { seller: { select: PUBLIC_USER_SELECT } },
     });
     if (!listing || listing.societyId !== societyId) {
       throw new NotFoundException('Listing not found');

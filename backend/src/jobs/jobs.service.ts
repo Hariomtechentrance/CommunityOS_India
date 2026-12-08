@@ -6,7 +6,7 @@ import {
 import { JobApplicationStatus, JobStatus, JobType } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateJobDto } from './dto/create-job.dto';
-import { CONTACT_USER_SELECT, PUBLIC_USER_SELECT } from '../common/user-select';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class JobsService {
@@ -94,7 +94,7 @@ export class JobsService {
       throw new ForbiddenException('Only the poster can view applicants');
     return this.prisma.jobApplication.findMany({
       where: { jobId },
-      include: { applicant: { select: CONTACT_USER_SELECT } },
+      include: { applicant: { select: PUBLIC_USER_SELECT } },
       orderBy: { createdAt: 'desc' },
     });
   }

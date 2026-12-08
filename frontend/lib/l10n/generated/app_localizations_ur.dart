@@ -1385,8 +1385,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String get listing => 'لسٹنگ';
 
   @override
-  String seller(Object phone) {
-    return 'بیچنے والا: $phone';
+  String seller(Object name) {
+    return 'بیچنے والا: $name';
   }
 
   @override

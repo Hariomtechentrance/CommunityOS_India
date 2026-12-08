@@ -6,7 +6,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { RequestMembershipDto } from './dto/request-membership.dto';
 import { MembershipRole, MembershipStatus } from './common/roles.enum';
-import { CONTACT_USER_SELECT } from '../common/user-select';
+import { PUBLIC_USER_SELECT } from '../common/user-select';
 
 @Injectable()
 export class MembershipsService {
@@ -81,7 +81,7 @@ export class MembershipsService {
   listForSociety(societyId: string, status?: MembershipStatus) {
     return this.prisma.membership.findMany({
       where: { societyId, ...(status ? { status } : {}) },
-      include: { user: { select: CONTACT_USER_SELECT }, unit: true },
+      include: { user: { select: PUBLIC_USER_SELECT }, unit: true },
       orderBy: { createdAt: 'desc' },
     });
   }

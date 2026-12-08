@@ -1403,8 +1403,8 @@ class AppLocalizationsTa extends AppLocalizations {
   String get listing => 'பட்டியல்';
 
   @override
-  String seller(Object phone) {
-    return 'விற்பனையாளர்: $phone';
+  String seller(Object name) {
+    return 'விற்பனையாளர்: $name';
   }
 
   @override

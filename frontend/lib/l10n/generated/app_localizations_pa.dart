@@ -1384,8 +1384,8 @@ class AppLocalizationsPa extends AppLocalizations {
   String get listing => 'ਲਿਸਟਿੰਗ';
 
   @override
-  String seller(Object phone) {
-    return 'ਵਿਕਰੇਤਾ: $phone';
+  String seller(Object name) {
+    return 'ਵਿਕਰੇਤਾ: $name';
   }
 
   @override

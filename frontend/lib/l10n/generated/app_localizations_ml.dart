@@ -1398,8 +1398,8 @@ class AppLocalizationsMl extends AppLocalizations {
   String get listing => 'ലിസ്റ്റിംഗ്';
 
   @override
-  String seller(Object phone) {
-    return 'വിൽപ്പനക്കാരൻ: $phone';
+  String seller(Object name) {
+    return 'വിൽപ്പനക്കാരൻ: $name';
   }
 
   @override

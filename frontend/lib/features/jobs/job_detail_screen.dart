@@ -6,6 +6,7 @@ import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
 import '../../core/widgets/user_avatar.dart';
 import '../../models/job.dart';
+import '../users/contact_buttons.dart';
 import 'jobs_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
@@ -235,6 +236,11 @@ class _JobDetailScreenState extends ConsumerState<JobDetailScreen> {
                                       Expanded(
                                         child: Text(app.applicant?.name ?? context.l10n.applicant),
                                       ),
+                                      if (app.applicant != null)
+                                        ContactButtons(
+                                          userId: app.applicant!.id,
+                                          name: app.applicant!.name,
+                                        ),
                                       Text(
                                         app.status,
                                         style: TextStyle(

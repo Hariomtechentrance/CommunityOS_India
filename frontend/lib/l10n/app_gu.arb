@@ -416,7 +416,7 @@
   "price": "કિંમત (₹)",
   "postListing": "પોસ્ટ લિસ્ટિંગ",
   "listing": "લિસ્ટિંગ",
-  "seller": "વેચનાર: {phone}",
+  "seller": "વેચનાર: {name}",
   "markAsClosed": "બંધ તરીકે ચિહ્નિત કરો",
   "reactivateListing": "લિસ્ટિંગ ફરીથી સક્રિય કરો",
   "sellRentGiveAway": "વેચો / ભાડે આપો / આપો",

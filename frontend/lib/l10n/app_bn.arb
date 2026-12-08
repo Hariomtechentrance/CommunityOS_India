@@ -418,7 +418,7 @@
   "price": "মূল্য (₹)",
   "postListing": "পোস্ট লিস্টিং",
   "listing": "লিস্টিং",
-  "seller": "বিক্রেতা: {phone}",
+  "seller": "বিক্রেতা: {name}",
   "markAsClosed": "বন্ধ হিসেবে চিহ্নিত করুন",
   "reactivateListing": "লিস্টিং পুনরায় সক্রিয় করুন",
   "sellRentGiveAway": "বিক্রি / ভাড়া / দান করুন",

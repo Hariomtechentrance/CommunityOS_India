@@ -1395,8 +1395,8 @@ class AppLocalizationsKn extends AppLocalizations {
   String get listing => 'ಪಟ್ಟಿ';
 
   @override
-  String seller(Object phone) {
-    return 'ಮಾರಾಟಗಾರ: $phone';
+  String seller(Object name) {
+    return 'ಮಾರಾಟಗಾರ: $name';
   }
 
   @override

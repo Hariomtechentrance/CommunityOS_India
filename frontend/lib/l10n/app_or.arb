@@ -416,7 +416,7 @@
   "price": "ମୂଲ୍ୟ (₹)",
   "postListing": "ପୋଷ୍ଟ ଲିଷ୍ଟିଂ",
   "listing": "ଲିଷ୍ଟିଂ",
-  "seller": "ବିକ୍ରେତା: {phone}",
+  "seller": "ବିକ୍ରେତା: {name}",
   "markAsClosed": "ବନ୍ଦ ଭାବରେ ଚିହ୍ନିତ କରନ୍ତୁ",
   "reactivateListing": "ଲିଷ୍ଟିଂ ପୁନଃସକ୍ରିୟ କରନ୍ତୁ",
   "sellRentGiveAway": "ବିକ୍ରୟ / ଭଡା / ଦିଅନ୍ତୁ",

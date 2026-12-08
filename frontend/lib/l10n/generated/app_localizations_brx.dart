@@ -1386,8 +1386,8 @@ class AppLocalizationsBrx extends AppLocalizations {
   String get listing => 'लिष्टिं';
 
   @override
-  String seller(Object phone) {
-    return 'बिदिरग्रा: $phone';
+  String seller(Object name) {
+    return 'बिदिरग्रा: $name';
   }
 
   @override

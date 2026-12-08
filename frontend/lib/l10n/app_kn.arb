@@ -416,7 +416,7 @@
   "price": "ಬೆಲೆ (₹)",
   "postListing": "ಪೋಸ್ಟ್ ಪಟ್ಟಿ",
   "listing": "ಪಟ್ಟಿ",
-  "seller": "ಮಾರಾಟಗಾರ: {phone}",
+  "seller": "ಮಾರಾಟಗಾರ: {name}",
   "markAsClosed": "ಮುಚ್ಚಲಾಗಿದೆ ಎಂದು ಗುರುತಿಸಿ",
   "reactivateListing": "ಪಟ್ಟಿಯನ್ನು ಮರುಸಕ್ರಿಯಗೊಳಿಸಿ",
   "sellRentGiveAway": "ಮಾರಾಟ / ಬಾಡಿಗೆ / ನೀಡಿ",

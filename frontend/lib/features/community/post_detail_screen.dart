@@ -4,6 +4,7 @@ import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
 import '../../models/post.dart';
+import '../users/contact_buttons.dart';
 import 'post_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
@@ -104,9 +105,20 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                                 const SizedBox(height: 4),
                                 Text(_post!.body),
                                 const SizedBox(height: 4),
-                                Text(
-                                  _post!.author?.phone ?? '',
-                                  style: Theme.of(context).textTheme.bodySmall,
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        _post!.author?.name ?? context.l10n.someone,
+                                        style: Theme.of(context).textTheme.bodySmall,
+                                      ),
+                                    ),
+                                    if (_post!.author != null)
+                                      ContactButtons(
+                                        userId: _post!.author!.id,
+                                        name: _post!.author!.name,
+                                      ),
+                                  ],
                                 ),
                               ],
                             ),
@@ -122,7 +134,7 @@ class _PostDetailScreenState extends ConsumerState<PostDetailScreen> {
                           (comment) => Card(
                             child: ListTile(
                               title: Text(comment.body),
-                              subtitle: Text(comment.author?.phone ?? ''),
+                              subtitle: Text(comment.author?.name ?? context.l10n.someone),
                             ),
                           ),
                         ),

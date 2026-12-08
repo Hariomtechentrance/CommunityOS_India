@@ -1392,8 +1392,8 @@ class AppLocalizationsSat extends AppLocalizations {
   String get listing => 'ᱞᱤᱥᱴᱤᱝ';
 
   @override
-  String seller(Object phone) {
-    return 'ᱠᱷᱮᱵᱽᱨᱚᱜᱤᱡ: $phone';
+  String seller(Object name) {
+    return 'ᱠᱷᱮᱵᱽᱨᱚᱜᱤᱡ: $name';
   }
 
   @override

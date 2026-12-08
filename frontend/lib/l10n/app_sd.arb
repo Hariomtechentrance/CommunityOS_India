@@ -416,7 +416,7 @@
   "price": "قيمت (₹)",
   "postListing": "پوسٽ لسٽنگ",
   "listing": "لسٽنگ",
-  "seller": "وڪرو ڪندڙ: {phone}",
+  "seller": "وڪرو ڪندڙ: {name}",
   "markAsClosed": "بند طور نشان لڳايو",
   "reactivateListing": "لسٽنگ ٻيهر چالو ڪريو",
   "sellRentGiveAway": "ويچيو / ڪرائي تي ڏيو / ڏيو",

@@ -416,7 +416,7 @@
   "price": "விலை (₹)",
   "postListing": "பதிவு பட்டியல்",
   "listing": "பட்டியல்",
-  "seller": "விற்பனையாளர்: {phone}",
+  "seller": "விற்பனையாளர்: {name}",
   "markAsClosed": "மூடப்பட்டதாகக் குறிக்கவும்",
   "reactivateListing": "பட்டியலை மீண்டும் இயக்கவும்",
   "sellRentGiveAway": "விற்க / வாடகைக்கு / வழங்க",

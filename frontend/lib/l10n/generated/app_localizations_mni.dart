@@ -1384,8 +1384,8 @@ class AppLocalizationsMni extends AppLocalizations {
   String get listing => 'ꯂꯤꯁ꯭ꯇꯤꯡ';
 
   @override
-  String seller(Object phone) {
-    return 'ꯁꯤꯜꯂꯔ: $phone';
+  String seller(Object name) {
+    return 'ꯁꯤꯜꯂꯔ: $name';
   }
 
   @override

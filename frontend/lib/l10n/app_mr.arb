@@ -419,7 +419,7 @@
   "price": "किंमत (₹)",
   "postListing": "पोस्ट लिस्टिंग",
   "listing": "लिस्टिंग",
-  "seller": "विक्रेता: {phone}",
+  "seller": "विक्रेता: {name}",
   "markAsClosed": "बंद म्हणून चिन्हांकित करा",
   "reactivateListing": "लिस्टिंग पुन्हा सक्रिय करा",
   "sellRentGiveAway": "विक्री / भाडे / दान करा",

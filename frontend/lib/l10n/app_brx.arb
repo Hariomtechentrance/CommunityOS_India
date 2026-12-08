@@ -416,7 +416,7 @@
   "price": "मुं (₹)",
   "postListing": "पस्ट लिष्टिं",
   "listing": "लिष्टिं",
-  "seller": "बिदिरग्रा: {phone}",
+  "seller": "बिदिरग्रा: {name}",
   "markAsClosed": "बन्द होनानै दिन्थिफुं",
   "reactivateListing": "लिष्टिं फिन जागाय",
   "sellRentGiveAway": "बेचेन / भारा / होनाय",

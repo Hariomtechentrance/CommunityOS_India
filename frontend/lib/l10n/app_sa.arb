@@ -416,7 +416,7 @@
   "price": "मूल्यम् (₹)",
   "postListing": "पोस्ट लिस्टिंग",
   "listing": "लिस्टिंग",
-  "seller": "विक्रेता: {phone}",
+  "seller": "विक्रेता: {name}",
   "markAsClosed": "पिहितरूपेण चिह्नयतु",
   "reactivateListing": "लिस्टिंग पुनः सक्रियं कुर्वन्तु",
   "sellRentGiveAway": "विक्रीयताम् / भाटके दीयताम् / प्रदीयताम्",

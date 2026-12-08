@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
+import '../../core/widgets/user_avatar.dart';
 import '../../models/listing.dart';
+import '../users/contact_buttons.dart';
 import 'listing_repository.dart';
 
 import 'package:frontend/l10n/l10n.dart';
@@ -127,9 +129,17 @@ class _ListingDetailScreenState extends ConsumerState<ListingDetailScreen> {
                   if (_listing!.seller != null)
                     Row(
                       children: [
-                        const Icon(Icons.person, size: 18),
-                        const SizedBox(width: 6),
-                        Expanded(child: Text(context.l10n.seller(_listing!.seller!.phone))),
+                        UserAvatar(avatarUrl: _listing!.seller!.avatarUrl, radius: 16),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            context.l10n.seller(_listing!.seller!.name ?? context.l10n.someone),
+                          ),
+                        ),
+                        ContactButtons(
+                          userId: _listing!.seller!.id,
+                          name: _listing!.seller!.name,
+                        ),
                       ],
                     ),
                   if (isOwner) ...[

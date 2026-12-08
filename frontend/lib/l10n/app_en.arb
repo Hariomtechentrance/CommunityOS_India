@@ -1616,11 +1616,11 @@
   "@listing": {
     "description": "UI text in lib/features/marketplace/listing_detail_screen.dart"
   },
-  "seller": "Seller: {phone}",
+  "seller": "Seller: {name}",
   "@seller": {
     "description": "UI text in lib/features/marketplace/listing_detail_screen.dart",
     "placeholders": {
-      "phone": {
+      "name": {
         "type": "Object"
       }
     }

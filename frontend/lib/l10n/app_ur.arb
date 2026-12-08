@@ -416,7 +416,7 @@
   "price": "قیمت (₹)",
   "postListing": "پوسٹ لسٹنگ",
   "listing": "لسٹنگ",
-  "seller": "بیچنے والا: {phone}",
+  "seller": "بیچنے والا: {name}",
   "markAsClosed": "بند کے طور پر نشان زد کریں",
   "reactivateListing": "لسٹنگ دوبارہ فعال کریں",
   "sellRentGiveAway": "بیچیں / کرایہ پر دیں / دیں",

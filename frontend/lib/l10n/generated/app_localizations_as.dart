@@ -1390,8 +1390,8 @@ class AppLocalizationsAs extends AppLocalizations {
   String get listing => 'লিষ্টিং';
 
   @override
-  String seller(Object phone) {
-    return 'বিক্রেতা: $phone';
+  String seller(Object name) {
+    return 'বিক্রেতা: $name';
   }
 
   @override

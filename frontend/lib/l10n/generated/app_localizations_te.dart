@@ -1388,8 +1388,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String get listing => 'లిస్టింగ్';
 
   @override
-  String seller(Object phone) {
-    return 'విక్రేత: $phone';
+  String seller(Object name) {
+    return 'విక్రేత: $name';
   }
 
   @override

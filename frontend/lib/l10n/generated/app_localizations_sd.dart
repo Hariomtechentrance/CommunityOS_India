@@ -1383,8 +1383,8 @@ class AppLocalizationsSd extends AppLocalizations {
   String get listing => 'لسٽنگ';
 
   @override
-  String seller(Object phone) {
-    return 'وڪرو ڪندڙ: $phone';
+  String seller(Object name) {
+    return 'وڪرو ڪندڙ: $name';
   }
 
   @override

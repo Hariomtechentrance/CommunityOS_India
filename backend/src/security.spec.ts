@@ -7,7 +7,8 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { isMediaUrl } from './common/validators/is-media-url';
-import { CONTACT_USER_SELECT, PUBLIC_USER_SELECT } from './common/user-select';
+import * as userSelect from './common/user-select';
+import { PUBLIC_USER_SELECT } from './common/user-select';
 import { flagEnabled } from './common/environment';
 import { CallsGateway } from './calls/calls.gateway';
 import { JwtStrategy } from './auth/jwt.strategy';
@@ -35,11 +36,13 @@ describe('user data sent to other users', () => {
     for (const field of SENSITIVE)
       expect(PUBLIC_USER_SELECT).not.toHaveProperty(field);
   });
-  it('contact fields add only the phone number', () => {
-    for (const field of SENSITIVE.filter((f) => f !== 'phone')) {
-      expect(CONTACT_USER_SELECT).not.toHaveProperty(field);
+  it('no exported user select shares the phone number', () => {
+    // Society posts, listings, complaints, join requests and job applications
+    // used to include the author's phone. Contact now goes through in-app
+    // chat/calls, so no select handed to other users may carry it.
+    for (const select of Object.values(userSelect)) {
+      expect(select).not.toHaveProperty('phone');
     }
-    expect(CONTACT_USER_SELECT).toHaveProperty('phone', true);
   });
 });
 
