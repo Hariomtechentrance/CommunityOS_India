@@ -27,7 +27,8 @@ export class MessagesGateway
   @WebSocketServer()
   server: Server;
 
-  private readonly userToSocket = new Map<string, string>();
+  // A user can be signed in on several phones at once; each gets the push.
+  private readonly userToSockets = new Map<string, Set<string>>();
   private readonly socketToUser = new Map<string, string>();
 
   constructor(
@@ -41,21 +42,24 @@ export class MessagesGateway
       client.disconnect(true);
       return;
     }
-    this.userToSocket.set(userId, client.id);
+    const sockets = this.userToSockets.get(userId) ?? new Set<string>();
+    sockets.add(client.id);
+    this.userToSockets.set(userId, sockets);
     this.socketToUser.set(client.id, userId);
   }
 
   handleDisconnect(client: Socket) {
     const userId = this.socketToUser.get(client.id);
-    if (userId) {
-      this.userToSocket.delete(userId);
-      this.socketToUser.delete(client.id);
-    }
+    if (!userId) return;
+    this.socketToUser.delete(client.id);
+    const sockets = this.userToSockets.get(userId);
+    sockets?.delete(client.id);
+    if (sockets && sockets.size === 0) this.userToSockets.delete(userId);
   }
 
   pushToUser(userId: string, message: unknown) {
-    const socketId = this.userToSocket.get(userId);
-    if (!socketId) return;
-    this.server.to(socketId).emit('message:new', message);
+    for (const socketId of this.userToSockets.get(userId) ?? []) {
+      this.server.to(socketId).emit('message:new', message);
+    }
   }
 }

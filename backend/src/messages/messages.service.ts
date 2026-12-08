@@ -1,18 +1,38 @@
-import { ForbiddenException, Injectable } from '@nestjs/common';
+import {
+  BadRequestException,
+  ConflictException,
+  ForbiddenException,
+  HttpException,
+  Injectable,
+} from '@nestjs/common';
 import { MessageKind, Prisma } from '@prisma/client';
 import { BlocksService } from '../blocks/blocks.service';
 import { PrismaService } from '../prisma/prisma.service';
+import { DeviceKeysService } from './device-keys.service';
+import { parseEnvelope } from './e2e';
 
 @Injectable()
 export class MessagesService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly blocks: BlocksService,
+    private readonly deviceKeys: DeviceKeysService,
   ) {}
 
-  async send(senderId: string, receiverId: string, body: string, kind?: MessageKind) {
+  /**
+   * Saves a message. Once the recipient has an encryption key (any app
+   * version with end-to-end encryption), only encrypted messages are
+   * accepted - so an old app can't quietly send them plain text. Plain text
+   * is still accepted for someone who hasn't updated yet; the sender's app
+   * shows that the chat isn't encrypted.
+   */
+  async send(
+    senderId: string,
+    receiverId: string,
+    input: { body?: string; e2e?: unknown; kind?: MessageKind },
+  ) {
     if (await this.blocks.isBlockedEitherWay(senderId, receiverId)) {
-      throw new ForbiddenException('You can\'t message this user');
+      throw new ForbiddenException("You can't message this user");
     }
 
     // NO_ONE blocks new threads, but doesn't retroactively hide an existing
@@ -32,12 +52,58 @@ export class MessagesService {
         },
       });
       if (!existingThread) {
-        throw new ForbiddenException('This user isn\'t accepting messages right now');
+        throw new ForbiddenException(
+          "This user isn't accepting messages right now",
+        );
       }
     }
 
+    const kind = input.kind ?? MessageKind.TEXT;
+    const receiverDevices = await this.deviceKeys.activeDevices(receiverId);
+
+    if (input.e2e === undefined || input.e2e === null) {
+      const body = input.body?.trim();
+      if (!body) throw new BadRequestException('Message is empty');
+      if (receiverDevices.length > 0) {
+        throw new HttpException(
+          'Please update NIKAT to send this message. Chats with this person are end-to-end encrypted.',
+          426, // Upgrade Required
+        );
+      }
+      return this.prisma.message.create({
+        data: { senderId, receiverId, body, kind },
+      });
+    }
+
+    const envelope = parseEnvelope(input.e2e);
+    const senderDevices = await this.deviceKeys.activeDevices(senderId);
+    const keysChanged = () =>
+      new ConflictException({
+        statusCode: 409,
+        code: 'e2e_keys_changed',
+        message: 'Encryption keys changed. Please try again.',
+      });
+    if (!senderDevices.some((d) => d.deviceId === envelope.sd))
+      throw keysChanged();
+    // Every phone the recipient is signed in on must be able to open it,
+    // and nobody else may be slipped into the list.
+    if (receiverDevices.length === 0) throw keysChanged();
+    const allowed = new Set(
+      [...senderDevices, ...receiverDevices].map((d) => d.deviceId),
+    );
+    if (Object.keys(envelope.k).some((id) => !allowed.has(id)))
+      throw keysChanged();
+    if (receiverDevices.some((d) => !envelope.k[d.deviceId]))
+      throw keysChanged();
+
     return this.prisma.message.create({
-      data: { senderId, receiverId, body, kind: kind ?? MessageKind.TEXT },
+      data: {
+        senderId,
+        receiverId,
+        body: '',
+        kind,
+        e2e: envelope as unknown as Prisma.InputJsonValue,
+      },
     });
   }
 
@@ -70,6 +136,7 @@ export class MessagesService {
         receiverId: string;
         body: string;
         kind: MessageKind;
+        e2e: Prisma.JsonValue | null;
         createdAt: Date;
         otherUserId: string;
       }[]
@@ -98,9 +165,17 @@ export class MessagesService {
         otherUser: otherUserById.get(m.otherUserId),
         lastMessage: m,
       }))
-      .filter((t): t is { otherUser: NonNullable<typeof t.otherUser>; lastMessage: typeof t.lastMessage } =>
-        !!t.otherUser,
+      .filter(
+        (
+          t,
+        ): t is {
+          otherUser: NonNullable<typeof t.otherUser>;
+          lastMessage: typeof t.lastMessage;
+        } => !!t.otherUser,
       )
-      .sort((a, b) => b.lastMessage.createdAt.getTime() - a.lastMessage.createdAt.getTime());
+      .sort(
+        (a, b) =>
+          b.lastMessage.createdAt.getTime() - a.lastMessage.createdAt.getTime(),
+      );
   }
 }

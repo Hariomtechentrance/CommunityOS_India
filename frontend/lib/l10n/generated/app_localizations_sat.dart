@@ -2425,4 +2425,32 @@ class AppLocalizationsSat extends AppLocalizations {
   @override
   String get somethingWentWrongOnOurSide =>
       'Something went wrong on our side. Please try again in a moment.';
+
+  @override
+  String e2eOnBanner(String name) {
+    return 'Messages are end-to-end encrypted. Only you and $name can read them, not even NIKAT. Tap to verify.';
+  }
+
+  @override
+  String e2eOffBanner(String name) {
+    return 'Messages to $name aren\'t end-to-end encrypted yet. They will be once $name updates NIKAT.';
+  }
+
+  @override
+  String get e2eCantOpenHere =>
+      'This message can\'t be opened on this phone. It was sent before you signed in here.';
+
+  @override
+  String get e2eEncryptedMessage => 'Encrypted message';
+
+  @override
+  String get e2eSecurityCode => 'Security code';
+
+  @override
+  String get e2eVerifyEncryption => 'Verify encryption';
+
+  @override
+  String e2eSecurityCodeHelp(String name) {
+    return 'Compare this code with the one on $name\'s phone, in person or on a call. If they match, your chat is end-to-end encrypted and no one is in between. The code changes when either of you signs in on a new phone.';
+  }
 }

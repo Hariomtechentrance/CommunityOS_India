@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'core/e2e/e2e_service.dart';
 import 'core/locale/fallback_localizations.dart';
 import 'core/locale/locale_controller.dart';
 import 'core/session/session_controller.dart';
@@ -76,7 +77,7 @@ class CommunityOsApp extends ConsumerWidget {
         }
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
-          child: EmergencyAlertOverlay(child: CallOverlay(child: child)),
+          child: E2eBootstrap(child: EmergencyAlertOverlay(child: CallOverlay(child: child))),
         );
       },
     );

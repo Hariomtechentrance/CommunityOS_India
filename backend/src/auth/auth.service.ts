@@ -117,6 +117,12 @@ export class AuthService {
       data: { tokenVersion: { increment: 1 } },
       select: { firebaseUid: true, phone: true },
     });
+    // Stop encrypting chats to phones that are now signed out. Each phone
+    // re-registers its key when it signs in again.
+    await this.prisma.deviceKey.updateMany({
+      where: { userId, revokedAt: null },
+      data: { revokedAt: new Date() },
+    });
     if (this.firebaseApp) {
       try {
         const auth = getAuth(this.firebaseApp);

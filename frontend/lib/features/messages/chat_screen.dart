@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/api_client.dart';
 import '../../core/curated_emoji.dart';
+import '../../core/e2e/e2e_service.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
 import '../../models/message.dart';
@@ -30,25 +31,123 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   MessageService? _messageService;
   bool _showEmojiPicker = false;
 
+  /// Whether the other person's app can receive end-to-end encrypted
+  /// messages (null while checking or if the check failed).
+  bool? _encrypted;
+
   @override
   void initState() {
     super.initState();
     _load();
+    _checkEncryption();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _messageService = ref.read(messageServiceProvider);
       _messageService?.incoming.addListener(_onIncoming);
     });
   }
 
-  void _onIncoming() {
-    final message = _messageService?.incoming.value;
-    if (message == null) return;
+  Future<void> _checkEncryption() async {
+    final e2e = ref.read(e2eServiceProvider);
+    if (e2e == null) return;
+    try {
+      final devices = await e2e.devicesOf(widget.otherUserId);
+      if (mounted) setState(() => _encrypted = devices.isNotEmpty);
+    } catch (_) {
+      // Leave the banner out rather than guess.
+    }
+  }
+
+  Future<void> _onIncoming() async {
+    final raw = _messageService?.incoming.value;
+    if (raw == null) return;
     final isForThisThread =
-        message.senderId == widget.otherUserId || message.receiverId == widget.otherUserId;
+        raw.senderId == widget.otherUserId || raw.receiverId == widget.otherUserId;
     if (!isForThisThread) return;
-    if (_messages.any((m) => m.id == message.id)) return;
+    if (_messages.any((m) => m.id == raw.id)) return;
+    final message = await ref.read(e2eServiceProvider)?.open(raw) ?? raw;
+    if (!mounted || _messages.any((m) => m.id == message.id)) return;
+    // A message from them that's encrypted means their app now supports it.
+    if (message.encrypted && message.senderId == widget.otherUserId) _encrypted = true;
     setState(() => _messages = [..._messages, message]);
     _scrollToBottom();
+  }
+
+  Future<void> _showSecurityCode() async {
+    final e2e = ref.read(e2eServiceProvider);
+    if (e2e == null) return;
+    final name = widget.otherUserName ?? context.l10n.someone;
+    String? code;
+    try {
+      code = await e2e.securityCodeWith(widget.otherUserId);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(apiErrorMessage(e))));
+      return;
+    }
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.lock_outline),
+        title: Text(context.l10n.e2eSecurityCode),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (code != null)
+              SelectableText(
+                code,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontFamily: 'monospace',
+                  fontSize: 18,
+                  letterSpacing: 1.5,
+                  height: 1.6,
+                ),
+              )
+            else
+              Text(context.l10n.e2eOffBanner(name)),
+            if (code != null) ...[
+              const SizedBox(height: 16),
+              Text(context.l10n.e2eSecurityCodeHelp(name)),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: Text(MaterialLocalizations.of(context).okButtonLabel),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _encryptionBanner(BuildContext context) {
+    final encrypted = _encrypted;
+    if (encrypted == null) return const SizedBox.shrink();
+    final name = widget.otherUserName ?? context.l10n.someone;
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: encrypted ? scheme.secondaryContainer.withValues(alpha: 0.5) : scheme.errorContainer,
+      child: InkWell(
+        onTap: encrypted ? _showSecurityCode : null,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          child: Row(
+            children: [
+              Icon(encrypted ? Icons.lock_outline : Icons.lock_open_outlined, size: 16),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  encrypted ? context.l10n.e2eOnBanner(name) : context.l10n.e2eOffBanner(name),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _load() async {
@@ -82,7 +181,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final message = await ref
           .read(messageRepositoryProvider)
           .send(widget.otherUserId, body, kind: kind);
-      setState(() => _messages = [..._messages, message]);
+      // The live push of this same message can arrive first (it also goes
+      // to the sender's other phones) - keep one copy.
+      setState(() => _messages = [..._messages.where((m) => m.id != message.id), message]);
       _scrollToBottom();
     } catch (e) {
       if (!mounted) return;
@@ -128,10 +229,21 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     final myId = ref.watch(sessionControllerProvider).value?.user?.id;
 
     return Scaffold(
-      appBar: AppBar(title: Text(widget.otherUserName ?? context.l10n.chat)),
+      appBar: AppBar(
+        title: Text(widget.otherUserName ?? context.l10n.chat),
+        actions: [
+          if (_encrypted == true)
+            IconButton(
+              icon: const Icon(Icons.lock_outline),
+              tooltip: context.l10n.e2eVerifyEncryption,
+              onPressed: _showSecurityCode,
+            ),
+        ],
+      ),
       body: MaxWidthBox(
         child: Column(
           children: [
+            _encryptionBanner(context),
             Expanded(
               child: _loading
                   ? const Center(child: CircularProgressIndicator())
@@ -144,7 +256,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       itemBuilder: (context, index) {
                         final message = _messages[index];
                         final isMine = message.senderId == myId;
-                        final isSticker = message.kind == MessageKind.sticker;
+                        final isSticker =
+                            message.kind == MessageKind.sticker && !message.unreadable;
                         return Align(
                           alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
                           child: Container(
@@ -161,10 +274,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                                         : Theme.of(context).colorScheme.surfaceContainerHighest,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                            child: Text(
-                              message.body,
-                              style: isSticker ? const TextStyle(fontSize: 48) : null,
-                            ),
+                            child: message.unreadable
+                                ? Text(
+                                    context.l10n.e2eCantOpenHere,
+                                    style: const TextStyle(
+                                      fontStyle: FontStyle.italic,
+                                      color: Colors.black54,
+                                    ),
+                                  )
+                                : Text(
+                                    message.body,
+                                    style: isSticker ? const TextStyle(fontSize: 48) : null,
+                                  ),
                           ),
                         );
                       },

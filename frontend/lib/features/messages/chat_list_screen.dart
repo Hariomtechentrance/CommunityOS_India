@@ -69,10 +69,22 @@ class _ChatListScreenState extends ConsumerState<ChatListScreen> {
                     return ListTile(
                       leading: UserAvatar(avatarUrl: thread.otherUser.avatarUrl),
                       title: Text(thread.otherUser.name ?? context.l10n.someone),
-                      subtitle: Text(
-                        thread.lastMessage.body,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                      subtitle: Row(
+                        children: [
+                          if (thread.lastMessage.encrypted) ...[
+                            const Icon(Icons.lock_outline, size: 14),
+                            const SizedBox(width: 4),
+                          ],
+                          Expanded(
+                            child: Text(
+                              thread.lastMessage.unreadable
+                                  ? context.l10n.e2eEncryptedMessage
+                                  : thread.lastMessage.body,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
                       ),
                       onTap: () => context.push(
                         '/home/messages/${thread.otherUser.id}',

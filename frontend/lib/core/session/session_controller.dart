@@ -13,6 +13,7 @@ import '../../models/membership.dart';
 import '../../models/society.dart';
 import '../../models/user.dart';
 import '../api_client.dart';
+import '../e2e/e2e_service.dart';
 import 'session_storage.dart';
 
 class SessionState {
@@ -224,6 +225,8 @@ class SessionController extends AsyncNotifier<SessionState> {
   }
 
   Future<void> logout() async {
+    // While still signed in: stop others encrypting new chats to this phone.
+    await ref.read(e2eServiceProvider)?.signOut();
     ref.read(apiClientProvider).token = null;
     await _storage.clear();
     state = const AsyncData(SessionState());

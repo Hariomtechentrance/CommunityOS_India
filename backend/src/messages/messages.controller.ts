@@ -36,13 +36,14 @@ export class MessagesController {
     @CurrentUser() user: { userId: string },
     @Body() dto: SendMessageDto,
   ) {
-    const message = await this.messages.send(
-      user.userId,
-      dto.toUserId,
-      dto.body,
-      dto.kind,
-    );
+    const message = await this.messages.send(user.userId, dto.toUserId, {
+      body: dto.body,
+      e2e: dto.e2e,
+      kind: dto.kind,
+    });
     this.gateway.pushToUser(dto.toUserId, message);
+    // The sender's other signed-in phones get it too (they hold a key for it).
+    this.gateway.pushToUser(user.userId, message);
     return message;
   }
 }

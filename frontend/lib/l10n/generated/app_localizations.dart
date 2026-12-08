@@ -4495,6 +4495,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong on our side. Please try again in a moment.'**
   String get somethingWentWrongOnOurSide;
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages are end-to-end encrypted. Only you and {name} can read them, not even NIKAT. Tap to verify.'**
+  String e2eOnBanner(String name);
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Messages to {name} aren\'t end-to-end encrypted yet. They will be once {name} updates NIKAT.'**
+  String e2eOffBanner(String name);
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'This message can\'t be opened on this phone. It was sent before you signed in here.'**
+  String get e2eCantOpenHere;
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted message'**
+  String get e2eEncryptedMessage;
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Security code'**
+  String get e2eSecurityCode;
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Verify encryption'**
+  String get e2eVerifyEncryption;
+
+  /// End-to-end encrypted chat (lib/features/messages/chat_screen.dart)
+  ///
+  /// In en, this message translates to:
+  /// **'Compare this code with the one on {name}\'s phone, in person or on a call. If they match, your chat is end-to-end encrypted and no one is in between. The code changes when either of you signs in on a new phone.'**
+  String e2eSecurityCodeHelp(String name);
 }
 
 class _AppLocalizationsDelegate

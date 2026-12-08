@@ -3017,5 +3017,48 @@
   "somethingWentWrongOnOurSide": "Something went wrong on our side. Please try again in a moment.",
   "@somethingWentWrongOnOurSide": {
     "description": "UI text in lib/core/api_client.dart"
+  },
+  "e2eOnBanner": "Messages are end-to-end encrypted. Only you and {name} can read them, not even NIKAT. Tap to verify.",
+  "@e2eOnBanner": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "e2eOffBanner": "Messages to {name} aren't end-to-end encrypted yet. They will be once {name} updates NIKAT.",
+  "@e2eOffBanner": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "e2eCantOpenHere": "This message can't be opened on this phone. It was sent before you signed in here.",
+  "@e2eCantOpenHere": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)"
+  },
+  "e2eEncryptedMessage": "Encrypted message",
+  "@e2eEncryptedMessage": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)"
+  },
+  "e2eSecurityCode": "Security code",
+  "@e2eSecurityCode": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)"
+  },
+  "e2eVerifyEncryption": "Verify encryption",
+  "@e2eVerifyEncryption": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)"
+  },
+  "e2eSecurityCodeHelp": "Compare this code with the one on {name}'s phone, in person or on a call. If they match, your chat is end-to-end encrypted and no one is in between. The code changes when either of you signs in on a new phone.",
+  "@e2eSecurityCodeHelp": {
+    "description": "End-to-end encrypted chat (lib/features/messages/chat_screen.dart)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -173,6 +173,7 @@ model User {
   jobApplications          JobApplication[]
   sentMessages             Message[]             @relation("MessageSender")
   receivedMessages         Message[]             @relation("MessageReceiver")
+  deviceKeys               DeviceKey[]
   stories                  Story[]
   storyViews               StoryView[]
   storyReactions           StoryReaction[]
@@ -665,12 +666,36 @@ enum MessageKind {
   STICKER
 }
 
+/// The public half of one app install's end-to-end encryption key (X25519).
+/// The private half never leaves the device. Rows are revoked, not deleted,
+/// so messages sent to a device that later signed out can still be matched
+/// to the key that sent them.
+model DeviceKey {
+  /// Random id chosen by the device when it creates its key.
+  id         String    @id
+  userId     String
+  /// Base64 of the 32-byte X25519 public key.
+  publicKey  String
+  createdAt  DateTime  @default(now())
+  lastSeenAt DateTime  @default(now())
+  revokedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+}
+
 model Message {
   id         String      @id @default(cuid())
   senderId   String
   receiverId String
+  /// Plain text only for messages sent before end-to-end encryption, or to
+  /// someone whose app has no encryption key yet. Empty when `e2e` is set.
   body       String
   kind       MessageKind @default(TEXT)
+  /// End-to-end encrypted payload (see messages/e2e.ts). The server can't read
+  /// it: only the devices listed in it hold the keys to open it.
+  e2e        Json?
   createdAt  DateTime    @default(now())
 
   sender   User @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
@@ -1227,4 +1252,3 @@ model AccountDeletionRequest {
 
   @@index([status, createdAt])
 }
-
