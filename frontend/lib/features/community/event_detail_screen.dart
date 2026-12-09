@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/date_format.dart';
 import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
@@ -90,7 +91,7 @@ class _EventDetailScreenState extends ConsumerState<EventDetailScreen> {
                     children: [
                       const Icon(Icons.schedule, size: 18),
                       const SizedBox(width: 4),
-                      Expanded(child: Text(_event!.startAt.toLocal().toString())),
+                      Expanded(child: Text(formatDateTime(context, _event!.startAt))),
                     ],
                   ),
                   const SizedBox(height: 20),

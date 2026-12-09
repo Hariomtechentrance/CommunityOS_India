@@ -151,7 +151,10 @@ class _HomeFeedScreenState extends ConsumerState<HomeFeedScreen> {
       ),
       drawer: Drawer(
         child: SafeArea(
-          child: Column(
+          // Scrolls, so Settings / Log out stay reachable on short or
+          // large-font screens instead of overflowing off the bottom.
+          child: ListView(
+            padding: EdgeInsets.zero,
             children: [
               DrawerHeader(
                 child: Column(

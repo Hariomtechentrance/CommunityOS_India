@@ -282,19 +282,29 @@ class _CreateStoryScreenState extends ConsumerState<CreateStoryScreen>
                 children: [
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
+                      // Three buttons share the row: keep the padding small and let
+                      // a long label shrink instead of being cut off.
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
                       onPressed: _pickImage,
                       icon: const Icon(Icons.photo),
-                      label: Text(context.l10n.photo),
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(context.l10n.photo)),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(foregroundColor: Colors.white),
+                      // Three buttons share the row: keep the padding small and let
+                      // a long label shrink instead of being cut off.
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
                       onPressed: _pickVideo,
                       icon: const Icon(Icons.videocam),
-                      label: Text(context.l10n.video),
+                      label: FittedBox(fit: BoxFit.scaleDown, child: Text(context.l10n.video)),
                     ),
                   ),
                   const SizedBox(width: 12),

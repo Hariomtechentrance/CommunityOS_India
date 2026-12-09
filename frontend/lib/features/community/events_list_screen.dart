@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/date_format.dart';
 import '../../core/api_client.dart';
 import '../../core/session/session_controller.dart';
 import '../../core/widgets/max_width_box.dart';
@@ -80,7 +81,7 @@ class _EventsListScreenState extends ConsumerState<EventsListScreen> {
                       child: ListTile(
                         onTap: () => context.push('/home/society/community/events/${event.id}'),
                         title: Text(event.title),
-                        subtitle: Text('${event.startAt.toLocal()}\n${event.location}'),
+                        subtitle: Text('${formatDateTime(context, event.startAt)}\n${event.location}'),
                         isThreeLine: true,
                         trailing: Text(context.l10n.going(event.countFor(RsvpStatus.going))),
                       ),
