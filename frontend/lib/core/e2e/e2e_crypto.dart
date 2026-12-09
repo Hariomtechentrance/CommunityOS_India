@@ -13,6 +13,8 @@ import 'dart:typed_data';
 
 import 'package:cryptography/cryptography.dart';
 
+import 'package:frontend/l10n/l10n.dart';
+
 const e2eVersion = 1;
 const _label = 'nikat-e2e-v1';
 
@@ -34,10 +36,10 @@ class DeviceKey {
   DeviceKey({required this.deviceId, required this.userId, required this.publicKey});
 
   factory DeviceKey.fromJson(Map<String, dynamic> json) => DeviceKey(
-        deviceId: json['deviceId'] as String,
-        userId: json['userId'] as String,
-        publicKey: json['publicKey'] as String,
-      );
+    deviceId: json['deviceId'] as String,
+    userId: json['userId'] as String,
+    publicKey: json['publicKey'] as String,
+  );
 }
 
 class E2eCrypto {
