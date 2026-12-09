@@ -55,10 +55,10 @@ def _reset_newbie():
 
 def _setup_getting_started():
     _reset_newbie()
-    d.shell("pm clear com.communityos.app", check=False)
-    d.shell("pm grant com.communityos.app android.permission.ACCESS_FINE_LOCATION", check=False)
-    d.shell("pm grant com.communityos.app android.permission.ACCESS_COARSE_LOCATION", check=False)
-    d.shell("pm grant com.communityos.app android.permission.POST_NOTIFICATIONS", check=False)
+    d.shell(f"pm clear {d.PACKAGE}", check=False)
+    d.shell(f"pm grant {d.PACKAGE} android.permission.ACCESS_FINE_LOCATION", check=False)
+    d.shell(f"pm grant {d.PACKAGE} android.permission.ACCESS_COARSE_LOCATION", check=False)
+    d.shell(f"pm grant {d.PACKAGE} android.permission.POST_NOTIFICATIONS", check=False)
     launch_as(None, wait_for="Login", language_prompt_seen=True)
 
 

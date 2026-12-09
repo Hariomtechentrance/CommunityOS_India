@@ -5,6 +5,11 @@
     python3 studio.py compose 03 [04 ...]   # build the final MP4 from a recording
     python3 studio.py make 03 [04 ...]      # record + compose
     python3 studio.py full                  # join all chapters into one guide
+    python3 studio.py voice [03 ...]        # synthesise + check all narration up front
+
+TUT_LANG=hi (the default) narrates in Hindi with Gemini text-to-speech
+(tts_gemini.py) and Hindi on-screen labels; TUT_LANG=en uses the Mac's
+English voice and the original English chapters.
 
 Each chapter is a list of Steps (see videos.py). A step's narration is
 synthesised first, so while recording the runner knows how long the voice
@@ -32,8 +37,11 @@ import driver as d
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Work files and finished videos live outside the repo (the Desktop syncs to
 # iCloud, which would upload gigabytes of intermediate footage).
+LANG = os.environ.get("TUT_LANG", "hi")
 BUILD = os.environ.get("TUT_BUILD", os.path.expanduser("~/Library/Caches/nikat-tutorials"))
-OUT = os.environ.get("TUT_OUT", os.path.expanduser("~/Movies/NIKAT How-to Guide"))
+OUT = os.environ.get("TUT_OUT", os.path.expanduser(
+    "~/Movies/NIKAT Hindi Guide" if LANG == "hi" else "~/Movies/NIKAT How-to Guide"))
+REC = os.path.join(BUILD, "rec" if LANG == "en" else f"rec-{LANG}")
 TTS_DIR = os.path.join(BUILD, "tts")
 ASSETS = os.path.join(BUILD, "assets")
 LOGO = os.path.join(HERE, "..", "frontend", "assets", "images", "nikat_logo.jpg")
@@ -58,6 +66,29 @@ SOFT = "&H00E9DCCF&"
 # Spoken forms for words the voice mispronounces (captions keep the original).
 SPOKEN = {"NIKAT": "Nikat", "Niikat": "Nikat", "OTP": "O T P", "SOS": "S O S", "UPI": "U P I",
           "e.g.": "for example", "BBMP": "B B M P", "₹": "rupees "}
+if LANG == "hi":
+    # "Nikat" is the Hindi word for "near", so the voice says it naturally in Devanagari.
+    SPOKEN = {"NIKAT": "निकट", "Niikat": "निकट"}
+
+# On-screen wording around the captions.
+LABELS = {
+    "en": {"kicker": "CHAPTER {n} · HOW-TO GUIDE", "card_kicker": "CHAPTER {n} · NIKAT HOW-TO GUIDE",
+           "step": "STEP {i} OF {n}", "outro_kicker": "NIKAT HOW-TO GUIDE", "outro_big": "You're all set!",
+           "outro_sub": "{title} — done",
+           "outro_say": "That's it for {title}. Find more chapters in the NIKAT how-to guide.",
+           "guide_title": "NIKAT – Complete How-to Guide", "guide_file": "NIKAT_complete_guide.mp4"},
+    "hi": {"kicker": "अध्याय {n} · NIKAT गाइड", "card_kicker": "अध्याय {n} · NIKAT कैसे इस्तेमाल करें",
+           "step": "चरण {i} / {n}", "outro_kicker": "NIKAT कैसे इस्तेमाल करें", "outro_big": "बहुत बढ़िया!",
+           "outro_sub": "{title} — पूरा हुआ",
+           "outro_say": "तो यह था {title}। चलिए, अगले हिस्से पर चलते हैं।",
+           "guide_title": "NIKAT – ऐप कैसे इस्तेमाल करें (हिंदी गाइड)", "guide_file": "NIKAT_Hindi_Guide.mp4"},
+}[LANG]
+
+# Avenir has no Devanagari; Kohinoor (built into macOS) has both scripts.
+FONT = {"en": {"bold": "Avenir Next Bold", "demi": "Avenir Next Demi Bold", "medium": "Avenir Next Medium",
+               "regular": "Avenir Next", "b": 0},
+        "hi": {"bold": "Kohinoor Devanagari Bold", "demi": "Kohinoor Devanagari Semibold",
+               "medium": "Kohinoor Devanagari Medium", "regular": "Kohinoor Devanagari", "b": 0}}[LANG]
 
 # screenrecord starts a little after its process does; measured once with
 # `python3 studio.py calibrate` and used to line narration up with video.
@@ -114,6 +145,8 @@ def spoken(text: str) -> str:
 
 
 def tts(text: str) -> tuple[str, float]:
+    if LANG == "hi":
+        return tts_hindi(text)
     os.makedirs(TTS_DIR, exist_ok=True)
     words = spoken(text)
     key = hashlib.sha1(f"{VOICE}|{RATE}|{words}".encode()).hexdigest()[:16]
@@ -125,6 +158,71 @@ def tts(text: str) -> tuple[str, float]:
         os.replace(tmp, path)
     with wave.open(path) as w:
         return path, w.getnframes() / w.getframerate()
+
+
+def _hindi_cache(text: str) -> str:
+    import tts_gemini as g
+
+    words = spoken(text)
+    key = hashlib.sha1(f"{g.TTS_MODEL}|{g.VOICE}|{g.STYLE}|{words}".encode()).hexdigest()[:16]
+    return os.path.join(TTS_DIR, f"g_{key}.wav")
+
+
+def tts_hindi(text: str) -> tuple[str, float]:
+    """Gemini voice, cached. Run `voice` first: it makes the lines in batches
+    (free-tier keys only get a few TTS requests a day); a line missing from the
+    cache here costs one request of its own."""
+    path = _hindi_cache(text)
+    if not os.path.exists(path):
+        synth_hindi([text])
+    with wave.open(path) as w:
+        return path, w.getnframes() / w.getframerate()
+
+
+def synth_hindi(lines: list[str], max_chars: int = 2400) -> None:
+    import tts_gemini as g
+
+    os.makedirs(TTS_DIR, exist_ok=True)
+    todo, seen = [], set()
+    for line in lines:
+        if line not in seen and not os.path.exists(_hindi_cache(line)):
+            seen.add(line)
+            todo.append(line)
+    groups, cur = [], []
+    for line in todo:
+        if cur and sum(len(x) for x in cur) + len(line) > max_chars:
+            groups.append(cur)
+            cur = []
+        cur.append(line)
+    if cur:
+        groups.append(cur)
+    for n, group in enumerate(groups):
+        print(f"  voice batch {n + 1}/{len(groups)}: {len(group)} lines")
+        paths = [_hindi_cache(x) for x in group]
+        keep = os.path.join(TTS_DIR, f"batch_{hashlib.sha1('|'.join(group).encode()).hexdigest()[:10]}.wav")
+        durs = g.synthesize_batch([spoken(x) for x in group], [p + ".tmp.wav" for p in paths], keep=keep)
+        for path, line, dur in zip(paths, group, durs):
+            os.replace(path + ".tmp.wav", path)
+            with open(path[:-4] + ".json", "w") as f:
+                json.dump({"text": spoken(line), "batch": keep, "dur": dur}, f, ensure_ascii=False, indent=1)
+
+
+def narration_lines(video: Video) -> list[str]:
+    lines = [s.say for s in video.steps if isinstance(s, Step)] + [video.intro]
+    lines.append(video.outro or LABELS["outro_say"].format(title=video.title))
+    return lines
+
+
+def voice(videos: list[Video], workers: int = 4) -> None:
+    """Makes every narration line up front (in batches for Hindi)."""
+    lines = [line for v in videos for line in narration_lines(v)]
+    if LANG == "hi":
+        synth_hindi(lines)
+    results = [tts(line) for line in lines]
+    total = sum(dur for _, dur in results)
+    print(f"{len(lines)} lines, {total / 60:.1f} min of narration")
+    for line, (_, dur) in zip(lines, results):
+        print(f"  {dur:5.1f}s  {line[:70]}")
 
 
 # --- recording ---------------------------------------------------------------------------
@@ -171,7 +269,7 @@ class Recorder:
 
 
 def record(video: Video) -> str:
-    workdir = os.path.join(BUILD, "rec", video.slug)
+    workdir = os.path.join(REC, video.slug)
     shutil.rmtree(workdir, ignore_errors=True)
     os.makedirs(workdir)
     steps = [s for s in video.steps if isinstance(s, Step)]
@@ -252,6 +350,17 @@ def _sdf(cx: float, cy: float, hw: float, hh: float, r: float) -> str:
     return f"(hypot(max({qx},0),max({qy},0))+min(max({qx},{qy}),0)-{r})"
 
 
+def asset(name: str) -> str:
+    """Phone-frame images depend on the phone's on-screen width."""
+    return os.path.join(ASSETS, f"{name}_{PHONE_W}x{PHONE_H}.png")
+
+
+def set_device(width: int, height: int) -> None:
+    """Sizes the on-screen phone to the recorded device's aspect ratio."""
+    global PHONE_W
+    PHONE_W = round(PHONE_H * width / height / 2) * 2
+
+
 def build_assets() -> None:
     os.makedirs(ASSETS, exist_ok=True)
     bg = os.path.join(ASSETS, "bg.png")
@@ -265,13 +374,13 @@ def build_assets() -> None:
            "noise=alls=3:allf=u",
            "-frames:v", "1", bg)
     r = 40
-    mask = os.path.join(ASSETS, "mask.png")
+    mask = asset("mask")
     if not os.path.exists(mask):
         sd = _sdf(PHONE_W / 2, PHONE_H / 2, PHONE_W / 2, PHONE_H / 2, r)
         ff("-f", "lavfi", "-i", f"color=c=black:s={PHONE_W}x{PHONE_H}", "-vf",
            f"format=gray,geq=lum='255*clip(0.5-{sd},0,1)'", "-frames:v", "1", mask)
-    bezel = os.path.join(ASSETS, "bezel.png")
-    shadow = os.path.join(ASSETS, "shadow.png")
+    bezel = asset("bezel")
+    shadow = asset("shadow")
     if not os.path.exists(bezel) or not os.path.exists(shadow):
         pad = 40
         bw, bh, br = PHONE_W + 2 * BEZEL, PHONE_H + 2 * BEZEL, r + BEZEL
@@ -296,20 +405,34 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Brand,Avenir Next Demi Bold,34,{WHITE},{WHITE},&H00000000&,&H00000000&,0,0,0,0,100,100,1,0,1,0,0,7,{PANEL_X + 104},80,92,1
-Style: Kicker,Avenir Next Demi Bold,28,{ORANGE},{ORANGE},&H00000000&,&H00000000&,0,0,0,0,100,100,3,0,1,0,0,7,{PANEL_X},80,206,1
-Style: Title,Avenir Next Bold,66,{WHITE},{WHITE},&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,{PANEL_X},90,250,1
-Style: Counter,Avenir Next Demi Bold,28,{ORANGE},{ORANGE},&H00000000&,&H00000000&,0,0,0,0,100,100,3,0,1,0,0,7,{PANEL_X},80,440,1
-Style: Caption,Avenir Next Medium,46,{WHITE},{WHITE},&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,{PANEL_X},100,490,1
-Style: Bar,Avenir Next,20,&H40FFFFFF&,&H40FFFFFF&,&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Fill,Avenir Next,20,{ORANGE},{ORANGE},&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
-Style: Big,Avenir Next Bold,92,{WHITE},{WHITE},&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,5,160,160,0,1
-Style: Sub,Avenir Next Medium,44,{SOFT},{SOFT},&H00000000&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,8,260,260,0,1
-Style: KickerC,Avenir Next Demi Bold,32,{ORANGE},{ORANGE},&H00000000&,&H00000000&,0,0,0,0,100,100,4,0,1,0,0,8,160,160,0,1
+Style: Brand,{FONT['demi']},34,{WHITE},{WHITE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,1,0,1,0,0,7,{PANEL_X + 104},80,92,1
+Style: Kicker,{FONT['demi']},28,{ORANGE},{ORANGE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,3,0,1,0,0,7,{PANEL_X},80,206,1
+Style: Title,{FONT['bold']},66,{WHITE},{WHITE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,7,{PANEL_X},90,250,1
+Style: Counter,{FONT['demi']},28,{ORANGE},{ORANGE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,3,0,1,0,0,7,{PANEL_X},80,440,1
+Style: Caption,{FONT['medium']},46,{WHITE},{WHITE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,7,{PANEL_X},100,490,1
+Style: Bar,{FONT['regular']},20,&H40FFFFFF&,&H40FFFFFF&,&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Fill,{FONT['regular']},20,{ORANGE},{ORANGE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: Big,{FONT['bold']},92,{WHITE},{WHITE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,5,160,160,0,1
+Style: Sub,{FONT['medium']},44,{SOFT},{SOFT},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,0,0,1,0,0,8,260,260,0,1
+Style: KickerC,{FONT['demi']},32,{ORANGE},{ORANGE},&H00000000&,&H00000000&,{FONT['b']},0,0,0,100,100,4,0,1,0,0,8,160,160,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+
+
+if LANG != "en":
+    _ass_header = ass_header
+
+    def ass_header() -> str:  # noqa: F811 - letter spacing breaks Devanagari joins
+        out = []
+        for line in _ass_header().split("\n"):
+            if line.startswith("Style: "):
+                f = line.split(",")
+                f[13] = "0"
+                line = ",".join(f)
+            out.append(line)
+        return "\n".join(out)
 
 
 def ts(t: float) -> str:
@@ -341,13 +464,13 @@ def mix_narration(clips: list[tuple[float, str]], total: float, out: str) -> Non
 
 
 ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS),
+          "-af", "loudnorm=I=-16:TP=-1.5:LRA=11",  # even, phone-speaker-friendly loudness
           "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-movflags", "+faststart"]
 
 
 def card(video: Video, kind: str, workdir: str) -> str:
     """Intro / outro title card with its own narration."""
-    text = video.intro if kind == "intro" else (video.outro or f"That's it for {video.title}. "
-                                                "Find more chapters in the NIKAT how-to guide.")
+    text = video.intro if kind == "intro" else (video.outro or LABELS["outro_say"].format(title=video.title))
     wav, dur = tts(text)
     length = dur + 1.6
     ass = os.path.join(workdir, f"{kind}.ass")
@@ -355,13 +478,13 @@ def card(video: Video, kind: str, workdir: str) -> str:
         f.write(ass_header())
         end = ts(length)
         if kind == "intro":
-            f.write(f"Dialogue: 0,0:00:00.00,{end},KickerC,,0,0,330,,{{\\fad(300,0)}}CHAPTER {video.number} · NIKAT HOW-TO GUIDE\n")
+            f.write(f"Dialogue: 0,0:00:00.00,{end},KickerC,,0,0,330,,{{\\fad(300,0)}}{LABELS['card_kicker'].format(n=video.number)}\n")
             f.write(f"Dialogue: 0,0:00:00.20,{end},Big,,0,0,0,,{{\\fad(400,0)}}{ass_escape(video.title)}\n")
             f.write(f"Dialogue: 0,0:00:00.60,{end},Sub,,0,0,640,,{{\\fad(400,0)}}{ass_escape(video.summary)}\n")
         else:
-            f.write(f"Dialogue: 0,0:00:00.00,{end},KickerC,,0,0,380,,{{\\fad(300,0)}}NIKAT HOW-TO GUIDE\n")
-            f.write(f"Dialogue: 0,0:00:00.20,{end},Big,,0,0,0,,{{\\fad(400,0)}}You're all set!\n")
-            f.write(f"Dialogue: 0,0:00:00.40,{end},Sub,,0,0,640,,{{\\fad(400,0)}}{ass_escape(video.title)} — done\n")
+            f.write(f"Dialogue: 0,0:00:00.00,{end},KickerC,,0,0,380,,{{\\fad(300,0)}}{LABELS['outro_kicker']}\n")
+            f.write(f"Dialogue: 0,0:00:00.20,{end},Big,,0,0,0,,{{\\fad(400,0)}}{LABELS['outro_big']}\n")
+            f.write(f"Dialogue: 0,0:00:00.40,{end},Sub,,0,0,640,,{{\\fad(400,0)}}{ass_escape(LABELS['outro_sub'].format(title=video.title))}\n")
     narr = os.path.join(workdir, f"{kind}.wav")
     mix_narration([(0.6, wav)], length, narr)
     out = os.path.join(workdir, f"{kind}.mp4")
@@ -369,7 +492,7 @@ def card(video: Video, kind: str, workdir: str) -> str:
     ff("-loop", "1", "-t", f"{length:.2f}", "-i", os.path.join(ASSETS, "bg.png"),
        "-loop", "1", "-t", f"{length:.2f}", "-i", logo, "-i", narr,
        "-filter_complex",
-       f"[1]scale=150:150[l];[0][l]overlay=(W-w)/2:150,subtitles='{ass}',"
+       f"[1]scale=150:150[l];[0][l]overlay=(W-w)/2:150,ass='{ass}':shaping=complex,"
        f"fade=t=in:st=0:d=0.4,fade=t=out:st={length - 0.4:.2f}:d=0.4[v]",
        "-map", "[v]", "-map", "2:a", "-shortest", *ENCODE, out)
     return out
@@ -377,7 +500,7 @@ def card(video: Video, kind: str, workdir: str) -> str:
 
 def compose(video: Video) -> str:
     build_assets()
-    workdir = os.path.join(BUILD, "rec", video.slug)
+    workdir = os.path.join(REC, video.slug)
     meta = json.load(open(os.path.join(workdir, "timeline.json")))
     segs, steps = meta["segments"], meta["timeline"]
 
@@ -413,7 +536,7 @@ def compose(video: Video) -> str:
         f.write(ass_header())
         end = ts(total)
         f.write(f"Dialogue: 0,0:00:00.00,{end},Brand,,0,0,0,,NIKAT\n")
-        f.write(f"Dialogue: 0,0:00:00.00,{end},Kicker,,0,0,0,,CHAPTER {video.number} · HOW-TO GUIDE\n")
+        f.write(f"Dialogue: 0,0:00:00.00,{end},Kicker,,0,0,0,,{LABELS['kicker'].format(n=video.number)}\n")
         f.write(f"Dialogue: 0,0:00:00.00,{end},Title,,0,0,0,,{ass_escape(video.title)}\n")
         f.write(f"Dialogue: 0,0:00:00.00,{end},Bar,,0,0,0,,{{\\pos({PANEL_X},{bar_y})\\p1}}m 0 0 l {bar_w} 0 l {bar_w} 8 l 0 8{{\\p0}}\n")
         for i, st in enumerate(steps):
@@ -421,7 +544,7 @@ def compose(video: Video) -> str:
             stop = offsets[steps[i + 1]["seg"]] + steps[i + 1]["t"] if i + 1 < n else total
             a, b = ts(start), ts(stop)
             fill = max(8, round(bar_w * (i + 1) / n))
-            f.write(f"Dialogue: 1,{a},{b},Counter,,0,0,0,,STEP {i + 1} OF {n}\n")
+            f.write(f"Dialogue: 1,{a},{b},Counter,,0,0,0,,{LABELS['step'].format(i=i + 1, n=n)}\n")
             f.write(f"Dialogue: 1,{a},{b},Caption,,0,0,0,,{{\\fad(180,120)}}{ass_escape(st['caption'])}\n")
             f.write(f"Dialogue: 1,{a},{b},Fill,,0,0,0,,{{\\pos({PANEL_X},{bar_y})\\p1}}m 0 0 l {fill} 0 l {fill} 8 l 0 8{{\\p0}}\n")
 
@@ -429,16 +552,16 @@ def compose(video: Video) -> str:
     bx, by = PHONE_X - BEZEL - 40, PHONE_Y - BEZEL - 40
     ff("-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ASSETS, "bg.png"),
        "-i", phone,
-       "-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ASSETS, "bezel.png"),
-       "-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ASSETS, "mask.png"),
-       "-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ASSETS, "shadow.png"),
+       "-loop", "1", "-t", f"{total:.3f}", "-i", asset("bezel"),
+       "-loop", "1", "-t", f"{total:.3f}", "-i", asset("mask"),
+       "-loop", "1", "-t", f"{total:.3f}", "-i", asset("shadow"),
        "-loop", "1", "-t", f"{total:.3f}", "-i", os.path.join(ASSETS, "logo.png"),
        "-i", narr,
        "-filter_complex",
        f"[1]format=rgba[ph];[3]format=gray[m];[ph][m]alphamerge[phr];"
        f"[0][4]overlay={bx + 6}:{by + 18}[b0];[b0][2]overlay={bx}:{by}[b1];"
        f"[b1][phr]overlay={PHONE_X}:{PHONE_Y}[b2];[b2][5]overlay={PANEL_X}:76,"
-       f"subtitles='{ass}'[v]",
+       f"ass='{ass}':shaping=complex[v]",
        "-map", "[v]", "-map", "6:a", "-t", f"{total:.3f}", *ENCODE, main)
 
     intro = card(video, "intro", workdir)
@@ -459,7 +582,7 @@ def full_guide(videos: list[Video]) -> str:
     meta = os.path.join(BUILD, "chapters.txt")
     chapters, t = [], 0.0
     with open(listing, "w") as f, open(meta, "w") as m:
-        m.write(";FFMETADATA1\ntitle=NIKAT – Complete How-to Guide\n")
+        m.write(f";FFMETADATA1\ntitle={LABELS['guide_title']}\n")
         for v, path in zip([v for v in videos if os.path.exists(os.path.join(OUT, f"{v.slug}.mp4"))], files):
             dur = probe_duration(path)
             f.write(f"file '{path}'\n")
@@ -467,7 +590,7 @@ def full_guide(videos: list[Video]) -> str:
                     f"title={v.number}. {v.title}\n")
             chapters.append((t, f"{v.number}. {v.title}"))
             t += dur
-    final = os.path.join(OUT, "NIKAT_complete_guide.mp4")
+    final = os.path.join(OUT, LABELS["guide_file"])
     ff("-f", "concat", "-safe", "0", "-i", listing, "-i", meta, "-map_metadata", "1", "-c", "copy", final)
     with open(os.path.join(OUT, "chapters_youtube.txt"), "w") as f:
         for start, name in chapters:
@@ -479,7 +602,10 @@ def full_guide(videos: list[Video]) -> str:
 
 
 def main(argv: list[str]) -> None:
-    from videos import VIDEOS  # noqa: WPS433 - scripts import this module
+    if LANG == "hi":
+        from videos_hi import VIDEOS  # noqa: WPS433 - scripts import this module
+    else:
+        from videos import VIDEOS  # noqa: WPS433
     cmd, ids = (argv[0] if argv else "list"), argv[1:]
     pick = [v for v in VIDEOS if not ids or any(v.id.startswith(i) for i in ids)]
     if cmd == "list":
@@ -497,6 +623,8 @@ def main(argv: list[str]) -> None:
             compose(v)
     elif cmd == "full":
         full_guide(VIDEOS)
+    elif cmd == "voice":
+        voice(pick)
     else:
         print(__doc__)
 

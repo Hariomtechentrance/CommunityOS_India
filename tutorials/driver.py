@@ -15,8 +15,24 @@ import time
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 
-SERIAL = "emulator-5554"
-PACKAGE = "com.communityos.app"
+def _pick_serial() -> str:
+    """TUT_SERIAL, else the connected phone (preferred over an emulator)."""
+    if os.environ.get("TUT_SERIAL"):
+        return os.environ["TUT_SERIAL"]
+    bin_ = os.path.expanduser("~/Library/Android/sdk/platform-tools/adb")
+    out = subprocess.run([bin_, "devices"], capture_output=True, text=True).stdout
+    devs = [line.split()[0] for line in out.splitlines()[1:] if line.strip().endswith("device")]
+    phones = [x for x in devs if not x.startswith("emulator-")]
+    return (phones or devs or ["emulator-5554"])[0]
+
+
+SERIAL = _pick_serial()
+# On a real phone the tutorial uses a separate test install ("<id>.tutorial",
+# built with applicationIdSuffix) so the owner's own NIKAT app and its data are
+# never touched (pm clear, prefs writes...). Emulators use the normal id.
+PACKAGE = os.environ.get("TUT_PACKAGE") or (
+    "com.communityos.app" if SERIAL.startswith("emulator-") else "com.communityos.app.tutorial")
+ACTIVITY = "com.communityos.app.MainActivity"
 # Always the SDK's adb: a different-version adb (e.g. Homebrew's) restarts the
 # adb server on every call, which knocks the emulator "offline".
 ADB_BIN = os.path.expanduser("~/Library/Android/sdk/platform-tools/adb")
@@ -210,9 +226,9 @@ def enter() -> None:
 
 
 def screen_size() -> tuple[int, int]:
-    out = shell("wm size")
-    m = re.search(r"(\d+)x(\d+)", out)
-    return int(m.group(1)), int(m.group(2))
+    out = shell("wm size")  # "Physical size: WxH" and, if set, "Override size: WxH"
+    w, h = re.findall(r"(\d+)x(\d+)", out)[-1]
+    return int(w), int(h)
 
 
 def swipe(x1, y1, x2, y2, ms: int = 450) -> None:
@@ -248,7 +264,7 @@ def scroll_to(max_swipes: int = 8, direction: str = "down", amount: float = 0.35
 
 def launch(clear_task: bool = True) -> None:
     flags = "-S " if clear_task else ""
-    shell(f"am start {flags}-n {PACKAGE}/.MainActivity")
+    shell(f"am start {flags}-n {PACKAGE}/{ACTIVITY}")
 
 
 def stop_app() -> None:
@@ -320,5 +336,6 @@ def prepare_device() -> None:
     ):
         name, _, extra = cmd.partition(" ")
         shell(f"am broadcast -a com.android.systemui.demo -e command {name} {extra}", check=False)
+    shell("cmd statusbar collapse", check=False)  # a pulled-down shade would cover the app
     adb("reverse", "tcp:3000", "tcp:3000")
     adb("reverse", "tcp:8099", "tcp:8099")

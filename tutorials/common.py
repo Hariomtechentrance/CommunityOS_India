@@ -44,9 +44,23 @@ def wait_until(pred, timeout=20.0, every=0.5) -> bool:
     return False
 
 
+def wait_for_screen(text: str, timeout: float = 60) -> None:
+    """Waits for `text`, answering any permission prompt that pops up first."""
+    end = time.time() + timeout
+    while time.time() < end:
+        if d.exists(text=text, timeout=2):
+            return
+        dismiss_system_dialogs()
+    d.find(text=text, timeout=1)  # raises with what's on screen
+
+
 def dismiss_system_dialogs() -> None:
-    """Location-accuracy / permission prompts that can pop over the app."""
-    for label in ("No thanks", "While using the app", "Only this time", "Allow", "Wait"):
+    """Location-accuracy / permission prompts that can pop over the app. Location
+    is always refused: on a real phone it would put the owner's address on screen."""
+    if d.exists(contains="location", timeout=0.2) and d.exists(regex=r"^Don.t allow", timeout=0.2):
+        d.tap(regex=r"^Don.t allow")
+        time.sleep(0.8)
+    for label in ("No thanks", "Allow", "Wait"):
         if d.exists(text=label, timeout=0.2):
             d.tap(text=label)
             time.sleep(0.8)
@@ -62,12 +76,14 @@ def launch_as(user_id: str | None, society: bool = False, language_prompt_seen: 
         strings["auth_user"] = json.dumps(r["user"])
         if society:
             strings["current_society_id"] = SOCIETY
+    for perm in ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"):  # never the real location
+        d.shell(f"pm revoke {d.PACKAGE} android.permission.{perm}", check=False)
     bools = {"language_prompt_seen": language_prompt_seen, **(extra_bools or {})}
     d.write_prefs(strings=strings, bools=bools)
     d.launch()
     time.sleep(4)
     if wait_for:
-        d.find(text=wait_for, timeout=40)
+        wait_for_screen(wait_for)
     time.sleep(1.5)
     dismiss_system_dialogs()
 
